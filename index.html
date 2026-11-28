@@ -202,13 +202,15 @@ Determine o valor de <i>outras deduções</i> você mesma (dependentes, pensão,
 </div>
 <p><small id="r-det"></small></p>
 
-<div class="aviso">
-  <b>Ressalva honesta sobre a fronteira dos R$ 5.000.</b> A calculadora aplica a fórmula publicada
-  (redutor de até R$ 312,89). Acontece que esse valor é calibrado para a base do
-  <b>desconto simplificado</b>: R$ 5.000 − R$ 607,20 = R$ 4.392,80 → imposto exatamente R$ 312,89 → zera.
-  Se a base for só INSS (R$ 4.498,49), o imposto é R$ 336,67 e o redutor deixa <b>R$ 23,78</b>.
-  As fontes dizem “de modo que o imposto seja zero”. <b>Não sei qual caminho o RM aplica</b> — está
-  na pergunta 8 abaixo. Não use este número em cliente até confirmar.
+<div class="info">
+  <b>Como o redutor realmente funciona (Lei 15.270/2025).</b> A fonte pagadora compara
+  <b>desconto simplificado</b> (R$ 607,20 = 25% de R$ 2.428,80) com a <b>soma das deduções legais</b>
+  (INSS, dependentes, pensão) e aplica a que gerar a <b>menor base</b>. Depois aplica o redutor,
+  limitado ao imposto apurado. É por isso que <b>até R$ 5.000 o imposto zera</b> — confirmado nos
+  exemplos oficiais da Receita (Exemplo 3: R$ 312,89 − R$ 312,89 = R$ 0,00).
+  <br><br>
+  A calculadora mostra qual das duas vias foi usada em cada caso. Acima de R$ 5.000 a via muda:
+  em R$ 6.000 as deduções legais passam a ser mais vantajosas.
 </div>
 
 <h2>3. Tabelas oficiais 2026</h2>
@@ -247,11 +249,31 @@ Determine o valor de <i>outras deduções</i> você mesma (dependentes, pensão,
 <table>
   <thead><tr><th>Rendimento tributável mensal (R$)</th><th>Redução</th></tr></thead>
   <tbody>
-    <tr><td>Até 5.000</td><td>Até <b>R$ 312,89</b>, zerando o imposto</td></tr>
+    <tr><td>Até 5.000</td><td>Até <b>R$ 312,89</b>, limitado ao imposto apurado (na prática, zera)</td></tr>
     <tr><td>5.000,01 a 7.350</td><td><b>978,62 − (0,133145 × renda)</b>, até zerar em 7.350</td></tr>
     <tr><td>A partir de 7.350,01</td><td>Sem redução</td></tr>
   </tbody>
 </table>
+
+<h3>Desconto simplificado × deduções legais</h3>
+<p><small>Lei nº 15.270, de 26/11/2025 · exemplos oficiais em gov.br/receitafederal</small></p>
+<table>
+  <thead><tr><th>Via</th><th>Base de cálculo</th><th>Quando vence</th></tr></thead>
+  <tbody>
+    <tr><td><b>Desconto simplificado</b></td>
+        <td>Bruto − <b>R$ 607,20</b> (25% de R$ 2.428,80)</td>
+        <td>Quando a dedução legal (INSS etc.) é <b>menor</b> que R$ 607,20 — típico até R$ 5.000</td></tr>
+    <tr><td><b>Deduções legais</b></td>
+        <td>Bruto − INSS − dependentes (R$ 189,59 cada) − pensão</td>
+        <td>Quando a soma das deduções <b>supera</b> R$ 607,20 — típico acima de R$ 5.000</td></tr>
+  </tbody>
+</table>
+<div class="aviso">
+  <b>A fonte pagadora é obrigada a aplicar a mais vantajosa</b>, e o redutor é
+  <b>limitado ao imposto apurado</b>. Quatro exemplos oficiais conferidos:
+  R$ 3.036 → zerado · R$ 4.000 → zerado · R$ 5.000 → zerado · R$ 6.000 → <b>R$ 382,88</b> de IRRF.
+  A calculadora acima reproduz os quatro.
+</div>
 <p><small>Aplica-se também ao 13º. Múltiplas fontes de renda exigem complementação na declaração
 anual, mesmo que cada rendimento isolado seja inferior a R$ 5.000.</small></p>
 
@@ -341,6 +363,7 @@ rejeitados pelo ambiente nacional.</p>
 </div>
 
 <h2>7. NR-1 e riscos psicossociais</h2>
+
 <table>
   <thead><tr><th>Norma</th><th>Data</th><th>O que fez</th></tr></thead>
   <tbody>
@@ -351,7 +374,62 @@ rejeitados pelo ambiente nacional.</p>
 <p>Exige identificar, avaliar e gerenciar <b>fatores de risco psicossociais</b> dentro do PGR/GRO,
 com inventário de riscos e plano de ação documentados.</p>
 
-<h2>8. Método e revisão</h2>
+<div class="alerta">
+  <b>A dúvida mais comum, resolvida: psicossocial NÃO vai para o S-2240.</b>
+  A TOTVS é explícita: os riscos psicossociais <b>não são enviados no evento S-2240</b> porque
+  <b>não conferem direito à aposentadoria especial</b>. O eSocial usa a <b>Tabela 24</b>
+  (Anexo IV do Decreto 3.048/1999), que traz apenas <b>agentes físicos, químicos e biológicos</b>.
+</div>
+
+<h3>Como o RM registra psicossocial</h3>
+<table>
+  <thead><tr><th>Item</th><th>Detalhe</th></tr></thead>
+  <tbody>
+    <tr><td>Onde marcar</td><td>Flag <b>“Psicossocial”</b> no cadastro de <b>Risco</b></td></tr>
+    <tr><td>Onde grava</td><td>Coluna <code>Psicossocial</code> da tabela <b><code>VPPRARISCOS</code></b></td></tr>
+    <tr><td>Quando aparece</td><td>Só para riscos com <b>Agente Agrupador = Ergonômico</b></td></tr>
+    <tr><td>Versões com o recurso</td><td>12.1.2406.279 · 12.1.2410.235 · 12.1.2502.148 e superiores</td></tr>
+  </tbody>
+</table>
+<div class="aviso">
+  <b>Achado:</b> o artigo da linha <b>RM</b> da TOTVS cita vigência “26 de maio de <b>2025</b>”,
+  enquanto o da linha <b>Datasul</b> cita “26 de maio de <b>2026</b>”. A Portaria 765/2025
+  prorrogou para <b>25/05/2026</b>. O artigo RM está com a data errada — vale usar a portaria,
+  não o artigo. Material do próprio fornecedor também precisa ser conferido.
+</div>
+
+<h2>8. Versão TOTVS que entrega cada exigência</h2>
+<p>O que a Catia pediu: saber <b>qual versão/pacote do RM</b> traz cada recurso, para não prometer
+o que a versão do cliente não tem.</p>
+
+<table>
+  <thead><tr><th>Exigência</th><th>Recurso no RM</th><th>Versão / origem</th></tr></thead>
+  <tbody>
+    <tr><td><b>NR-1 psicossocial</b></td>
+        <td>Flag “Psicossocial” no cadastro de Risco, coluna em <code>VPPRARISCOS</code></td>
+        <td><b>12.1.2406.279 · 12.1.2410.235 · 12.1.2502.148</b> e superiores</td></tr>
+    <tr><td><b>Leiaute eSocial S-1.3</b></td>
+        <td>Eventos conforme leiaute S-1.3</td>
+        <td>Conferir a Biblioteca RM instalada contra a data de produção (02/12/2024)</td></tr>
+    <tr><td><b><code>tpJornada</code> 2 dígitos (13–19)</b></td>
+        <td>Campos do S-2200 / S-2206</td>
+        <td>Disponível a partir de <b>01/12/2026</b>. Confirmar no leiaute da versão instalada</td></tr>
+    <tr><td><b>eSocial — regra Natureza × INSS 15/16</b></td>
+        <td>Filtro <code>INCINSSEXCLUSIVASEGURADO</code> + coluna Natureza da Rubrica</td>
+        <td>Passou a valer em <b>29/08/2025</b> (NT 04/2025)</td></tr>
+    <tr><td><b>FGTS Digital (processo trabalhista)</b></td>
+        <td>Geração pelo FGTS Digital</td>
+        <td>Obrigatório desde <b>01/05/2026</b></td></tr>
+  </tbody>
+</table>
+<div class="info">
+  <b>Como conferir a versão instalada no cliente:</b> no RM, menu <b>Ajuda → Sobre</b>, ou pela
+  base com o comando oficial TOTVS de versão. A Biblioteca RM (ex.: <code>BIBLIOTECARM-12.1.xxxx</code>)
+  indica a versão dos binários — não confundir com a versão da <b>base</b>, que pode estar em
+  pacote anterior.
+</div>
+
+<h2>9. Método e revisão</h2>
 <p>Fechado o conhecimento, aqui está o que depende de você. Nada disso é lacuna técnica minha —
 a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 
@@ -379,7 +457,7 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 
 <script>
 /* ===== DADOS ===== */
-const BLOCOS = [{"id": "metodo", "titulo": "Decisões de método — você define", "intro": "Não é dúvida minha: é escolha sobre como trabalhamos. A verdade técnica eu busco e respondo; aqui você decide o formato, a prioridade e o que entra no painel.", "perguntas": [{"id": "m_frequencia", "prioridade": "alta", "tema": "Método", "pergunta": "Com que frequência faz sentido eu revisar este painel e te avisar?", "porque": "Define se eu crio alerta automático ou entrego revisão sob demanda. Muda o desenho da automação.", "tipo": "escolha", "opcoes": ["Só quando mudar lei ou leiaute", "Toda semana", "Todo dia 1º do mês", "Só quando eu pedir"], "resposta": ""}, {"id": "m_formato", "prioridade": "alta", "tema": "Método", "pergunta": "Como você prefere receber o que eu apuro?", "porque": "Muda se eu invisto em painel, PDF, áudio ou mensagem curta.", "tipo": "multipla", "opcoes": ["Este painel visual", "Mensagem curta no WhatsApp", "PDF para arquivar", "Áudio de 1-2 min", "Planilha"], "resposta": ""}, {"id": "m_prioridade", "prioridade": "alta", "tema": "Método", "pergunta": "O que eu devo aprofundar primeiro?", "porque": "Tenho 9 lacunas abertas e recurso limitado. Sua ordem evita que eu gaste tempo no que não serve ao cliente.", "tipo": "escolha", "opcoes": ["Virada de 16/12/2026 (2 DSR, 42h, divisor 210)", "S-1010 e naturezas de rubrica", "S-2240 / PGR / NR-1 psicossocial", "S-5011 e fechamento da base previdenciária"], "resposta": ""}, {"id": "m_autonomia", "prioridade": "alta", "tema": "Método", "pergunta": "Quando eu encontrar divergência entre a lei e o que o RM faz, o que você quer que eu faça?", "porque": "Define se eu te aviso na hora, se documento em silêncio ou se só respondo quando perguntada.", "tipo": "escolha", "opcoes": ["Documenta e me avisa na hora", "Documenta e me avisa só se afetar cliente", "Só documenta, eu leio quando quiser", "Abre chamado na TOTVS e me conta o retorno"], "resposta": ""}, {"id": "m_cliente", "prioridade": "média", "tema": "Método", "pergunta": "Posso usar nome de cliente em material interno, ou trabalho sempre com caso anonimizado?", "porque": "É regra de sigilo, não dúvida técnica. Vale para painel, skill e qualquer análise que eu gerar.", "tipo": "escolha", "opcoes": ["Sempre anonimizado", "Pode o nome em material interno", "Depende do cliente — pergunta antes"], "resposta": ""}]}, {"id": "revisao", "titulo": "Revisão do que eu concluí — me aponte erro", "intro": "Aqui eu apresento o que apurei e onde eu mesmo fiquei em dúvida. Se você viu diferente na prática, me diga: eu trato como pista e vou conferir na fonte oficial. Não vira verdade só porque foi dito — vira prioridade de verificação.", "perguntas": [{"id": "r_redutor_irrf", "prioridade": "alta", "tema": "IRRF 2026", "pergunta": "Eu não fechei esta: quem ganha R$ 5.000 zera o IRRF de verdade? O redutor de R$ 312,89 só zera quando a base é a do desconto simplificado (R$ 4.392,80). Com base só de INSS (R$ 4.498,49) o imposto dá R$ 336,67 e sobra R$ 23,78. Na sua prática o RM zera ou cobra?", "porque": "As fontes oficiais dizem “redução de até R$ 312,89 de modo que o imposto seja zero”, mas a conta não fecha com base só de INSS. Suspeito que a redução seja limitada ao imposto apurado, e não um valor fixo. Vou conferir na legislação — se você já viu na prática, diga qual caminho que eu valido.", "tipo": "texto", "resposta": ""}, {"id": "r_tpjornada", "prioridade": "alta", "tema": "EC 141/2026", "pergunta": "O tpJornada de 2 dígitos já é exigido em produção hoje, ou o ambiente nacional ainda aceita o de 1 dígito?", "porque": "A NT S-1.3 08/2026 é de 24/11/2026 e fala em prazo de 15 de janeiro, mas não achei o cronograma de obrigatoriedade. Isso decide se o cliente tem 2 semanas ou 1 ano.", "tipo": "texto", "resposta": ""}, {"id": "r_divisor_210", "prioridade": "alta", "tema": "EC 141/2026", "pergunta": "O divisor 210 (a partir de 16/12/2026) já tem parâmetro no RM, ou depende de ajuste manual no cadastro do evento?", "porque": "O Decreto 13.173/2026 fixou o número, mas não achei documentação TOTVS sobre o caminho no sistema. Sem isso eu não consigo orientar cliente sobre o que fazer em 18 dias.", "tipo": "texto", "resposta": ""}, {"id": "r_natureza_criterio", "prioridade": "alta", "tema": "S-1010", "pergunta": "Para verba ambígua, existe critério objetivo para escolher a Natureza de Rubrica, ou é análise caso a caso?", "porque": "A TOTVS não orienta qual natureza usar e só 24 de 212 aceitam INSS 15/16. Se houver regra objetiva, eu documento e automatizo; se for caso a caso, eu documento como decisão humana obrigatória.", "tipo": "texto", "resposta": ""}, {"id": "r_psicossocial_s2240", "prioridade": "média", "tema": "SST", "pergunta": "Risco psicossocial da NR-1 gera evento S-2240, ou fica restrito ao PGR?", "porque": "Há divergência entre fornecedores. A NR-1 vigora desde 25/05/2026 e o S-2240 trata de agente nocivo — psicossocial não é agente físico, químico ou biológico. Preciso da regra, não da prática.", "tipo": "escolha", "opcoes": ["Gera S-2240", "Não gera, fica só no PGR", "Depende do caso — explicar", "Não sei / verificar junto"], "resposta": ""}, {"id": "r_erro_que_vi", "prioridade": "alta", "tema": "Revisão", "pergunta": "Tem algo neste painel que está errado ou desatualizado?", "porque": "Prefiro ser corrigido agora. Eu confiro cada apontamento na fonte oficial e corrijo o painel e as skills — se eu confirmar o erro, ele sai de todo lugar.", "tipo": "texto", "resposta": ""}, {"id": "r_falta", "prioridade": "alta", "tema": "Painel", "pergunta": "O que falta aqui que te faria abrir este painel toda semana?", "porque": "Conteúdo que não serve ao seu dia vira arquivo morto. Prefiro cortar o que sobra e pôr o que falta.", "tipo": "texto", "resposta": ""}]}];
+const BLOCOS = [{"id": "metodo", "titulo": "Decisões de método — você define", "intro": "Não é dúvida minha: é escolha sobre como trabalhamos. A verdade técnica eu busco e respondo; aqui você decide o formato, a prioridade e o que entra no painel.", "perguntas": [{"id": "m_frequencia", "prioridade": "alta", "tema": "Método", "pergunta": "Com que frequência faz sentido eu revisar este painel e te avisar?", "porque": "Define se eu crio alerta automático ou entrego revisão sob demanda. Muda o desenho da automação.", "tipo": "escolha", "opcoes": ["Só quando mudar lei ou leiaute", "Toda semana", "Todo dia 1º do mês", "Só quando eu pedir"], "resposta": "Só quando mudar lei ou leiaute — Revisar tudo dia pois a folha e suas leis estão sempre mudando", "respondida_em": "2026-11-28"}, {"id": "m_frequencia_2", "prioridade": "alta", "tema": "Método", "pergunta": "Sobre a frequência: você marcou \"só quando mudar lei ou leiaute\", mas escreveu \"revisar todo dia\". Assumi revisão diária. Confirma?", "porque": "São coisas diferentes. Revisar todo dia custa pouco e evita perda; revisar só na mudança economiza e arrisca. Preciso da sua palavra final para fixar o agendamento.", "tipo": "escolha", "opcoes": ["Revisar todo dia, como escrevi", "Só quando mudar lei ou leiaute, como marquei", "Toda semana basta"], "resposta": ""}, {"id": "m_formato", "prioridade": "alta", "tema": "Método", "pergunta": "Como você prefere receber o que eu apuro?", "porque": "Muda se eu invisto em painel, PDF, áudio ou mensagem curta.", "tipo": "multipla", "opcoes": ["Este painel visual", "Mensagem curta no WhatsApp", "PDF para arquivar", "Áudio de 1-2 min", "Planilha"], "resposta": "Este painel visual; Mensagem curta no WhatsApp", "respondida_em": "2026-11-28"}, {"id": "m_prioridade", "prioridade": "alta", "tema": "Método", "pergunta": "O que eu devo aprofundar primeiro?", "porque": "Tenho 9 lacunas abertas e recurso limitado. Sua ordem evita que eu gaste tempo no que não serve ao cliente.", "tipo": "escolha", "opcoes": ["Virada de 16/12/2026 (2 DSR, 42h, divisor 210)", "S-1010 e naturezas de rubrica", "S-2240 / PGR / NR-1 psicossocial", "S-5011 e fechamento da base previdenciária"], "resposta": "Virada de 16/12/2026 (2 DSR, 42h, divisor 210)", "respondida_em": "2026-11-28"}, {"id": "m_autonomia", "prioridade": "alta", "tema": "Método", "pergunta": "Quando eu encontrar divergência entre a lei e o que o RM faz, o que você quer que eu faça?", "porque": "Define se eu te aviso na hora, se documento em silêncio ou se só respondo quando perguntada.", "tipo": "escolha", "opcoes": ["Documenta e me avisa na hora", "Documenta e me avisa só se afetar cliente", "Só documenta, eu leio quando quiser", "Abre chamado na TOTVS e me conta o retorno"], "resposta": "Documenta e me avisa na hora", "respondida_em": "2026-11-28"}, {"id": "m_cliente", "prioridade": "média", "tema": "Método", "pergunta": "Posso usar nome de cliente em material interno, ou trabalho sempre com caso anonimizado?", "porque": "É regra de sigilo, não dúvida técnica. Vale para painel, skill e qualquer análise que eu gerar.", "tipo": "escolha", "opcoes": ["Sempre anonimizado", "Pode o nome em material interno", "Depende do cliente — pergunta antes"], "resposta": "Pode o nome em material interno", "respondida_em": "2026-11-28"}]}, {"id": "revisao", "titulo": "Revisão do que eu concluí — me aponte erro", "intro": "Aqui eu apresento o que apurei e onde eu mesmo fiquei em dúvida. Se você viu diferente na prática, me diga: eu trato como pista e vou conferir na fonte oficial. Não vira verdade só porque foi dito — vira prioridade de verificação.", "perguntas": [{"id": "r_redutor_irrf", "prioridade": "alta", "tema": "IRRF 2026", "pergunta": "Eu não fechei esta: quem ganha R$ 5.000 zera o IRRF de verdade? O redutor de R$ 312,89 só zera quando a base é a do desconto simplificado (R$ 4.392,80). Com base só de INSS (R$ 4.498,49) o imposto dá R$ 336,67 e sobra R$ 23,78. Na sua prática o RM zera ou cobra?", "porque": "As fontes oficiais dizem “redução de até R$ 312,89 de modo que o imposto seja zero”, mas a conta não fecha com base só de INSS. Suspeito que a redução seja limitada ao imposto apurado, e não um valor fixo. Vou conferir na legislação — se você já viu na prática, diga qual caminho que eu valido.", "tipo": "texto", "resposta": "Até 5 mil zera", "respondida_em": "2026-11-28", "retorno_data": "✅ CONFIRMADO — você estava certa. A Lei 15.270/2025 obriga a fonte pagadora a comparar desconto simplificado (R$ 607,20) com deduções legais e usar a menor base. Com simplificado: base 4.392,80 → imposto 312,89 → redutor 312,89 → IRRF zero. Meu cálculo estava incompleto. Corrigido."}, {"id": "r_tpjornada", "prioridade": "alta", "tema": "EC 141/2026", "pergunta": "O tpJornada de 2 dígitos já é exigido em produção hoje, ou o ambiente nacional ainda aceita o de 1 dígito?", "porque": "A NT S-1.3 08/2026 é de 24/11/2026 e fala em prazo de 15 de janeiro, mas não achei o cronograma de obrigatoriedade. Isso decide se o cliente tem 2 semanas ou 1 ano.", "tipo": "texto", "resposta": "Não vi isso não sei te responder veja na documentação do esocial e da clt", "respondida_em": "2026-11-28", "retorno_data": "✅ RESOLVIDO (gov.br/esocial) — 01/12/2026: códigos novos disponíveis · 16/12/2026: antigos deixam de ser aceitos e admissão já exige novo · 15/01/2027: prazo final do S-2206. Atenção: vale para TODO vínculo ativo, mesmo quem já está em 42h ou menos."}, {"id": "r_divisor_210", "prioridade": "alta", "tema": "EC 141/2026", "pergunta": "O divisor 210 (a partir de 16/12/2026) já tem parâmetro no RM, ou depende de ajuste manual no cadastro do evento?", "porque": "O Decreto 13.173/2026 fixou o número, mas não achei documentação TOTVS sobre o caminho no sistema. Sem isso eu não consigo orientar cliente sobre o que fazer em 18 dias.", "tipo": "texto", "resposta": "É ajuste no cadastro do funcionário da pra fazer manual um a um ou em lote", "respondida_em": "2026-11-28", "retorno_data": "✅ CONFIRMADO — não há parâmetro global. É cadastro do funcionário, individual ou em lote. Histórico fica em PFHSTSAL com a flag ALTERACAOJORNADA."}, {"id": "r_natureza_criterio", "prioridade": "alta", "tema": "S-1010", "pergunta": "Para verba ambígua, existe critério objetivo para escolher a Natureza de Rubrica, ou é análise caso a caso?", "porque": "A TOTVS não orienta qual natureza usar e só 24 de 212 aceitam INSS 15/16. Se houver regra objetiva, eu documento e automatizo; se for caso a caso, eu documento como decisão humana obrigatória.", "tipo": "texto", "resposta": "A decisão é humana baseada em documentos de treinamento vou te passar uma planilha depois", "respondida_em": "2026-11-28", "retorno_data": "✅ ENTENDIDO — não automatizo. O painel entrega o filtro (INCINSSEXCLUSIVASEGURADO), as 24 naturezas que aceitam codIncCP 15/16 e o roteiro. A decisão fica com você. Aguardo a planilha."}, {"id": "r_psicossocial_s2240", "prioridade": "média", "tema": "SST", "pergunta": "Risco psicossocial da NR-1 gera evento S-2240, ou fica restrito ao PGR?", "porque": "Há divergência entre fornecedores. A NR-1 vigora desde 25/05/2026 e o S-2240 trata de agente nocivo — psicossocial não é agente físico, químico ou biológico. Preciso da regra, não da prática.", "tipo": "escolha", "opcoes": ["Gera S-2240", "Não gera, fica só no PGR", "Depende do caso — explicar", "Não sei / verificar junto"], "resposta": "Não sei / verificar junto", "respondida_em": "2026-11-28", "retorno_data": "✅ RESOLVIDO (TOTVS) — NÃO gera S-2240. Motivo: não confere aposentadoria especial; a Tabela 24 só tem agente físico, químico e biológico. No RM: flag Psicossocial em VPPRARISCOS, só para risco Ergonômico."}, {"id": "r_erro_que_vi", "prioridade": "alta", "tema": "Revisão", "pergunta": "Tem algo neste painel que está errado ou desatualizado?", "porque": "Prefiro ser corrigido agora. Eu confiro cada apontamento na fonte oficial e corrijo o painel e as skills — se eu confirmar o erro, ele sai de todo lugar.", "tipo": "texto", "resposta": "Não sei revisar com documentos do esocial e da clt", "respondida_em": "2026-11-28", "retorno_data": "✅ ACHEI UM — o artigo da linha RM da TOTVS cita vigência da NR-1 como 26/05/2025, mas o da linha Datasul diz 26/05/2026, e a Portaria 765/2025 fixou 25/05/2026. O artigo RM está com a data errada."}, {"id": "r_falta", "prioridade": "alta", "tema": "Painel", "pergunta": "O que falta aqui que te faria abrir este painel toda semana?", "porque": "Conteúdo que não serve ao seu dia vira arquivo morto. Prefiro cortar o que sobra e pôr o que falta.", "tipo": "texto", "resposta": "Novidades de versão da totvs que atendam as novas exigências", "respondida_em": "2026-11-28", "retorno_data": "✅ FEITO — nova seção 8 'Versão TOTVS que entrega cada exigência'."}]}];
 const PERGUNTAS = BLOCOS.flatMap(b => b.perguntas);
 const NATUREZAS = [{"cod": 1017, "nome": "Terço constitucional de férias", "inicio": "01/01/2014", "termino": "31/12/2025", "ok": true}, {"cod": 1017, "nome": "Terço constitucional de férias", "inicio": "01/01/2026", "termino": "-", "ok": true}, {"cod": 1018, "nome": "Férias - Abono ou gratificação de férias superior a 20 dias", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1019, "nome": "Terço constitucional de férias - Abono ou gratificação de férias superior a 20 dias", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1021, "nome": "Férias - Abono ou gratificação de férias superior a 20 dias", "inicio": "01/01/2014", "termino": "30/04/2023", "ok": true}, {"cod": 1022, "nome": "Férias - Abono ou gratificação de férias não excedente a 20 dias", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1411, "nome": "Auxílio-natalidade", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1799, "nome": "Alimentação concedida em pecúnia com caráter indenizatório", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1800, "nome": "Alimentação concedida em pecúnia", "inicio": "01/01/2014", "termino": "31/12/2025", "ok": true}, {"cod": 1800, "nome": "Alimentação concedida em pecúnia com caráter salarial", "inicio": "01/01/2026", "termino": "-", "ok": true}, {"cod": 1801, "nome": "Alimentação", "inicio": "01/01/2014", "termino": "30/06/2021", "ok": true}, {"cod": 1802, "nome": "Etapas (marítimos)", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1805, "nome": "Moradia", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1806, "nome": "Alimentação em ticket ou cartão, vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1807, "nome": "Alimentação em ticket ou cartão, não vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1808, "nome": "Cesta básica ou refeição, vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1809, "nome": "Cesta básica ou refeição, não vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1810, "nome": "Transporte", "inicio": "01/01/2014", "termino": "31/12/2025", "ok": true}, {"cod": 1810, "nome": "Vale-transporte ou auxílio-transporte com caráter indenizatório", "inicio": "01/01/2026", "termino": "-", "ok": true}, {"cod": 1811, "nome": "Auxílio-transporte ou auxílio-combustível com caráter salarial", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 4050, "nome": "Salário-maternidade", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 4051, "nome": "Salário-maternidade - 13° salário", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 9930, "nome": "Salário-maternidade pago pela Previdência Social", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 9931, "nome": "Salário-maternidade pago pela Previdência Social - 13° salário", "inicio": "01/01/2014", "termino": "-", "ok": true}];
 const TITULO_META = {"titulo": "Painel TOTVS RM — Folha, eSocial e SST", "para": "Catia", "de": "DATA", "data_referencia": "2026-11-28", "nota": "Conhecimento conferido em fonte oficial (gov.br, DOU, TDN TOTVS). Onde não confirmei, está marcado como não confirmado."};
@@ -413,6 +491,11 @@ const FAIXAS_IRRF = [
   {ate: Infinity, aliq: 0.275, ded: 908.73}
 ];
 
+/* Desconto simplificado mensal = 25% do limite da 1a faixa (25% de 2.428,80).
+   Regra da Lei 15.270/2025: a fonte pagadora compara o desconto simplificado com a
+   soma das deducoes legais e aplica o MAIS VANTAJOSO (a menor base de calculo). */
+const DESC_SIMPLIFICADO = 607.20;
+
 function calcImpostoTabela(base){
   const f = FAIXAS_IRRF.find(x => base <= x.ate);
   const imp = base * f.aliq - f.ded;
@@ -427,12 +510,16 @@ function calcRedutor(renda){
 
 function calcular(bruto, outras){
   const inss = calcINSS(bruto);
-  const base = Math.max(0, Math.round((bruto - inss - outras) * 100) / 100);
+  const baseSimpl = Math.max(0, Math.round((bruto - DESC_SIMPLIFICADO) * 100) / 100);
+  const baseLegal = Math.max(0, Math.round((bruto - inss - outras) * 100) / 100);
+  const usaSimpl = baseSimpl < baseLegal;
+  const base = usaSimpl ? baseSimpl : baseLegal;
   const impostoTabela = calcImpostoTabela(base);
   const redutor = Math.min(calcRedutor(bruto), impostoTabela);
   const irrf = Math.max(0, Math.round((impostoTabela - redutor) * 100) / 100);
   const liquido = Math.round((bruto - inss - irrf - outras) * 100) / 100;
-  return {inss, base, impostoTabela, redutor: Math.round(redutor*100)/100, irrf, liquido};
+  return {inss, base, baseSimpl, baseLegal, usaSimpl, impostoTabela,
+          redutor: Math.round(redutor*100)/100, irrf, liquido};
 }
 
 /* Persistencia: guarda {sel:[...], txt:"..."} por pergunta.
@@ -509,7 +596,10 @@ function atualizarCalculo(){
   document.getElementById('r-base').textContent = brl(r.base);
   document.getElementById('r-irrf').textContent = brl(r.irrf);
   document.getElementById('r-liq').textContent = brl(r.liquido);
-  let det = 'Imposto pela tabela: ' + brl(r.impostoTabela) +
+  let det = 'Base adotada: ' +
+            (r.usaSimpl ? 'desconto simplificado de R$ 607,20'
+                        : 'deduções legais (INSS + outras)') +
+            ' · imposto pela tabela: ' + brl(r.impostoTabela) +
             ' · redutor aplicado: ' + brl(r.redutor);
   if (r.redutor >= r.impostoTabela && r.impostoTabela > 0){
     det += ' (redutor zerou o imposto — renda até R$ 5.000)';
@@ -573,6 +663,8 @@ function renderPerguntas(){
           '</div>' +
           '<div class="qtxt">' + global + '. ' + esc(q.pergunta) + '</div>' +
           '<p class="pq"><b>Por que importa:</b> ' + esc(q.porque) + '</p>' +
+          (q.retorno_data ? '<div class="info" style="margin:8px 0"><b>Retorno do DATA:</b> ' +
+                            esc(q.retorno_data) + '</div>' : '') +
           opcoesHTML(q) +
           '<textarea id="ta-' + q.id + '" placeholder="' + esc(ph) + '">' + esc(txt) + '</textarea>' +
         '</div>';

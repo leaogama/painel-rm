@@ -267,13 +267,15 @@ Determine o valor de <i>outras deduções</i> você mesma (dependentes, pensão,
 </div>
 <p><small id="r-det"></small></p>
 
-<div class="aviso">
-  <b>Ressalva honesta sobre a fronteira dos R$ 5.000.</b> A calculadora aplica a fórmula publicada
-  (redutor de até R$ 312,89). Acontece que esse valor é calibrado para a base do
-  <b>desconto simplificado</b>: R$ 5.000 − R$ 607,20 = R$ 4.392,80 → imposto exatamente R$ 312,89 → zera.
-  Se a base for só INSS (R$ 4.498,49), o imposto é R$ 336,67 e o redutor deixa <b>R$ 23,78</b>.
-  As fontes dizem “de modo que o imposto seja zero”. <b>Não sei qual caminho o RM aplica</b> — está
-  na pergunta 8 abaixo. Não use este número em cliente até confirmar.
+<div class="info">
+  <b>Como o redutor realmente funciona (Lei 15.270/2025).</b> A fonte pagadora compara
+  <b>desconto simplificado</b> (R$ 607,20 = 25% de R$ 2.428,80) com a <b>soma das deduções legais</b>
+  (INSS, dependentes, pensão) e aplica a que gerar a <b>menor base</b>. Depois aplica o redutor,
+  limitado ao imposto apurado. É por isso que <b>até R$ 5.000 o imposto zera</b> — confirmado nos
+  exemplos oficiais da Receita (Exemplo 3: R$ 312,89 − R$ 312,89 = R$ 0,00).
+  <br><br>
+  A calculadora mostra qual das duas vias foi usada em cada caso. Acima de R$ 5.000 a via muda:
+  em R$ 6.000 as deduções legais passam a ser mais vantajosas.
 </div>
 
 <h2>3. Tabelas oficiais 2026</h2>
@@ -312,11 +314,31 @@ Determine o valor de <i>outras deduções</i> você mesma (dependentes, pensão,
 <table>
   <thead><tr><th>Rendimento tributável mensal (R$)</th><th>Redução</th></tr></thead>
   <tbody>
-    <tr><td>Até 5.000</td><td>Até <b>R$ 312,89</b>, zerando o imposto</td></tr>
+    <tr><td>Até 5.000</td><td>Até <b>R$ 312,89</b>, limitado ao imposto apurado (na prática, zera)</td></tr>
     <tr><td>5.000,01 a 7.350</td><td><b>978,62 − (0,133145 × renda)</b>, até zerar em 7.350</td></tr>
     <tr><td>A partir de 7.350,01</td><td>Sem redução</td></tr>
   </tbody>
 </table>
+
+<h3>Desconto simplificado × deduções legais</h3>
+<p><small>Lei nº 15.270, de 26/11/2025 · exemplos oficiais em gov.br/receitafederal</small></p>
+<table>
+  <thead><tr><th>Via</th><th>Base de cálculo</th><th>Quando vence</th></tr></thead>
+  <tbody>
+    <tr><td><b>Desconto simplificado</b></td>
+        <td>Bruto − <b>R$ 607,20</b> (25% de R$ 2.428,80)</td>
+        <td>Quando a dedução legal (INSS etc.) é <b>menor</b> que R$ 607,20 — típico até R$ 5.000</td></tr>
+    <tr><td><b>Deduções legais</b></td>
+        <td>Bruto − INSS − dependentes (R$ 189,59 cada) − pensão</td>
+        <td>Quando a soma das deduções <b>supera</b> R$ 607,20 — típico acima de R$ 5.000</td></tr>
+  </tbody>
+</table>
+<div class="aviso">
+  <b>A fonte pagadora é obrigada a aplicar a mais vantajosa</b>, e o redutor é
+  <b>limitado ao imposto apurado</b>. Quatro exemplos oficiais conferidos:
+  R$ 3.036 → zerado · R$ 4.000 → zerado · R$ 5.000 → zerado · R$ 6.000 → <b>R$ 382,88</b> de IRRF.
+  A calculadora acima reproduz os quatro.
+</div>
 <p><small>Aplica-se também ao 13º. Múltiplas fontes de renda exigem complementação na declaração
 anual, mesmo que cada rendimento isolado seja inferior a R$ 5.000.</small></p>
 
@@ -395,6 +417,7 @@ rejeitados pelo ambiente nacional.</p>
 </div>
 
 <h2>7. NR-1 e riscos psicossociais</h2>
+
 <table>
   <thead><tr><th>Norma</th><th>Data</th><th>O que fez</th></tr></thead>
   <tbody>
@@ -405,7 +428,62 @@ rejeitados pelo ambiente nacional.</p>
 <p>Exige identificar, avaliar e gerenciar <b>fatores de risco psicossociais</b> dentro do PGR/GRO,
 com inventário de riscos e plano de ação documentados.</p>
 
-<h2>8. Método e revisão</h2>
+<div class="alerta">
+  <b>A dúvida mais comum, resolvida: psicossocial NÃO vai para o S-2240.</b>
+  A TOTVS é explícita: os riscos psicossociais <b>não são enviados no evento S-2240</b> porque
+  <b>não conferem direito à aposentadoria especial</b>. O eSocial usa a <b>Tabela 24</b>
+  (Anexo IV do Decreto 3.048/1999), que traz apenas <b>agentes físicos, químicos e biológicos</b>.
+</div>
+
+<h3>Como o RM registra psicossocial</h3>
+<table>
+  <thead><tr><th>Item</th><th>Detalhe</th></tr></thead>
+  <tbody>
+    <tr><td>Onde marcar</td><td>Flag <b>“Psicossocial”</b> no cadastro de <b>Risco</b></td></tr>
+    <tr><td>Onde grava</td><td>Coluna <code>Psicossocial</code> da tabela <b><code>VPPRARISCOS</code></b></td></tr>
+    <tr><td>Quando aparece</td><td>Só para riscos com <b>Agente Agrupador = Ergonômico</b></td></tr>
+    <tr><td>Versões com o recurso</td><td>12.1.2406.279 · 12.1.2410.235 · 12.1.2502.148 e superiores</td></tr>
+  </tbody>
+</table>
+<div class="aviso">
+  <b>Achado:</b> o artigo da linha <b>RM</b> da TOTVS cita vigência “26 de maio de <b>2025</b>”,
+  enquanto o da linha <b>Datasul</b> cita “26 de maio de <b>2026</b>”. A Portaria 765/2025
+  prorrogou para <b>25/05/2026</b>. O artigo RM está com a data errada — vale usar a portaria,
+  não o artigo. Material do próprio fornecedor também precisa ser conferido.
+</div>
+
+<h2>8. Versão TOTVS que entrega cada exigência</h2>
+<p>O que a Catia pediu: saber <b>qual versão/pacote do RM</b> traz cada recurso, para não prometer
+o que a versão do cliente não tem.</p>
+
+<table>
+  <thead><tr><th>Exigência</th><th>Recurso no RM</th><th>Versão / origem</th></tr></thead>
+  <tbody>
+    <tr><td><b>NR-1 psicossocial</b></td>
+        <td>Flag “Psicossocial” no cadastro de Risco, coluna em <code>VPPRARISCOS</code></td>
+        <td><b>12.1.2406.279 · 12.1.2410.235 · 12.1.2502.148</b> e superiores</td></tr>
+    <tr><td><b>Leiaute eSocial S-1.3</b></td>
+        <td>Eventos conforme leiaute S-1.3</td>
+        <td>Conferir a Biblioteca RM instalada contra a data de produção (02/12/2024)</td></tr>
+    <tr><td><b><code>tpJornada</code> 2 dígitos (13–19)</b></td>
+        <td>Campos do S-2200 / S-2206</td>
+        <td>Disponível a partir de <b>01/12/2026</b>. Confirmar no leiaute da versão instalada</td></tr>
+    <tr><td><b>eSocial — regra Natureza × INSS 15/16</b></td>
+        <td>Filtro <code>INCINSSEXCLUSIVASEGURADO</code> + coluna Natureza da Rubrica</td>
+        <td>Passou a valer em <b>29/08/2025</b> (NT 04/2025)</td></tr>
+    <tr><td><b>FGTS Digital (processo trabalhista)</b></td>
+        <td>Geração pelo FGTS Digital</td>
+        <td>Obrigatório desde <b>01/05/2026</b></td></tr>
+  </tbody>
+</table>
+<div class="info">
+  <b>Como conferir a versão instalada no cliente:</b> no RM, menu <b>Ajuda → Sobre</b>, ou pela
+  base com o comando oficial TOTVS de versão. A Biblioteca RM (ex.: <code>BIBLIOTECARM-12.1.xxxx</code>)
+  indica a versão dos binários — não confundir com a versão da <b>base</b>, que pode estar em
+  pacote anterior.
+</div>
+
+<h2>9. Método e revisão</h2>
 <p>Fechado o conhecimento, aqui está o que depende de você. Nada disso é lacuna técnica minha —
 a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 
@@ -467,6 +545,11 @@ const FAIXAS_IRRF = [
   {ate: Infinity, aliq: 0.275, ded: 908.73}
 ];
 
+/* Desconto simplificado mensal = 25% do limite da 1a faixa (25% de 2.428,80).
+   Regra da Lei 15.270/2025: a fonte pagadora compara o desconto simplificado com a
+   soma das deducoes legais e aplica o MAIS VANTAJOSO (a menor base de calculo). */
+const DESC_SIMPLIFICADO = 607.20;
+
 function calcImpostoTabela(base){
   const f = FAIXAS_IRRF.find(x => base <= x.ate);
   const imp = base * f.aliq - f.ded;
@@ -481,12 +564,16 @@ function calcRedutor(renda){
 
 function calcular(bruto, outras){
   const inss = calcINSS(bruto);
-  const base = Math.max(0, Math.round((bruto - inss - outras) * 100) / 100);
+  const baseSimpl = Math.max(0, Math.round((bruto - DESC_SIMPLIFICADO) * 100) / 100);
+  const baseLegal = Math.max(0, Math.round((bruto - inss - outras) * 100) / 100);
+  const usaSimpl = baseSimpl < baseLegal;
+  const base = usaSimpl ? baseSimpl : baseLegal;
   const impostoTabela = calcImpostoTabela(base);
   const redutor = Math.min(calcRedutor(bruto), impostoTabela);
   const irrf = Math.max(0, Math.round((impostoTabela - redutor) * 100) / 100);
   const liquido = Math.round((bruto - inss - irrf - outras) * 100) / 100;
-  return {inss, base, impostoTabela, redutor: Math.round(redutor*100)/100, irrf, liquido};
+  return {inss, base, baseSimpl, baseLegal, usaSimpl, impostoTabela,
+          redutor: Math.round(redutor*100)/100, irrf, liquido};
 }
 
 /* Persistencia: guarda {sel:[...], txt:"..."} por pergunta.
@@ -563,7 +650,10 @@ function atualizarCalculo(){
   document.getElementById('r-base').textContent = brl(r.base);
   document.getElementById('r-irrf').textContent = brl(r.irrf);
   document.getElementById('r-liq').textContent = brl(r.liquido);
-  let det = 'Imposto pela tabela: ' + brl(r.impostoTabela) +
+  let det = 'Base adotada: ' +
+            (r.usaSimpl ? 'desconto simplificado de R$ 607,20'
+                        : 'deduções legais (INSS + outras)') +
+            ' · imposto pela tabela: ' + brl(r.impostoTabela) +
             ' · redutor aplicado: ' + brl(r.redutor);
   if (r.redutor >= r.impostoTabela && r.impostoTabela > 0){
     det += ' (redutor zerou o imposto — renda até R$ 5.000)';
@@ -627,6 +717,8 @@ function renderPerguntas(){
           '</div>' +
           '<div class="qtxt">' + global + '. ' + esc(q.pergunta) + '</div>' +
           '<p class="pq"><b>Por que importa:</b> ' + esc(q.porque) + '</p>' +
+          (q.retorno_data ? '<div class="info" style="margin:8px 0"><b>Retorno do DATA:</b> ' +
+                            esc(q.retorno_data) + '</div>' : '') +
           opcoesHTML(q) +
           '<textarea id="ta-' + q.id + '" placeholder="' + esc(ph) + '">' + esc(txt) + '</textarea>' +
         '</div>';
