@@ -206,6 +206,118 @@
      "retorno_data": "✅ FEITO — nova seção 8 'Versão TOTVS que entrega cada exigência'."
     }
    ]
+  },
+  {
+   "id": "eventos",
+   "titulo": "Eventos × jornada — o que o cliente usa",
+   "intro": "Estas respostas definem quais eventos eu crio para a 2ª quinzena e qual fórmula cada um leva. As opções estão em ordem de probabilidade — a primeira é o que eu apostaria. Se nenhuma servir, escreva no campo de baixo.",
+   "perguntas": [
+    {
+     "id": "ev_quais",
+     "prioridade": "alta",
+     "tema": "Eventos",
+     "pergunta": "Quais destes eventos o cliente realmente usa na folha?",
+     "porque": "A base tem 31 eventos com hora. Um cliente típico usa 5 a 8. Testar o que ele não usa gasta tempo e não protege ninguém. Esta é a resposta que reduz o trabalho ao que importa.",
+     "tipo": "multipla",
+     "opcoes": [
+      "0082 HORA EXTRA 50%",
+      "0083 HORA EXTRA 100%",
+      "0155 ADICIONAL NOTURNO HORAS NORMAIS",
+      "0001 HORAS NORMAIS",
+      "0163 ATRASO",
+      "0182 FALTAS (EM HORAS)",
+      "0162 HORAS ABONADAS",
+      "0164 HORA EXTRA FERIADO 1ª FAIXA",
+      "0157 HORA EXTRA 75%",
+      "0158 HORA EXTRA 150%",
+      "0159 DSR EM HORAS (RM Chronus)",
+      "0239 HORA EXTRA INTER-JORNADA"
+     ]
+    },
+    {
+     "id": "ev_adn_fator",
+     "prioridade": "alta",
+     "tema": "Eventos",
+     "pergunta": "O adicional noturno (0155) paga a hora cheia ou só o acréscimo de 20%?",
+     "porque": "Foi aqui que eu errei: usei ×0,20 e a base da TOTVS paga ×1,00. Se o cliente paga 20%, o evento novo leva ×0,20; se paga hora cheia, leva ×1,00. Fórmula errada aqui significa adicional noturno 5 vezes maior ou menor do que deveria.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Só o acréscimo de 20% (×0,20)",
+      "Hora cheia ×1,00 (como na base da TOTVS)",
+      "Outro percentual — escrevo abaixo",
+      "Preciso conferir no cadastro do evento antes de responder"
+     ]
+    },
+    {
+     "id": "ev_horas_normais",
+     "prioridade": "alta",
+     "tema": "Eventos",
+     "pergunta": "O evento 0001 HORAS NORMAIS entra no cálculo pela jornada do funcionário?",
+     "porque": "É o evento mais básico de todos e eu não o testei. Se ele calcula pela jornada, é o de maior impacto da lista — muda o valor da hora normal, não só o da hora extra.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Não — mensalista de salário fixo, o 0001 não é usado no cálculo",
+      "Sim, calcula pela jornada e precisa do par ÷210",
+      "Não sei — conferir no cadastro do evento",
+      "O cliente não usa mensalista"
+     ]
+    },
+    {
+     "id": "ev_feriado_extras",
+     "prioridade": "media",
+     "tema": "Eventos",
+     "pergunta": "Além de 50% e 100%, o cliente paga alguma destas horas extras?",
+     "porque": "Cada uma tem fator próprio (1,75 / 2,50 / 2,00) e todas dependem da jornada. Se existirem, cada uma precisa do seu par ÷210 e de entrar na fórmula do DSR.",
+     "tipo": "multipla",
+     "opcoes": [
+      "Nenhuma destas",
+      "Hora extra em feriado (0164 / 0172)",
+      "HE 75% (0157)",
+      "HE 150% (0158)",
+      "HE 200% (9000)"
+     ]
+    },
+    {
+     "id": "ev_falta_dsr",
+     "prioridade": "media",
+     "tema": "Eventos",
+     "pergunta": "Falta e DSR perdido entram no teste da virada?",
+     "porque": "A TOTVS diz que falta e perda de DSR continuam calculadas em dias e não mudam na virada. Mas o DSR perdido (0070) é calculado sobre uma base que inclui as horas extras — então ele pode sentir a mudança de forma indireta. É o efeito em cadeia que eu ainda não medi.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Sim — testar falta em horas (0182) e DSR perdido (0070)",
+      "Só falta em dias (0008), que não usa hora",
+      "Não usa falta nem DSR perdido no cálculo",
+      "Não sei — conferir com quem opera a folha"
+     ]
+    },
+    {
+     "id": "ev_adn_extra",
+     "prioridade": "media",
+     "tema": "Eventos",
+     "pergunta": "O cliente paga adicional noturno sobre a hora extra (0176 / 0177)?",
+     "porque": "Estes pagam ×1,80 e ×2,40: a jornada entra duas vezes (na hora extra e no adicional). É onde o erro de divisor mais se multiplica.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Não usa",
+      "Sim, usa (0176 / 0177)",
+      "Não sei"
+     ]
+    },
+    {
+     "id": "ev_hora_aula",
+     "prioridade": "media",
+     "tema": "Eventos",
+     "pergunta": "O cliente usa hora-aula (0253 / 0254 / 0255)?",
+     "porque": "Elas entram na base do DSR, mas o fator medido varia muito (0,80 a 1,14): são pagas por hora de aula, não pela jornada mensal. Se o cliente usa, o DSR precisa considerá-las — mas elas não precisam de par ÷210.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Não usa hora-aula",
+      "Sim, usa (0253 / 0254 / 0255)",
+      "Não sei"
+     ]
+    }
+   ]
   }
  ]
 }

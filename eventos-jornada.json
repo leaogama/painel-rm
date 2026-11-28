@@ -551,43 +551,6 @@
    "sem_mov": true
   }
  ],
- "perguntas": [
-  {
-   "n": 1,
-   "q": "Quais destes eventos o cliente realmente usa?",
-   "d": "A lista tem 28 eventos com hora; um cliente típico usa 5 a 8. Com a lista dele, reduzo o teste ao que importa."
-  },
-  {
-   "n": 2,
-   "q": "O adicional noturno (0155) é hora cheia ×1,0 ou só os 20% ×0,2?",
-   "d": "A base da TOTVS usa ×1,0 (provado na chapa 00003: R$ 25,4978/h = salário-hora). A lei fala em 20% de acréscimo. Essa resposta muda a fórmula."
-  },
-  {
-   "n": 3,
-   "q": "O cliente tem 0001 HORAS NORMAIS calculado pela jornada?",
-   "d": "Se sim, é o evento de maior impacto e ainda não foi testado."
-  },
-  {
-   "n": 4,
-   "q": "Paga HE 75% (0157), 150% (0158) ou feriado (0164/0172)?",
-   "d": "Fatores 1,75 / 2,5 / 1,75 / 2,5 — todos dependem da jornada."
-  },
-  {
-   "n": 5,
-   "q": "Falta (0008) e DSR perdido (0070) entram no teste?",
-   "d": "A TOTVS diz que continuam em dias e não mudam. Falta confirmar para este cliente."
-  },
-  {
-   "n": 6,
-   "q": "Adicional noturno sobre hora extra (0176/0177) existe no cliente?",
-   "d": "Pagam ×1,8 e ×2,4 — a jornada entra duas vezes."
-  },
-  {
-   "n": 7,
-   "q": "O cliente usa hora-aula (0253/0254/0255)?",
-   "d": "Entram na base do DSR, mas o fator varia (desvio 0,20–0,32): o valor não depende da jornada mensal."
-  }
- ],
  "correcoes": [
   "Fator do adicional noturno: eu usei 0,20; a base da TOTVS usa 1,0. Erro meu.",
   "Escopo: cobri 3 eventos quando são 18 que dependem da jornada. Faltou o 0001, o mais básico.",

@@ -1149,8 +1149,18 @@ fórmula, e não lido do cadastro.</p>
   erro silencioso, sem mensagem.
 </div>
 
-<h3>Perguntas para a Cátia</h3>
-__EV_PERGUNTAS__
+<h3>Perguntas para a Cátia — marque a resposta</h3>
+<p><small>As opções estão em ordem de probabilidade: a primeira é o que eu apostaria. Pode marcar mais de uma
+onde couber, e o campo embaixo de cada pergunta aceita texto livre. As respostas ficam salvas neste
+aparelho enquanto você não envia.</small></p>
+
+<div id="lista-eventos"></div>
+
+<div class="btns">
+  <button class="prim" id="btEnviarEv" onclick="enviar('btEnviarEv','status-ev')">Enviar respostas ao DATA</button>
+  <button onclick="baixar()">Baixar respostas .md</button>
+</div>
+<div class="info" id="status-ev" style="display:none"></div>
 
 <h3>Correções no meu próprio trabalho</h3>
 __EV_CORRECOES__
@@ -1350,11 +1360,13 @@ function opcoesHTML(q){
   }).join('') + '</div>';
 }
 
-function renderPerguntas(){
-  const alvo = document.getElementById('lista-perguntas');
+function renderBlocos(containerId, filtro){
+  const alvo = document.getElementById(containerId);
+  if (!alvo) return 0;
   let html = '';
   let global = 0;
   for (const b of BLOCOS){
+    if (filtro && !filtro(b.id)) continue;
     html += '<h3 class="bloco-tit">' + esc(b.titulo) + '</h3>';
     if (b.intro) html += '<p class="bloco-intro">' + esc(b.intro) + '</p>';
     for (const q of b.perguntas){
@@ -1386,7 +1398,14 @@ function renderPerguntas(){
     }
   }
   alvo.innerHTML = html;
-  ligarEventos();
+  return global;
+}
+
+function renderPerguntas(){
+  // perguntas de método/revisão na seção 12; perguntas de eventos na seção 14
+  renderBlocos('lista-perguntas', id => id !== 'eventos');
+  renderBlocos('lista-eventos', id => id === 'eventos');
+  ligarEventos();   // uma vez só, depois dos dois render
 }
 
 function marcarEstado(id){
@@ -1441,9 +1460,9 @@ function ligarEventos(){
 
 /* Envia as respostas para a planilha (Apps Script).
    Content-Type text/plain evita o preflight OPTIONS, que o Apps Script nao trata. */
-async function enviar(){
-  const s = document.getElementById('status');
-  const bt = document.getElementById('btEnviar');
+async function enviar(idBotao, idStatus){
+  const s = document.getElementById(idStatus || 'status');
+  const bt = document.getElementById(idBotao || 'btEnviar');
   s.style.display = 'block';
 
   const preenchidas = PERGUNTAS.filter(q => respostaDe(q.id));
@@ -1777,10 +1796,7 @@ def main() -> None:
     html = html.replace("__EV_DATA__", str(ev_meta.get("data", "—")))
     html = html.replace("__EV_LINHAS__", monta_tabela_eventos(ev))
 
-    perguntas_ev = "".join(
-        f'<div class="aviso"><b>{p["n"]}.</b> {p["q"]}<br><small>{p["d"]}</small></div>'
-        for p in (ev.get("perguntas") or [])
-    ) or "<p><small>Nenhuma pergunta registrada.</small></p>"
+    perguntas_ev = ""  # as perguntas de eventos vivem em perguntas.json (bloco 'eventos')
     html = html.replace("__EV_PERGUNTAS__", perguntas_ev)
 
     correcoes_ev = "".join(
