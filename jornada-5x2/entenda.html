@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entenda a mudança da escala 6×1 para 5×2 — Dezembro 2026</title>
+<style>
+:root{
+  --bg:#f0f4ff;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+  --accent:#4f46e5;--accent2:#7c3aed;--ok:#059669;--okbg:#d1fae5;
+  --bad:#dc2626;--badbg:#fee2e2;--warn:#d97706;--warnbg:#fef3c7;
+  --soft:#f8fafc;--shadow:0 4px 20px -4px rgba(15,23,42,.12);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0b1220;--card:#131c2e;--ink:#f1f5f9;--muted:#94a3b8;--line:#1e293b;
+  --accent:#818cf8;--accent2:#a78bfa;--ok:#34d399;--okbg:#064e3b;
+  --bad:#f87171;--badbg:#450a0a;--warn:#fbbf24;--warnbg:#422006;
+  --soft:#1e293b;--shadow:0 4px 24px -6px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#0b1220;--card:#131c2e;--ink:#f1f5f9;--muted:#94a3b8;--line:#1e293b;
+  --accent:#818cf8;--accent2:#a78bfa;--ok:#34d399;--okbg:#064e3b;
+  --bad:#f87171;--badbg:#450a0a;--warn:#fbbf24;--warnbg:#422006;
+  --soft:#1e293b;--shadow:0 4px 24px -6px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.6rem;margin:0;letter-spacing:-.02em}
+h2{font-size:1.22rem;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:1rem;margin:0 0 6px}
+.muted{color:var(--muted);font-size:.92rem}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:9px 14px;font:inherit;display:inline-flex;align-items:center;gap:7px}
+button:hover{border-color:var(--accent)}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;font-weight:600}
+a{color:var(--accent)}
+.wrap{max-width:840px;margin:0 auto;padding:0 18px 60px}
+
+/* HEADER */
+.top{padding:22px 0 10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:46px;height:46px;border-radius:13px;
+  background:linear-gradient(135deg,#4f46e5,#a855f7);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.hero{background:linear-gradient(120deg,#312e81,#5b21b6 60%,#7e22ce);color:#fff;
+  border:0;border-radius:18px;padding:26px}
+.hero h2{color:#fff;margin:0 0 8px;font-size:1.3rem}
+.hero p{margin:0;opacity:.94;font-size:.98rem}
+
+/* DUAS COLUNAS: 6x1 vs 5x2 */
+.duelo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.opcao{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--soft)}
+.opcao.velha{border-color:#fca5a5}
+.opcao.nova{border-color:#6ee7b7}
+.opcao h3{display:flex;align-items:center;gap:8px}
+.selo{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.04em}
+.selo.off{background:var(--badbg);color:var(--bad)}
+.selo.on{background:var(--okbg);color:var(--ok)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 4px}
+.dia{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;
+  font-size:.72rem;font-weight:700;border:1px solid var(--line);background:var(--card)}
+.dia.t{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dia.f{background:var(--soft);color:var(--muted)}
+.legenda{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+
+/* TABELAS */
+.tab{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
+.tab th,.tab td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tab th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);background:var(--soft)}
+.tab td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tab tr.destaque td{background:color-mix(in srgb,var(--accent) 7%,transparent);font-weight:700}
+.rolagem{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+
+/* LINHA DO TEMPO */
+.tempo{position:relative;padding-left:26px;margin-top:8px}
+.tempo::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.marco{position:relative;padding:0 0 20px 0}
+.marco:last-child{padding-bottom:0}
+.marco::before{content:"";position:absolute;left:-24px;top:5px;width:12px;height:12px;
+  border-radius:50%;background:var(--card);border:3px solid var(--muted)}
+.marco.agora::before{border-color:var(--accent);background:var(--accent)}
+.marco.futuro::before{border-color:var(--warn)}
+.marco b{display:block;font-size:1rem}
+.marco span{font-size:.9rem;color:var(--muted)}
+
+/* CALCULADORA */
+.calc{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.calc label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+.calc input{width:100%;max-width:220px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink)}
+.calc input:focus{outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-color:var(--accent)}
+.resultado{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:10px;margin-top:14px}
+.bloco{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.bloco span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bloco b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.bloco code{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
+.bloco.dest{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+
+/* PASSOS */
+.passos{display:grid;gap:10px;margin-top:6px}
+.passo{display:flex;gap:12px;align-items:flex-start;background:var(--soft);
+  border:1px solid var(--line);border-radius:12px;padding:13px}
+.passo .num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.86rem;flex:none}
+.passo b{display:block;font-size:.95rem}
+.passo span{font-size:.88rem;color:var(--muted)}
+
+/* BENEFICIOS */
+.bens{display:grid;gap:10px;margin-top:6px}
+.bem{display:flex;gap:11px;align-items:flex-start}
+.bem .ico{width:26px;height:26px;border-radius:8px;background:var(--okbg);color:var(--ok);
+  display:grid;place-items:center;font-size:.9rem;flex:none;font-weight:700}
+.bem b{display:block;font-size:.95rem}
+.bem span{font-size:.88rem;color:var(--muted)}
+
+/* AVISOS */
+.aviso{border-left:4px solid var(--warn);background:var(--warnbg);border-radius:0 12px 12px 0;
+  padding:14px 16px;font-size:.9rem;margin-top:10px}
+.okbox{border-left:4px solid var(--ok);background:var(--okbg);border-radius:0 12px 12px 0;
+  padding:14px 16px;font-size:.9rem;margin-top:10px}
+.exemplo{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;
+  font-family:Consolas,monospace;font-size:.82rem;overflow-x:auto;margin-top:10px}
+
+/* RODAPE */
+footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);
+  padding-top:16px;margin-top:24px;line-height:1.7}
+
+@media (max-width:640px){
+  .duelo{grid-template-columns:1fr}
+  h1{font-size:1.3rem}
+  .card{padding:16px}
+  .hero{padding:20px}
+  .wrap{padding:0 14px 44px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--soft:#f7f7f7;--shadow:none;--ink:#000;--muted:#555}
+  body{background:#fff;font-size:12pt}
+  .nao-imprimir{display:none!important}
+  .card,.hero{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .hero{background:#312e81!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .duelo{grid-template-columns:1fr 1fr}
+  .wrap{max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">
+      <div class="logo-badge">5×2</div>
+      <div>
+        <h1>Entenda a mudança</h1>
+        <div class="muted">Escala 6×1 → 5×2 · o que muda e quando</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" class="nao-imprimir">
+      <button onclick="window.print()">🖨️ Imprimir / PDF</button>
+      <a href="./"><button>← Voltar ao programa</button></a>
+      <button id="btTema" title="Tema claro/escuro">🌓</button>
+    </div>
+  </header>
+
+  <!-- ===== 1. O QUE É ===== -->
+  <section class="card">
+    <h2>Primeiro: o nome diz o que faz</h2>
+    <p style="margin-top:0">
+      <b>6×1</b> significa <b>6 dias trabalhados, 1 de folga</b>.
+      <b>5×2</b> significa <b>5 dias trabalhados, 2 de folga</b>.
+      O nome é a proporção da semana — não é horário nem turno.
+    </p>
+
+    <div class="duelo">
+      <div class="opcao velha">
+        <h3>6×1 <span class="selo off">saindo de vigor</span></h3>
+        <div class="semana">
+          <div class="dia t">S</div><div class="dia t">T</div><div class="dia t">Q</div>
+          <div class="dia t">Q</div><div class="dia t">S</div><div class="dia t">S</div>
+          <div class="dia f">D</div>
+        </div>
+        <div class="legenda">
+          <span><i style="background:var(--accent)"></i>trabalho</span>
+          <span><i style="background:var(--soft);border:1px solid var(--line)"></i>folga</span>
+        </div>
+        <p class="muted" style="margin-bottom:0">Uma folga por semana. Cabe nas atuais 44 h: cerca de 7 h20 por dia × 6 dias.</p>
+      </div>
+
+      <div class="opcao nova">
+        <h3>5×2 <span class="selo on">passa a valer</span></h3>
+        <div class="semana">
+          <div class="dia t">S</div><div class="dia t">T</div><div class="dia t">Q</div>
+          <div class="dia t">Q</div><div class="dia t">S</div><div class="dia f">S</div>
+          <div class="dia f">D</div>
+        </div>
+        <div class="legenda">
+          <span><i style="background:var(--accent)"></i>trabalho</span>
+          <span><i style="background:var(--soft);border:1px solid var(--line)"></i>folga</span>
+        </div>
+        <p class="muted" style="margin-bottom:0">Duas folgas por semana, uma preferencialmente no domingo. Nunca mais de 6 dias seguidos.</p>
+      </div>
+    </div>
+
+    <div class="okbox">
+      <b>Não é opcional nem acordo entre as partes.</b> Virou regra constitucional.
+      Quem tem funcionário em escala 6×1 precisa ajustar antes da data.
+    </div>
+  </section>
+
+  <!-- ===== 2. QUANDO ===== -->
+  <section class="card">
+    <h2>O que muda, e quando</h2>
+    <p class="muted" style="margin-top:0">A mudança foi feita em duas etapas, com datas fixas.</p>
+
+    <div class="tempo">
+      <div class="marco agora">
+        <b>Hoje — 44 horas por semana</b>
+        <span>Escala 6×1 permitida. Cálculo da hora: salário ÷ <b>220</b></span>
+      </div>
+      <div class="marco futuro">
+        <b>16 de dezembro de 2026 — 42 horas por semana</b>
+        <span>Duas folgas obrigatórias. Cálculo da hora: salário ÷ <b>210</b></span>
+      </div>
+      <div class="marco">
+        <b>16 de dezembro de 2027 — 40 horas por semana</b>
+        <span>Cálculo da hora: salário ÷ <b>200</b></span>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <b>Atenção à primeira data.</b> Como a mudança cai no meio de dezembro,
+      <b>o mesmo mês terá duas regras</b>: dias 1 a 15 pela regra antiga, 16 a 31 pela nova.
+      É nesse mês partido que os erros de cálculo aparecem.
+    </div>
+  </section>
+
+  <!-- ===== 3. POR QUE A HORA FICA MAIS CARA ===== -->
+  <section class="card">
+    <h2>O salário não muda — mas a hora fica mais cara</h2>
+    <p style="margin-top:0">
+      O salário mensal é dividido pelo número de horas do mês para se saber quanto vale <b>cada hora</b>.
+      Esse número pelo qual se divide chama-se <b>divisor</b>.
+    </p>
+    <p>
+      Se a pessoa passa a trabalhar <b>menos horas pelo mesmo salário</b>, cada hora passa a valer <b>mais</b>.
+      Ninguém recebe aumento; o que muda é o preço da hora.
+    </p>
+
+    <div class="calc">
+      <label for="sal">Digite um salário mensal para ver</label>
+      <input id="sal" type="text" inputmode="decimal" value="2.200,00" autocomplete="off">
+      <div class="resultado">
+        <div class="bloco">
+          <span>Hora hoje</span>
+          <b id="h220">R$ 10,00</b>
+          <code>÷ 220</code>
+        </div>
+        <div class="bloco dest">
+          <span>A partir de 16/12/2026</span>
+          <b id="h210">R$ 10,48</b>
+          <code>÷ 210</code>
+        </div>
+        <div class="bloco">
+          <span>A partir de 16/12/2027</span>
+          <b id="h200">R$ 11,00</b>
+          <code>÷ 200</code>
+        </div>
+        <div class="bloco">
+          <span>A hora sobe</span>
+          <b id="pct">+4,76%</b>
+          <code>sem aumento de salário</code>
+        </div>
+      </div>
+      <p class="muted" style="margin-bottom:0;margin-top:12px">
+        Esse valor é o que multiplica <b>hora extra, adicional noturno, atraso e falta</b>.
+        É por isso que uma diferença pequena na hora vira dinheiro na folha.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 4. O MÊS PARTIDO ===== -->
+  <section class="card">
+    <h2>O problema do mês partido</h2>
+    <p style="margin-top:0">
+      Um funcionário com 10 horas extras em dezembro de 2026. Cinco horas foram feitas antes do dia 16,
+      cinco depois. O correto é calcular cada metade com a regra da sua época.
+    </p>
+
+    <div class="rolagem">
+      <table class="tab">
+        <thead>
+          <tr><th>Como o sistema calcula</th><th class="n">Valor pago</th><th class="n">Erro</th></tr>
+        </thead>
+        <tbody>
+          <tr class="destaque">
+            <td>Correto — 5 h ÷ 220 e 5 h ÷ 210</td>
+            <td class="n">R$ 153,57</td>
+            <td class="n">—</td>
+          </tr>
+          <tr>
+            <td>Usou ÷ 210 nas 10 horas</td>
+            <td class="n">R$ 157,14</td>
+            <td class="n" style="color:var(--bad)">pagou R$ 3,57 a mais</td>
+          </tr>
+          <tr>
+            <td>Usou ÷ 220 nas 10 horas</td>
+            <td class="n">R$ 150,00</td>
+            <td class="n" style="color:var(--bad)">pagou R$ 3,57 a menos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="muted" style="margin-top:12px">
+      Três reais e cinquenta parece pouco. Mas esse valor não fica só na hora extra: ele entra na base
+      de <b>INSS patronal, FGTS, provisão de férias e 13º salário</b> — que são calculados sobre um número
+      que já estava errado.
+    </p>
+  </section>
+
+  <!-- ===== 5. ESCALA DO ERRO ===== -->
+  <section class="card">
+    <h2>Quanto isso soma em uma empresa</h2>
+    <p class="muted" style="margin-top:0">
+      Erro de R$ 3,57 por funcionário, considerando apenas <b>um evento</b> (10 horas extras a 50%).
+      Ainda entram adicional noturno, atrasos, faltas e o reflexo no descanso semanal.
+    </p>
+
+    <div class="rolagem">
+      <table class="tab">
+        <thead><tr><th>Funcionários com o evento</th><th class="n">Diferença na folha</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td class="n">R$ 35,71</td></tr>
+          <tr><td>50</td><td class="n">R$ 178,57</td></tr>
+          <tr class="destaque"><td>200</td><td class="n">R$ 714,29</td></tr>
+          <tr><td>1.000</td><td class="n">R$ 3.571,43</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="aviso">
+      <b>Os dois lados têm custo.</b> Pagar a menos gera passivo trabalhista e divergência no eSocial.
+      Pagar a mais é dinheiro que não volta. Nos dois casos, a correção depois da folha fechada é
+      sempre mais caro do que a conferência antes.
+    </div>
+  </section>
+
+  <!-- ===== 6. O QUE O PROGRAMA FAZ ===== -->
+  <section class="card">
+    <h2>O que o programa faz</h2>
+    <p style="margin-top:0">
+      Ele descobre o que o sistema calculou, calcula o que deveria ter sido calculado, e mostra a diferença.
+      Cinco passos:
+    </p>
+
+    <div class="passos">
+      <div class="passo">
+        <div class="num">1</div>
+        <div><b>Explica a mudança</b><span>Para alinhar o entendimento antes de olhar número.</span></div>
+      </div>
+      <div class="passo">
+        <div class="num">2</div>
+        <div><b>Identifica os eventos</b><span>Cada empresa nomeia as rubricas de hora extra do seu jeito. O programa pergunta quais são.</span></div>
+      </div>
+      <div class="passo">
+        <div class="num">3</div>
+        <div><b>Monta a consulta</b><span>Em vez de escrever código, você copia a consulta pronta e roda no sistema. Ela busca o que foi calculado na folha, o que foi apontado no ponto e o histórico de jornada de cada pessoa.</span></div>
+      </div>
+      <div class="passo">
+        <div class="num">4</div>
+        <div><b>Recebe o resultado</b><span>Você cola o que o sistema devolveu. Não precisa digitar linha por linha.</span></div>
+      </div>
+      <div class="passo">
+        <div class="num">5</div>
+        <div><b>Aponta quem divergiu e por quê</b><span>A lista de funcionários com diferença, o valor, e a causa provável do erro.</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px">O diferencial está no "por quê"</h3>
+    <p class="muted" style="margin-top:0">
+      Dizer "esta linha está errada" não resolve. O programa testa as hipóteses de erro e diz qual foi:
+    </p>
+    <div class="exemplo">Divergente · R$ 6,01 a mais
+Valor do sistema bate com: jornada 210 no mês inteiro
+(o cadastro foi atualizado antes do dia 16 e valeu também para a 1ª quinzena)</div>
+    <p class="muted" style="margin-top:10px;margin-bottom:0">
+      Isso muda o conserto: o problema não está na fórmula do evento, está no cadastro do funcionário.
+    </p>
+  </section>
+
+  <!-- ===== 7. COMO AJUDA ===== -->
+  <section class="card">
+    <h2>Como isso ajuda a empresa</h2>
+    <div class="bens">
+      <div class="bem">
+        <div class="ico">1</div>
+        <div><b>Descobre o erro antes do funcionário</b>
+          <span>A conta errada já foi paga. Sem conferência, ela aparece na reclamação — ou na fiscalização.</span></div>
+      </div>
+      <div class="bem">
+        <div class="ico">2</div>
+        <div><b>Diz onde consertar</b>
+          <span>Aponta se o erro é de cadastro, de fórmula ou de parâmetro. Evita horas de investigação.</span></div>
+      </div>
+      <div class="bem">
+        <div class="ico">3</div>
+        <div><b>Vira documento</b>
+          <span>Depois de rodar, existe uma lista do que foi conferido, com data. Serve para auditoria e para mostrar serviço prestado.</span></div>
+      </div>
+      <div class="bem">
+        <div class="ico">4</div>
+        <div><b>Chega antes do prazo</b>
+          <span>A conferência em dezembro permite corrigir cadastro. Em janeiro, já é folha fechada e guia recolhida.</span></div>
+      </div>
+    </div>
+
+    <div class="okbox" style="margin-top:16px">
+      <b>Resumindo:</b> a mudança é obrigatória, cai no meio do mês, e o sistema pode estar calculando
+      com a regra errada sem avisar. O programa existe para descobrir isso em minutos, com o valor e o motivo.
+    </div>
+  </section>
+
+  <div class="nao-imprimir" style="text-align:center;margin:22px 0">
+    <a href="./"><button class="primary" style="font-size:1rem;padding:13px 26px">
+      Abrir o programa de conferência →
+    </button></a>
+  </div>
+
+  <footer>
+    <b>Base legal.</b> Emenda Constitucional nº 141, de 16 de outubro de 2026 —
+    duas folgas semanais remuneradas e redução da jornada sem redução de salário.
+    Decreto nº 13.173, de 19 de novembro de 2026 — divisores mensais de 210 (transição) e 200 (40 horas).
+    Portaria MTE nº 2.041, de 2026 — critérios dos dois repousos, limite de 6 dias consecutivos e
+    compensação por acordo ou convenção coletiva.<br><br>
+    <b>Observação sobre o divisor.</b> O Decreto fixou <b>210</b>. A documentação do fornecedor do sistema
+    ainda menciona uma segunda tese em discussão (252, pelas horas diárias × 30). Os números desta página
+    seguem o que está no Decreto. Se houver acordo ou convenção coletiva com divisor menor, aplica-se o
+    mais favorável ao trabalhador.<br><br>
+    <b>Exemplos.</b> Os valores usam salário de R$ 2.200,00 e 10 horas extras a 50% apenas para facilitar
+    a comparação; não representam caso real. Cálculo de dias úteis e repousos considera dezembro de 2026,
+    25/12 como feriado e sábado como repouso a partir do dia 16.
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "");
+
+function numeroBR(txt){
+  let s = String(txt).replace(/R\$|\s/g, "");
+  if (s.includes(",")) {
+    s = (s.lastIndexOf(".") > s.lastIndexOf(",")) ? s.replace(/,/g, "") : s.replace(/\./g, "").replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+    s = s.replace(/\./g, "");
+  }
+  const n = Number(s);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+const brl = (n, c = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+
+function atualizar(){
+  const sal = numeroBR($("#sal").value);
+  if (sal === null) {
+    $("#h220").textContent = $("#h210").textContent = $("#h200").textContent = "—";
+    $("#pct").textContent = "—";
+    $("#sal").setAttribute("aria-invalid", "true");
+    return;
+  }
+  $("#sal").removeAttribute("aria-invalid");
+  const h220 = sal / 220, h210 = sal / 210, h200 = sal / 200;
+  $("#h220").textContent = "R$ " + brl(h220, 4);
+  $("#h210").textContent = "R$ " + brl(h210, 4);
+  $("#h200").textContent = "R$ " + brl(h200, 4);
+  $("#pct").textContent = "+" + brl((h210 / h220 - 1) * 100, 2) + "%";
+}
+
+$("#sal").addEventListener("input", atualizar);
+atualizar();
+
+try {
+  const t = localStorage.getItem("confJornada5x2.v2.tema");
+  if (t) document.documentElement.dataset.theme = t;
+} catch (e) {}
+
+$("#btTema").onclick = () => {
+  const r = document.documentElement;
+  const escuro = r.dataset.theme ? r.dataset.theme === "dark"
+                                  : matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme = escuro ? "light" : "dark";
+  try { localStorage.setItem("confJornada5x2.v2.tema", r.dataset.theme); } catch (e) {}
+};
+</script>
+</body>
+</html>
