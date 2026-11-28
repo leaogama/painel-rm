@@ -923,9 +923,12 @@ async function enviar(){
     try { j = JSON.parse(txt); } catch(e){}
 
     if (j && j.ok){
+      // Reporta o que o SERVIDOR confirmou, não o que tentamos enviar.
+      const gravadas = (typeof j.gravadas === 'number') ? j.gravadas : respostas.length;
+      const aba = j.aba ? ' (aba “' + esc(j.aba) + '”)' : '';
       s.className = 'info';
-      s.innerHTML = '<b>Enviado.</b> ' + respostas.length + ' resposta(s) gravada(s) na ' +
-                    'planilha. O DATA já pode ler.';
+      s.innerHTML = '<b>Enviado.</b> ' + gravadas + ' resposta(s) confirmada(s) na ' +
+                    'planilha' + aba + '. O DATA já pode ler.';
       bt.textContent = 'Enviado ✓';
     } else {
       throw new Error(j && j.erro ? j.erro : ('resposta inesperada: ' + txt.slice(0, 160)));

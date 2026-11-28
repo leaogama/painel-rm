@@ -180,16 +180,6 @@ function json_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function abaDaOrigem_(nome) {
-  var planilha = SpreadsheetApp.getActiveSpreadsheet();
-  var aba = planilha.getSheetByName(nome);
-  if (!aba) {
-    aba = planilha.insertSheet(nome);
-    aba.setFrozenRows(1);
-  }
-  return aba;
-}
-
 /** Cabeçalho atual da aba (linha 1), ou [] se estiver vazia. */
 function cabecalhoDe_(aba) {
   if (aba.getLastColumn() < 1 || aba.getLastRow() < 1) return [];
@@ -228,15 +218,22 @@ function doPost(e) {
     }
 
     var nomeAba = normalizaOrigem_(payload.origem);
-    var aba = abaDaOrigem_(nomeAba);
+    var planilha = SpreadsheetApp.getActiveSpreadsheet();
 
-    var existentes = cabecalhoDe_(aba);
+    // IMPORTANTE: valida ANTES de criar a aba. Antes eu criava a aba primeiro e
+    // só depois validava — então um payload inválido deixava uma aba vazia como
+    // lixo. Quem tivesse a URL podia encher a planilha de abas vazias.
+    var aba = planilha.getSheetByName(nomeAba);
+    var existentes = aba ? cabecalhoDe_(aba) : [];
     var plano = planeja_(payload, existentes);
 
     if (plano.erro) {
-      // Nada foi gravado. A aba pode ter sido criada agora — não removemos,
-      // é mais seguro deixar vazia com cabeçalho do que sumir com dado antigo.
-      return json_({ ok: false, erro: plano.erro, aba: nomeAba });
+      return json_({ ok: false, erro: plano.erro, aba: nomeAba, criou_aba: false });
+    }
+
+    if (!aba) {
+      aba = planilha.insertSheet(nomeAba);
+      aba.setFrozenRows(1);
     }
 
     // Cabeçalho: cria se vazio, ou complementa se surgiram colunas novas
