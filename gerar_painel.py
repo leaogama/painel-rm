@@ -13,8 +13,8 @@ from datetime import date
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 PERGUNTAS = os.path.join(AQUI, "perguntas.json")
-NATUREZAS = os.path.join(RAIZ, "naturezas-rubrica-codincCP.json")
-SAIDA = os.path.join(AQUI, "painel-catia-rm.html")
+NATUREZAS = os.path.join(AQUI, "naturezas-rubrica-codincCP.json")
+SAIDA = os.path.join(AQUI, "index.html")
 
 
 def carrega_naturezas() -> tuple[list[dict], list[dict]]:
