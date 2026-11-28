@@ -9,18 +9,22 @@ com as colunas que ele quiser. Sem backend, sem servidor, sem custo.
 
 | Item | Estado |
 |---|---|
-| Endpoint | `https://script.google.com/macros/s/AKfycbz.../exec` (código `AKfycbzHuUI9...`) |
-| Versão publicada | **2** — receptor universal |
+| Endpoint | `https://script.google.com/macros/s/AKfycbwSd6CX.../exec` — implantação **versionada 3**, `ANYONE_ANONYMOUS` |
+| Script ID | `1clmRJDAUWZwM4vAEFVGOwDhEjNA0Y64rW87hvnIIqHdoGLtsom56sxZk` |
+| Gerenciado por | **API/clasp** (`leaogama@gmail.com`) — não precisa mais clicar no navegador |
 | Planilha | **Painel RM - respostas** |
 | Aba de destino | **`painel-rm`** (nome vem do campo `origem` do painel) |
 | Colunas | Quando · De · Tema · Prioridade · Pergunta · Resposta · Origem |
-| Envio pelo painel | ✅ testado no navegador: *"Enviado. 1 resposta(s) confirmada(s) na planilha (aba "painel-rm")"* |
+| Envio pelo painel | ✅ testado: *"Enviado. 1 resposta(s) confirmada(s) na planilha (aba "painel-rm")"* |
+
+**Histórico de incidente (28/11/2026).** A URL antiga (`AKfycbzHuUI9...`) **morreu com 404** quando
+a implantação foi substituída — o painel publicado ficou apontando para uma URL morta sem avisar.
+Corrigido apontando para a implantação versionada 3. Lição: **implantação @HEAD não serve público**
+(redireciona para login), e toda troca de implantação exige conferir a URL publicada depois.
 
 **Atenção — mudança de aba.** A versão antiga gravava em `Respostas`. A universal grava numa aba com
-o nome do `origem` enviado, então o painel RM agora escreve em **`painel-rm`**. As 8 linhas que
+o nome do `origem` enviado, então o painel RM agora escreve em **`painel-rm`**. As 9 linhas que
 estavam em `Respostas` são testes antigos e podem ser apagadas.
-
-Editar a implantação existente **mantém a mesma URL `/exec`** — nada muda no painel.
 
 ---
 

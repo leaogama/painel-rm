@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência Jornada 5×2 — Simples</title>
+<style>
+:root{
+  --bg:#f0f4ff;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+  --accent:#4f46e5;--accent2:#7c3aed;--ok:#059669;--okbg:#d1fae5;
+  --bad:#dc2626;--badbg:#fee2e2;--warn:#d97706;--warnbg:#fef3c7;
+  --soft:#f8fafc;--shadow:0 4px 20px -4px rgba(15,23,42,.12);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0b1220;--card:#131c2e;--ink:#f1f5f9;--muted:#94a3b8;--line:#1e293b;
+  --accent:#818cf8;--accent2:#a78bfa;--ok:#34d399;--okbg:#064e3b;
+  --bad:#f87171;--badbg:#450a0a;--warn:#fbbf24;--warnbg:#422006;
+  --soft:#1e293b;--shadow:0 4px 24px -6px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#0b1220;--card:#131c2e;--ink:#f1f5f9;--muted:#94a3b8;--line:#1e293b;
+  --accent:#818cf8;--accent2:#a78bfa;--ok:#34d399;--okbg:#064e3b;
+  --bad:#f87171;--badbg:#450a0a;--warn:#fbbf24;--warnbg:#422006;
+  --soft:#1e293b;--shadow:0 4px 24px -6px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.45rem;margin:0;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:0 0 10px}
+.muted{color:var(--muted);font-size:.9rem}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:9px 14px;display:inline-flex;align-items:center;gap:7px;
+  transition:.15s}
+button:hover{border-color:var(--accent);transform:translateY(-1px)}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;font-weight:600}
+button.ghost{background:transparent}
+button.small{padding:5px 10px;font-size:.85rem}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-color:var(--accent)}
+label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.hidden{display:none!important}
+
+/* HEADER */
+.top{max-width:1100px;margin:0 auto;padding:18px 20px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#a855f7);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* STEPPER */
+.stepper{max-width:1100px;margin:0 auto 18px;padding:0 20px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step-btn{flex:1;min-width:120px;text-align:left;padding:12px 14px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.step-btn.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.step-btn.done .num{background:var(--ok);color:#fff}
+.step-btn .num{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;
+  font-weight:700;font-size:.85rem;flex:none}
+.step-btn.active .num{background:var(--accent);color:#fff}
+.step-btn .txt b{display:block;font-size:.9rem;color:var(--ink)}
+.step-btn .txt span{font-size:.75rem;color:var(--muted)}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.hero-box{background:linear-gradient(120deg,#312e81,#5b21b6 60%,#7e22ce);color:#fff;border-radius:18px;padding:22px;margin-bottom:16px}
+.hero-box h2{color:#fff;margin:0 0 6px}
+.hero-box p{margin:0;opacity:.9;font-size:.95rem}
+.big-num{font-size:2rem;font-weight:800;letter-spacing:-.03em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center}
+.tile .bola{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;flex:none}
+.tile.ok .bola{background:var(--okbg)}.tile.bad .bola{background:var(--badbg)}.tile.warn .bola{background:var(--warnbg)}
+.tile b{display:block;font-size:1.35rem;line-height:1.1}
+.tile span{font-size:.8rem;color:var(--muted)}
+
+/* TABELA */
+.scroll{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--soft);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);z-index:1}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.dif-p{color:#2563eb;font-weight:700}.dif-n{color:var(--bad);font-weight:700}
+.st{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:600}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}.st.pend{background:var(--warnbg);color:var(--warn)}
+.func{display:flex;align-items:center;gap:8px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.7rem;font-weight:700;flex:none}
+.ev{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px;padding:2px 8px;font-size:.8rem}
+.memo{background:var(--soft)}
+.memo td{white-space:normal;padding:12px}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.passo span{display:block;font-size:.7rem;text-transform:uppercase;color:var(--muted)}
+.passo b{display:block;font-size:1.05rem}
+.passo code{font-size:.75rem;color:var(--muted);display:block;margin-top:2px}
+.passo.total{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.aviso{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* WIZARD */
+.wizard-card{text-align:center;padding:28px 20px}
+.wizard-card .ilustra{font-size:2.8rem;margin-bottom:8px}
+.wizard-card h2{font-size:1.35rem}
+.wizard-card p{max-width:520px;margin:8px auto 18px;color:var(--muted)}
+.big-btn{font-size:1.05rem;padding:14px 28px}
+
+/* SQL BOX */
+pre.sql{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow:auto;font-size:.78rem;max-height:340px;text-align:left}
+.copy-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+
+/* CHECKLIST */
+.check-item{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.check-item:has(:checked){background:var(--okbg);border-color:transparent}
+.check-item input{margin-top:3px;width:18px;height:18px;accent-color:var(--ok);flex:none}
+
+/* TOAST */
+.toast{position:fixed;right:16px;bottom:16px;background:#1e293b;color:#fff;padding:12px 18px;border-radius:12px;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+/* EMPTY */
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.empty .ilustra{font-size:2.5rem}
+
+/* RESPONSIVE */
+@media (max-width:700px){
+  .step-btn .txt span{display:none}
+  .step-btn{min-width:auto;padding:10px}
+  .top{padding:12px}
+  main{padding:0 12px 32px}
+}
+@media print{
+  .top-actions,.stepper,button:not(.no-print),.chips{display:none!important}
+  body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}
+  .scroll{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">
+    <div class="logo-badge">5×2</div>
+    <div>
+      <h1>Conferência da Folha</h1>
+      <div class="muted" id="subtitulo">Mudança de jornada · Dezembro 2026</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btExemplo" title="Carregar dados de exemplo">✨ Exemplo</button>
+    <button id="btBackup" title="Salvar backup">💾 Backup</button>
+    <button id="btRestaurar">📂 Abrir</button>
+    <input type="file" id="arqBackup" accept=".json" hidden>
+    <button id="btTema" title="Tema claro/escuro">🌓</button>
+    <button id="btLimpar" title="Limpar tudo">🗑️</button>
+  </div>
+</header>
+
+<nav class="stepper" aria-label="Passos">
+  <div class="steps">
+    <button class="step-btn active" data-step="1"><span class="num">1</span><span class="txt"><b>Começar</b><span>Entenda o que muda</span></span></button>
+    <button class="step-btn" data-step="2"><span class="num">2</span><span class="txt"><b>Códigos</b><span>Eventos do RM</span></span></button>
+    <button class="step-btn" data-step="3"><span class="num">3</span><span class="txt"><b>Consulta</b><span>Copie o SQL</span></span></button>
+    <button class="step-btn" data-step="4"><span class="num">4</span><span class="txt"><b>Colar dados</b><span>Resultado do RM</span></span></button>
+    <button class="step-btn" data-step="5"><span class="num">5</span><span class="txt"><b>Resultado</b><span>Quem divergiu</span></span></button>
+  </div>
+</nav>
+
+<main>
+  <!-- PASSO 1: EXPLICAÇÃO SIMPLES -->
+  <section id="step-1">
+    <div class="hero-box">
+      <h2>O que está acontecendo?</h2>
+      <p>A partir de <b>16 de dezembro de 2026</b> a jornada máxima cai de 44 h para 42 h por semana.
+      O salário continua o mesmo, então <b>cada hora vale mais</b>. Horas extras, adicional noturno e atrasos da primeira quinzena ainda usam o valor antigo. Depois do dia 16 usam o valor novo.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="bola" style="background:#e0e7ff">📅</div>
+        <div><b>01–15/12</b><span>Divisor 220 (antigo)</span></div>
+      </div>
+      <div class="tile">
+        <div class="bola" style="background:#ede9fe">📅</div>
+        <div><b>16–31/12</b><span>Divisor 210 (novo)</span></div>
+      </div>
+      <div class="tile">
+        <div class="bola" style="background:#d1fae5">↑</div>
+        <div><b>+4,76%</b><span>Valor-hora sobe</span></div>
+      </div>
+      <div class="tile">
+        <div class="bola" style="background:#fef3c7">⚠</div>
+        <div><b>Risco</b><span>RM pode misturar os dois</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Exemplo bem simples</h2>
+      <p class="muted" style="margin-top:0">Funcionário ganha R$ 2.200,00 por mês.</p>
+      <div class="row" style="margin-top:12px">
+        <div class="passo" style="flex:1;min-width:200px">
+          <span>Valor da hora ANTES (÷220)</span>
+          <b>R$ 10,00</b>
+          <code>2.200 ÷ 220</code>
+        </div>
+        <div class="passo" style="flex:1;min-width:200px">
+          <span>Valor da hora DEPOIS (÷210)</span>
+          <b>R$ 10,48</b>
+          <code>2.200 ÷ 210</code>
+        </div>
+        <div class="passo total" style="flex:1;min-width:200px">
+          <span>10 h extra 50% em cada período</span>
+          <b>R$ 150 + R$ 157 = R$ 307</b>
+          <code>Se o RM usar só 210 o mês todo → paga a mais</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="card wizard-card">
+      <div class="ilustra">🚀</div>
+      <h2>Pronto para conferir a folha do cliente?</h2>
+      <p>Em 4 cliques você vai do zero até a lista de quem divergiu. Não precisa saber SQL nem fórmula.</p>
+      <button class="primary big-btn" data-goto="2">Começar agora →</button>
+    </div>
+  </section>
+
+  <!-- PASSO 2: CÓDIGOS DE EVENTO -->
+  <section id="step-2" class="hidden">
+    <div class="card">
+      <h2>Quais eventos o RM usa?</h2>
+      <p class="muted">Digite os códigos que aparecem na ficha financeira do cliente.
+      Se não souber, deixe em branco e digite os valores depois na mão.</p>
+    </div>
+
+    <div class="card">
+      <div id="gradeEventos"></div>
+      <button id="btEvento" class="small" style="margin-top:10px">+ Outro tipo de evento</button>
+    </div>
+
+    <div class="card">
+      <h2>DSR e adicionais da base</h2>
+      <div class="row">
+        <label style="flex:1;min-width:200px">Código(s) do DSR sobre variáveis
+          <input data-cfg="codDsr" placeholder="Ex.: 0015, 0150">
+        </label>
+        <label style="flex:1;min-width:200px">Códigos que entram na base da hora (insalubridade, periculosidade…)
+          <input data-cfg="codBase" placeholder="Ex.: 0100, 0101">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Datas e divisores (já vêm prontos)</h2>
+      <div class="row">
+        <label>Data da mudança<input type="date" data-cfg="dataMud"></label>
+        <label>Divisor antes<input type="number" data-cfg="divA" min="1"></label>
+        <label>Divisor depois<input type="number" data-cfg="divB" min="1"></label>
+        <label>Tolerância R$<input type="number" step="0.01" min="0" data-cfg="tol"></label>
+        <label>Competência<input type="month" data-cfg="comp"></label>
+        <label>Feriados do mês<input data-cfg="feriados" placeholder="25"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="inline" style="flex-direction:row;align-items:center;gap:8px;font-weight:400">
+          <input type="checkbox" data-cfg="sabado"> Sábado conta como repouso a partir da mudança
+        </label>
+        <button id="btCalendario" class="small">Recalcular dias úteis</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label>Úteis A<input type="number" data-cfg="uA" min="0"></label>
+        <label>Repousos A<input type="number" data-cfg="rA" min="0"></label>
+        <label>Úteis B<input type="number" data-cfg="uB" min="0"></label>
+        <label>Repousos B<input type="number" data-cfg="rB" min="0"></label>
+        <label>Método DSR
+          <select data-cfg="metodo">
+            <option value="mes">Mês inteiro</option>
+            <option value="periodo">Por período</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <button data-goto="1">← Voltar</button>
+      <button class="primary" data-goto="3">Próximo: gerar consulta →</button>
+    </div>
+  </section>
+
+  <!-- PASSO 3: SQL -->
+  <section id="step-3" class="hidden">
+    <div class="card wizard-card" style="text-align:left">
+      <h2 style="text-align:center">📋 Faça esta consulta no cliente</h2>
+      <p style="text-align:center;max-width:100%">Copie o SQL abaixo, rode no RM (Consulta SQL) ou no SSMS e depois volte aqui com o resultado.</p>
+
+      <div class="row" style="margin:16px 0">
+        <label style="flex:1">Onde vai rodar?
+          <select data-cfg="alvo">
+            <option value="rm">RM – Consulta SQL (com parâmetros)</option>
+            <option value="ssms">SSMS (com DECLARE)</option>
+          </select>
+        </label>
+        <label>Início do Ponto<input type="date" data-cfg="ptoIni"></label>
+        <label>Fim do Ponto<input type="date" data-cfg="ptoFim"></label>
+        <label>Coligada (SSMS)<input type="number" data-cfg="colig"></label>
+        <label>Nº período (SSMS)<input type="number" data-cfg="periodo"></label>
+      </div>
+
+      <div class="copy-bar">
+        <button class="primary" id="btCopiarSql">📋 Copiar SQL completo</button>
+        <span id="msgSql" class="muted"></span>
+      </div>
+      <div id="avisoSql"></div>
+      <pre class="sql" id="sql">-- preencha os códigos de evento no passo 2</pre>
+    </div>
+
+    <div class="card">
+      <h2>O que fazer no RM (passo a passo)</h2>
+      <ol style="margin:0;padding-left:20px;line-height:1.8">
+        <li>Abra o RM → <b>Global → Consulta SQL</b> (ou SSMS).</li>
+        <li>Cole o texto acima e execute (no RM ele pede coligada, ano, mês, período e datas do ponto).</li>
+        <li>Selecione <b>todo o resultado com o cabeçalho</b> e copie (Ctrl+C).</li>
+        <li>Volte aqui e vá para o <b>passo 4</b>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Antes de rodar pela 1ª vez — confira as colunas</h2>
+      <p class="muted">Esta consulta deve retornar 22 linhas. Se faltar alguma coluna, a extração principal pode falhar.</p>
+      <pre class="sql" id="sqlColunas"></pre>
+    </div>
+
+    <div class="row" style="justify-content:space-between">
+      <button data-goto="2">← Voltar</button>
+      <button class="primary" data-goto="4">Já tenho o resultado →</button>
+    </div>
+  </section>
+
+  <!-- PASSO 4: COLAR DADOS -->
+  <section id="step-4" class="hidden">
+    <div class="card">
+      <h2>Cole o resultado aqui</h2>
+      <p class="muted">Pode colar direto do SSMS, do Excel ou de um CSV. O programa reconhece TAB, ponto-e-vírgula ou vírgula.</p>
+      <p class="muted">Colunas esperadas: <code>CHAPA; NOME; SALARIO; BASE_ADIC; JORNADA_A; JORNADA_B; JORNADA_CADASTRO; TIPO; HORAS_A; HORAS_B; HORAS_TOTAL; VALOR_RM</code></p>
+      <textarea id="colar" rows="8" placeholder="Cole aqui o resultado completo (com cabeçalho)…" style="font-family:Consolas,monospace;font-size:12px;margin-top:8px"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="btSubstituir">Importar e substituir tudo</button>
+        <button id="btImportar">Acrescentar aos dados atuais</button>
+        <button id="btArquivo">Ler arquivo .csv / .txt</button>
+        <input type="file" id="arqCsv" accept=".csv,.txt,.tsv" hidden>
+        <span id="msgImport" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;justify-content:space-between">
+        <button id="btNova" class="small">+ Linha manual</button>
+        <label style="min-width:200px">Buscar<input id="dBusca" placeholder="Chapa ou nome"></label>
+      </div>
+      <div class="scroll" id="gradeDados"></div>
+    </div>
+
+    <div class="row" style="justify-content:space-between">
+      <button data-goto="3">← Voltar</button>
+      <button class="primary" data-goto="5">Ver resultado da conferência →</button>
+    </div>
+  </section>
+
+  <!-- PASSO 5: RESULTADO -->
+  <section id="step-5" class="hidden">
+    <div id="heroi"></div>
+    <div class="tiles" id="tiles"></div>
+    <div id="grafico" class="hidden"></div>
+
+    <div class="card">
+      <div class="chips" id="chips"></div>
+      <div class="row" style="margin-bottom:10px">
+        <label style="min-width:180px">Buscar<input id="fBusca" type="search" placeholder="Chapa ou nome"></label>
+        <label>Evento<select id="fTipo"><option value="">Todos</option></select></label>
+        <button id="btCsv">📥 Exportar CSV</button>
+        <button id="btPrint">🖨️ Imprimir / PDF</button>
+      </div>
+      <p class="muted" style="margin:0 0 8px">Diferença = valor do RM − valor esperado. Clique no 👁 para ver a conta completa.</p>
+      <div class="scroll" id="gradeConf"></div>
+    </div>
+
+    <div class="card">
+      <h2>Checklist do que revisar no RM</h2>
+      <div id="progCheck"></div>
+      <div id="checklist"></div>
+    </div>
+
+    <div class="row" style="justify-content:space-between">
+      <button data-goto="4">← Voltar aos dados</button>
+      <button data-goto="1">Recomeçar</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const CHAVE = "confJornada5x2.v2";
+const EVENTOS_PADRAO = [
+  {tipo:"HE50", desc:"Hora extra 50%", fator:1.5, dsr:true, nat:"P", codA:"", codB:""},
+  {tipo:"HE100", desc:"Hora extra 100%", fator:2, dsr:true, nat:"P", codA:"", codB:""},
+  {tipo:"HE50N", desc:"Hora extra 50% noturna", fator:1.8, dsr:true, nat:"P", codA:"", codB:""},
+  {tipo:"ADN", desc:"Adicional noturno 20%", fator:0.2, dsr:true, nat:"P", codA:"", codB:""},
+  {tipo:"ATRASO", desc:"Atraso / falta em horas", fator:1, dsr:false, nat:"D", codA:"", codB:""}
+];
+const CHECK = [
+  ["jor","Jornada mensal no cadastro alterada em 16/12 (210 h = 12.600 minutos), com motivo de mudança salarial e registro no histórico."],
+  ["menor","Funcionários com jornada contratual menor que 210 (180, 150, parcial) ficaram fora da alteração global."],
+  ["hor","Horários 5×2 novos criados e vinculados (não alterar os antigos)."],
+  ["he1","Evento específico, com fórmula pelo divisor 220, para HE realizadas de 01 a 15/12."],
+  ["atr","Atrasos e faltas em horas da 1ª quinzena com evento/fórmula pelo divisor 220."],
+  ["form","Fórmulas com 220 fixo ou que leem a jornada do cadastro revisadas."],
+  ["dsr","Parâmetros de DSR do funcionário e contagem de úteis/repousos da competência revisados."],
+  ["pto","Período de apuração do Ponto cruzando 16/12 conferido."],
+  ["rec","Médias em horas em férias, 13º e rescisão simuladas antes e depois de 16/12."],
+  ["12x36","12×36 e turnos de revezamento: média mensal e CCT/ACT."],
+  ["cct","CCT/ACT: cláusulas incompatíveis perdem efeito; divisor mais favorável conferido."],
+  ["esoc","eSocial S-2206 com a nova jornada semanal."],
+  ["int","Se houver Ahgora: envio dos gatilhos de horário e carga horária."]
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dec = (n,c=2) => n.toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c});
+const r2 = n => Math.sign(n)*Math.round((Math.abs(n)+1e-9)*100)/100;
+const vazio = v => v===undefined||v===null||String(v).trim()===""||String(v).trim().toUpperCase()==="NULL";
+
+function numero(v, milhar=true){
+  if(vazio(v)) return null;
+  let s = String(v).replace(/R\$|\s/g,"");
+  if(s.includes(",")){
+    if(s.lastIndexOf(".")>s.lastIndexOf(",")) s = s.replace(/,/g,"");
+    else s = s.replace(/\./g,"").replace(",",".");
+  } else if(milhar && /^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,"");
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+function horas(v){
+  if(vazio(v)) return null;
+  const m = String(v).trim().match(/^(\d+):([0-5]\d)(:\d\d)?$/);
+  if(m) return Number(m[1])+Number(m[2])/60;
+  const n = numero(v,false);
+  return n!==null && n<0 ? NaN : n;
+}
+function jornada(v){ const n=numero(v); return n===null?null:(n>744?n/60:n); }
+
+function calendario(c){
+  const m = /^(\d{4})-(\d{2})$/.exec(c.comp); if(!m) return null;
+  const ano=+m[1], mes=+m[2], n=new Date(ano,mes,0).getDate();
+  const fer = new Set(String(c.feriados).split(/[^0-9]+/).filter(Boolean).map(Number));
+  const o = {uA:0,rA:0,uB:0,rB:0};
+  for(let d=1;d<=n;d++){
+    const iso = `${c.comp}-${String(d).padStart(2,"0")}`;
+    const p = iso < c.dataMud ? "A" : "B";
+    const ds = new Date(ano,mes-1,d).getDay();
+    const rep = ds===0 || fer.has(d) || (c.sabado && p==="B" && ds===6);
+    o[(rep?"r":"u")+p]++;
+  }
+  return o;
+}
+
+function padrao(){
+  const cfg = {
+    cliente:"", dataMud:"2026-12-16", divA:220, divB:210, tol:0.02, arred:"",
+    comp:"2026-12", feriados:"25", sabado:true, metodo:"mes",
+    colig:1, periodo:1, alvo:"rm", codDsr:"", codBase:"",
+    ptoIni:"2026-12-01", ptoFim:"2026-12-31"
+  };
+  Object.assign(cfg, calendario(cfg));
+  return {cfg, eventos:structuredClone(EVENTOS_PADRAO), linhas:[], dsr:{}, check:{}};
+}
+
+let E = padrao(), seq = 1, aviso = "", passoAtual = 1;
+const abertas = new Set();
+
+function carregar(o){
+  const b = padrao();
+  E = {
+    cfg:{...b.cfg, ...o.cfg},
+    eventos: Array.isArray(o.eventos) ? o.eventos : b.eventos,
+    linhas: Array.isArray(o.linhas) ? o.linhas : [],
+    dsr: o.dsr || {},
+    check: o.check || {}
+  };
+  seq = 1;
+  E.linhas.forEach(l => l.id = seq++);
+}
+try { const s = localStorage.getItem(CHAVE); if(s) carregar(JSON.parse(s)); } catch(e){}
+function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(E)); aviso=""; } catch(e){ aviso="Não foi possível salvar automaticamente. Use Backup."; } }
+
+/* ---------- CÁLCULO (mesmo motor do original, mais robusto) ---------- */
+const vh = (base,div) => { const v=base/div, c=E.cfg.arred; return c===""?v:Math.round(v*10**c)/10**c; };
+const evento = t => E.eventos.find(e => e.tipo.toUpperCase() === String(t).trim().toUpperCase());
+
+function calcLinha(l){
+  const c=E.cfg, ev=evento(l.tipo);
+  const r = {l, ev, tipo:String(l.tipo).toUpperCase(), desc:ev?ev.desc:l.tipo, chapa:l.chapa, nome:l.nome, avisos:[]};
+  const sal=numero(l.salario), ad=numero(l.adic)??0;
+  const jA = jornada(l.jornA) ?? Number(c.divA);
+  const jB = jornada(l.jornB) ?? (jA > c.divB ? Number(c.divB) : jA);
+  let hA=horas(l.hA), hB=horas(l.hB);
+  const hT=horas(l.hT), rm=numero(l.rm);
+  r.rm = rm;
+  const cad = jornada(l.jornCad);
+  if(cad!==null && !Number.isNaN(cad) && Math.abs(cad-jB)>0.01)
+    r.avisos.push(`Cadastro com jornada ${dec(cad)} h; esperado ${dec(jB)} h a partir da mudança.`);
+  const falta = m => { r.status="pend"; r.msg=m; return r; };
+  if(!ev) return falta("Tipo de evento não cadastrado");
+  if([sal,ad,jA,jB,hA,hB,hT,rm].some(Number.isNaN)) return falta("Número ou hora inválidos");
+  if(sal===null || sal<=0) return falta("Informe o salário");
+  if(!(jA>0 && jB>0)) return falta("Jornada inválida");
+  Object.assign(r, {sal, ad, jA, jB, vA:vh(sal+ad,jA), vB:vh(sal+ad,jB)});
+  if(hA===null && hB===null){
+    if(hT===null) return falta("Informe as horas");
+    r.msg = `Separe as ${dec(hT)} h por período. Tudo em A: ${brl(r2(hT*r.vA*ev.fator))}; tudo em B: ${brl(r2(hT*r.vB*ev.fator))}`;
+    r.status="pend"; return r;
+  }
+  hA = hA??0; hB = hB??0;
+  if(hT!==null && Math.abs(hA+hB-hT)>0.02) r.avisos.push(`A + B = ${dec(hA+hB)} h difere do total ${dec(hT)} h.`);
+  r.hA=hA; r.hB=hB; r.brutoA=hA*r.vA*ev.fator; r.brutoB=hB*r.vB*ev.fator;
+  r.esp = r2(r.brutoA + r.brutoB);
+  return comparar(r, () => diagHoras(r));
+}
+
+function comparar(r, diag){
+  if(r.rm===null){ r.status="pend"; r.msg="Informe o valor do RM"; return r; }
+  r.dif = r2(r.rm - r.esp);
+  if(Math.abs(r.dif) <= Number(E.cfg.tol)+1e-9){ r.status="ok"; r.msg="OK"; }
+  else { r.status="bad"; r.msg="Divergente"; r.diag = diag(); }
+  return r;
+}
+const bate = (a,b) => Math.abs(r2(a)-b) <= Math.max(Number(E.cfg.tol),0.02)+1e-9;
+
+function diagHoras(r){
+  const c=E.cfg, A=+c.divA, B=+c.divB, f=r.ev.fator, out=[];
+  const pares = [
+    [r.jA, r.jB, ""],
+    [r.jB, r.jB, `jornada ${r.jB} no mês inteiro (RM leu o cadastro novo também para o período A)`],
+    [r.jA, r.jA, `jornada ${r.jA} no mês inteiro (cadastro ou fórmula do período B não atualizados)`],
+    [r.jB, r.jA, "divisores invertidos entre os períodos"],
+    [A, A, `divisor ${A} no mês inteiro`],
+    [B, B, `divisor ${B} no mês inteiro`],
+    [r.jA, 252, `divisor ${r.jA} em A e 252 em B`],
+    [252, 252, "divisor 252 no mês inteiro"]
+  ];
+  const bases = [[r.sal+r.ad,""]];
+  if(r.ad) bases.push([r.sal,"sem os adicionais na base"]);
+  for(const [base,tb] of bases)
+    for(const [a,b,t] of pares){
+      const txt = [t,tb].filter(Boolean).join("; ");
+      if(txt && !out.includes(txt) && !out.length && bate((r.hA*vh(base,a)+r.hB*vh(base,b))*f, r.rm))
+        out.push(txt);
+    }
+  if(out.length) return "Valor do RM bate com: " + out[0] + ".";
+  const med = (r.hA+r.hB) ? r.esp/(r.hA+r.hB) : r.vB*f;
+  return `Nenhum padrão conhecido. A diferença equivale a ${dec(Math.abs(r.dif)/(med||1))} h deste evento: conferir horas, percentual, base e arredondamento.`;
+}
+
+function calcDsr(chapa, linhas){
+  const c=E.cfg, base=linhas.filter(x=>x.ev&&x.ev.dsr);
+  if(!base.length && !(chapa in E.dsr)) return null;
+  const r = {tipo:"DSR", desc:"DSR sobre variáveis", chapa, nome:linhas[0]?.nome??"", isDsr:true, avisos:[], ev:{nat:"P"}};
+  r.rm = numero(E.dsr[chapa]?.rm);
+  if(Number.isNaN(r.rm)){ r.status="pend"; r.msg="Valor RM inválido"; return r; }
+  if(!base.length){ r.status="pend"; r.msg="Sem eventos base para o DSR"; return r; }
+  if(base.some(x=>x.esp===undefined)){ r.status="pend"; r.msg="Complete os eventos base"; return r; }
+  const soma = k => base.reduce((s,x)=>s+(x[k]??0),0);
+  r.bA=soma("brutoA"); r.bB=soma("brutoB"); r.base=soma("esp");
+  const dA=r2(r.bA), dB=r2(r.base-dA);
+  const f = (a,b,d,m) => {
+    if(m==="mes"){ const u=+d.uA+ +d.uB; return u ? (a+b)/u*(+d.rA+ +d.rB) : NaN; }
+    return (+d.uA ? a/d.uA*d.rA : 0) + (+d.uB ? b/d.uB*d.rB : 0);
+  };
+  r.esp = r2(f(dA,dB,c,c.metodo));
+  if(!Number.isFinite(r.esp)){ r.status="pend"; r.msg="Informe os dias úteis"; return r; }
+  return comparar(r, () => {
+    const comRm = base.every(x => x.rm!==null && x.rm!==undefined);
+    const fontes = [["sobre os valores esperados", dA, dB]];
+    if(comRm){
+      const t = base.reduce((s,x)=>s+x.rm,0), p = r.base ? dA/r.base : 0;
+      fontes.push(["sobre os valores que o RM calculou nos eventos (corrigir primeiro os eventos de origem)", t*p, t*(1-p)]);
+    }
+    for(const [tf,a,b] of fontes)
+      for(const sab of [c.sabado, !c.sabado])
+        for(const m of [c.metodo, c.metodo==="mes"?"periodo":"mes"]){
+          const d = sab===c.sabado ? c : calendario({...c,sabado:sab});
+          if(!d) continue;
+          if(bate(f(a,b,d,m), r.rm))
+            return `Valor do RM bate com DSR ${tf}, método ${m==="mes"?"mês inteiro":"por período"}, ${sab?"com":"sem"} sábado como repouso em B.`;
+        }
+    return "Nenhum padrão conhecido: conferir dias úteis, repousos, feriados e eventos que compõem a base do DSR no RM.";
+  });
+}
+
+function calcular(){
+  const porChapa = new Map();
+  for(const l of E.linhas){
+    const r = calcLinha(l);
+    if(!porChapa.has(l.chapa)) porChapa.set(l.chapa, []);
+    porChapa.get(l.chapa).push(r);
+  }
+  const res = [];
+  for(const [ch,ls] of porChapa){
+    res.push(...ls);
+    const d = calcDsr(ch, ls);
+    if(d) res.push(d);
+  }
+  for(const ch of Object.keys(E.dsr))
+    if(!porChapa.has(ch) && !vazio(E.dsr[ch].rm))
+      res.push(calcDsr(ch, []));
+  return res;
+}
+
+const revisado = r => r.isDsr ? !!E.dsr[r.chapa]?.rev : !!r.l.rev;
+const obs = r => (r.isDsr ? E.dsr[r.chapa]?.obs : r.l.obs) || "";
+const chaveDe = r => r.isDsr ? "d|"+r.chapa : "l|"+r.l.id;
+const impacto = r => r.status==="bad" ? (r.ev.nat==="D" ? -r.dif : r.dif) : 0;
+
+/* ---------- TELAS ---------- */
+let ultimo = [];
+function filtrados(){
+  const q = $("#fBusca").value.trim().toLowerCase();
+  const s = $("#fStatus") ? $("#fStatus").value : "";
+  const t = $("#fTipo").value;
+  return ultimo.filter(r =>
+    (!q || `${r.chapa} ${r.nome}`.toLowerCase().includes(q)) &&
+    (!t || r.tipo===t) &&
+    (!s || (s==="nrev" ? !revisado(r) : r.status===s))
+  );
+}
+
+function heroi(){
+  const c = E.cfg;
+  const br = c.dataMud.split("-").reverse().join("/");
+  $("#heroi").innerHTML = `
+    <div class="hero-box">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div>
+          <div class="muted" style="color:rgba(255,255,255,.75)">Divisores usados</div>
+          <div class="big-num">${esc(c.divA)} → ${esc(c.divB)}</div>
+          <div style="opacity:.9;font-size:.9rem">Antes de ${br} · a partir de ${br}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="muted" style="color:rgba(255,255,255,.75)">Valor-hora sobe</div>
+          <div class="big-num">+${dec((c.divA/c.divB-1)*100)}%</div>
+          <div style="opacity:.9;font-size:.9rem">Ex.: R$ 2.200 → ${brl(2200/c.divA)} vira ${brl(2200/c.divB)}</div>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:12px;color:rgba(255,255,255,.8);font-size:.85rem">
+        A: ${esc(c.uA)} úteis · ${esc(c.rA)} repousos &nbsp;|&nbsp; B: ${esc(c.uB)} úteis · ${esc(c.rB)} repousos
+      </div>
+    </div>`;
+}
+
+function telaConf(){
+  ultimo = calcular();
+  heroi();
+  const tipos = [...new Set(ultimo.map(r=>r.tipo))];
+  const sel = $("#fTipo").value;
+  $("#fTipo").innerHTML = '<option value="">Todos</option>' + tipos.map(t => `<option ${t===sel?"selected":""}>${esc(t)}</option>`).join("");
+
+  const n = s => ultimo.filter(r=>r.status===s).length;
+  const nrev = ultimo.filter(r=>!revisado(r)).length;
+  const mais = ultimo.reduce((s,r)=>s+Math.max(impacto(r),0),0);
+  const menos = ultimo.reduce((s,r)=>s+Math.min(impacto(r),0),0);
+
+  $("#tiles").innerHTML = `
+    <div class="tile"><div class="bola">👥</div><div><b>${new Set(ultimo.map(r=>r.chapa)).size}</b><span>Funcionários</span></div></div>
+    <div class="tile ok"><div class="bola">✅</div><div><b>${n("ok")}</b><span>Linhas OK</span></div></div>
+    <div class="tile bad"><div class="bola">❌</div><div><b>${n("bad")}</b><span>Divergentes</span></div></div>
+    <div class="tile warn"><div class="bola">⏳</div><div><b>${n("pend")}</b><span>Pendentes</span></div></div>
+    <div class="tile"><div class="bola">📈</div><div><b>${brl(mais)}</b><span>A favor do empregado</span></div></div>
+    <div class="tile bad"><div class="bola">📉</div><div><b>${brl(Math.abs(menos))}</b><span>Contra o empregado</span></div></div>`;
+
+  const atual = window._filtroStatus || "";
+  $("#chips").innerHTML = [
+    ["","Todas",ultimo.length],
+    ["bad","Divergentes",n("bad")],
+    ["pend","Pendentes",n("pend")],
+    ["ok","OK",n("ok")],
+    ["nrev","Não revisadas",nrev]
+  ].map(([v,l,q]) => `<button data-filtro="${v}" aria-pressed="${v===atual}">${l} <b>${q}</b></button>`).join("");
+
+  grafico();
+  const lista = filtrados();
+  const g = $("#gradeConf");
+  if(!ultimo.length){
+    g.innerHTML = `<div class="empty"><div class="ilustra">📭</div><h2>Nenhum dado ainda</h2><p>Importe o resultado do RM no passo 4 ou carregue o exemplo.</p>
+      <button class="primary" id="btExemplo2">✨ Ver com exemplo fictício</button></div>`;
+    $("#btExemplo2")?.addEventListener("click", exemplo);
+    return;
+  }
+  const v = x => x===undefined ? "—" : dec(x);
+  const L = 500;
+  g.innerHTML = `<table><thead><tr>
+    <th>Funcionário</th><th>Evento</th><th class="num">Valor-hora A / B</th>
+    <th class="num">Horas A / B</th><th class="num">Esperado</th><th class="num">Valor RM</th>
+    <th class="num">Diferença</th><th>Situação</th><th>Rev.</th><th></th>
+  </tr></thead><tbody>${lista.slice(0,L).map(r => {
+    const k = esc(chaveDe(r));
+    const rm = r.isDsr ? (E.dsr[r.chapa]?.rm??"") : (r.l.rm??"");
+    const aberta = abertas.has(chaveDe(r));
+    const imp = impacto(r);
+    let h = `<tr>
+      <td><div class="func"><span class="av" style="background:hsl(${[...String(r.chapa)].reduce((a,c)=>a*31+c.charCodeAt(0),0)%360} 48% 44%)">${esc((r.nome||r.chapa||"?").trim().split(/\s+/).map((p,i,a)=>i===0||i===a.length-1?p[0]:"").join("").toUpperCase().slice(0,2))}</span>
+        <span><b title="${esc(r.nome)}">${esc(r.nome||"Sem nome")}</b><br><small class="muted">${esc(r.chapa)}</small></span></div></td>
+      <td><span class="ev">${esc(r.desc)}</span></td>
+      <td class="num">${r.vA===undefined?"—":dec(r.vA,4)}<br><small class="muted">${r.vB===undefined?"—":dec(r.vB,4)}</small></td>
+      <td class="num">${v(r.hA)}<br><small class="muted">${v(r.hB)}</small></td>
+      <td class="num"><b>${v(r.esp)}</b></td>
+      <td class="num"><input style="width:96px;text-align:right" inputmode="decimal" data-k="${k}" data-f="rm" value="${esc(rm)}"></td>
+      <td class="num ${imp>0?"dif-p":imp<0?"dif-n":""}">${r.dif>0?"+":""}${v(r.dif)}</td>
+      <td><span class="st ${r.status}">${r.status==="ok"?"✅ OK":r.status==="bad"?"❌ Divergente":"⏳ Pendente"}${r.avisos.length?" ⚠":""}</span></td>
+      <td><input type="checkbox" data-k="${k}" data-f="rev" ${revisado(r)?"checked":""}></td>
+      <td><button class="small" data-memo="${k}" title="Ver conta">👁</button></td>
+    </tr>`;
+    if(aberta) h += `<tr class="memo"><td colspan="10">${memoria(r)}<label style="margin-top:8px">Observação<input data-k="${k}" data-f="obs" value="${esc(obs(r))}" placeholder="Anote o que encontrou"></label></td></tr>`;
+    else if(r.status!=="ok" || r.avisos.length){
+      const m = [r.diag||(r.status==="pend"?r.msg:""), ...r.avisos].filter(Boolean).join(" ");
+      if(m && m!=="Informe o valor do RM") h += `<tr class="memo"><td colspan="10"><div class="aviso">ℹ️ <span>${esc(m)}</span></div></td></tr>`;
+    }
+    return h;
+  }).join("")}</tbody></table>
+  ${lista.length>L?`<p class="muted">Mostrando ${L} de ${lista.length}. Use os filtros. A exportação leva todas.</p>`:""}
+  ${lista.length?"":'<div class="empty">Nenhuma linha com esses filtros.</div>'}`;
+}
+
+function memoria(r){
+  const c = E.cfg;
+  let cartoes = [];
+  const card = (titulo, valor, conta, cls="") =>
+    `<div class="passo ${cls}"><span>${titulo}</span><b>${valor}</b><code>${conta}</code></div>`;
+  if(r.isDsr){
+    if(r.base!==undefined){
+      cartoes.push(card("Base das variáveis", brl(r.base), `A ${brl(r.bA)} + B ${brl(r.bB)}`));
+      cartoes.push(card("DSR esperado", brl(r.esp??0),
+        c.metodo==="mes" ? `${dec(r.base)} ÷ ${+c.uA+ +c.uB} úteis × ${+c.rA+ +c.rB} repousos`
+                         : `(A ÷ ${esc(c.uA)} × ${esc(c.rA)}) + (B ÷ ${esc(c.uB)} × ${esc(c.rB)})`, "total"));
+    }
+  } else if(r.esp!==undefined){
+    const base = `(${dec(r.sal)}${r.ad?" + "+dec(r.ad):""})`;
+    for(const [p,j,vhora,h,bruto] of [["A",r.jA,r.vA,r.hA,r.brutoA],["B",r.jB,r.vB,r.hB,r.brutoB]])
+      cartoes.push(card(`Período ${p} · jornada ${j}`, brl(bruto), `${base} ÷ ${j} = ${dec(vhora,4)} × ${dec(r.ev.fator,2)} × ${dec(h)} h`));
+    cartoes.push(card("Total esperado", brl(r.esp), r.rm===null?"valor RM não informado":`RM ${brl(r.rm)} · diferença ${brl(r.dif)}`, "total"));
+  }
+  return `${cartoes.length?`<div class="passos">${cartoes.join("")}</div>`:""}
+    <div class="aviso">ℹ️ <span>${[r.diag||r.msg,...r.avisos].map(esc).join("<br>")}</span></div>`;
+}
+
+function grafico(){
+  const g = $("#grafico");
+  g.classList.toggle("hidden", !ultimo.length);
+  if(!ultimo.length) return;
+  const total = ultimo.length;
+  const partes = [
+    {s:"ok", cor:"#059669", q:ultimo.filter(r=>r.status==="ok").length},
+    {s:"bad", cor:"#dc2626", q:ultimo.filter(r=>r.status==="bad").length},
+    {s:"pend", cor:"#d97706", q:ultimo.filter(r=>r.status==="pend").length}
+  ];
+  const rev = ultimo.filter(revisado).length;
+  const m = new Map();
+  ultimo.forEach(r => {
+    const i = impacto(r);
+    if(i){ const o = m.get(r.desc)||{p:0,n:0}; o[i>0?"p":"n"] += i; m.set(r.desc,o); }
+  });
+  const max = Math.max(0, ...[...m.values()].flatMap(o=>[o.p,-o.n]));
+  let barras = "";
+  if(m.size){
+    barras = `<div style="margin-bottom:8px;font-size:.85rem;color:var(--muted)">
+      <span style="color:#2563eb">■</span> A favor &nbsp; <span style="color:var(--bad)">■</span> Contra</div>`;
+    for(const [k,o] of m){
+      barras += `<div style="display:grid;grid-template-columns:140px 1fr auto;gap:8px;align-items:center;margin-bottom:6px;font-size:.85rem">
+        <span>${esc(k)}</span>
+        <div style="position:relative;height:16px;background:var(--soft);border-radius:4px">
+          ${o.n?`<div style="position:absolute;right:50%;top:2px;height:12px;width:${-o.n/max*50}%;background:var(--bad);border-radius:3px 0 0 3px"></div>`:""}
+          ${o.p?`<div style="position:absolute;left:50%;top:2px;height:12px;width:${o.p/max*50}%;background:#2563eb;border-radius:0 3px 3px 0"></div>`:""}
+        </div>
+        <span class="num">${[o.n?brl(o.n):"",o.p?"+"+brl(o.p):""].filter(Boolean).join(" / ")}</span>
+      </div>`;
+    }
+  } else barras = `<div class="muted">✅ Nenhuma divergência nas linhas com valor do RM.</div>`;
+
+  g.innerHTML = `<div class="card" style="display:grid;grid-template-columns:1fr 1.5fr;gap:16px">
+    <div>
+      <h2>Situação</h2>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div style="font-size:2.2rem;font-weight:800">${Math.round((partes[0].q/total)*100)||0}% <span style="font-size:1rem;font-weight:400;color:var(--muted)">OK</span></div>
+        <div style="font-size:.9rem">
+          ${partes.map(p=>`<div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${p.cor};margin-right:6px"></span>${p.s==="ok"?"OK":p.s==="bad"?"Divergente":"Pendente"}: <b>${p.q}</b></div>`).join("")}
+        </div>
+      </div>
+      <div class="muted" style="margin-top:12px">Revisadas: <b>${rev} de ${total}</b></div>
+      <div style="height:8px;background:var(--soft);border-radius:99px;margin-top:6px;overflow:hidden">
+        <div style="height:100%;width:${rev/total*100}%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div>
+      </div>
+    </div>
+    <div><h2>Divergência por evento (R$)</h2>${barras}</div>
+  </div>`;
+}
+
+const COLS = [["chapa","Chapa"],["nome","Nome"],["salario","Salário"],["adic","Adic. base"],["jornA","Jorn. A"],["jornB","Jorn. B"],["jornCad","Jorn. cad."],["tipo","Tipo"],["hA","Horas A"],["hB","Horas B"],["hT","Horas total"],["rm","Valor RM"]];
+
+function telaDados(){
+  const q = $("#dBusca").value.trim().toLowerCase();
+  const ls = E.linhas.filter(l => !q || `${l.chapa} ${l.nome}`.toLowerCase().includes(q));
+  const L = 300;
+  $("#gradeDados").innerHTML = ls.length
+    ? `<table><thead><tr>${COLS.map(c=>`<th>${c[1]}</th>`).join("")}<th></th></tr></thead><tbody>
+      ${ls.slice(0,L).map(l => `<tr>${COLS.map(([f,n]) =>
+        f==="tipo"
+          ? `<td><select data-id="${l.id}" data-f="tipo">${[...new Set([...E.eventos.map(e=>e.tipo),l.tipo])].map(t=>`<option ${t===l.tipo?"selected":""}>${esc(t)}</option>`).join("")}</select></td>`
+          : `<td><input data-id="${l.id}" data-f="${f}" value="${esc(l[f]??"")}" style="width:${f==="nome"?"160px":"80px"}"></td>`
+      ).join("")}<td><button class="small" data-dup="${l.id}">Dup</button> <button class="small" data-del="${l.id}">Del</button></td></tr>`).join("")}
+      </tbody></table>${ls.length>L?`<p class="muted">Mostrando ${L} de ${ls.length}</p>`:""}`
+    : '<div class="empty">Nenhuma linha. Cole o resultado do RM acima.</div>';
+}
+
+function telaEventos(){
+  $("#gradeEventos").innerHTML = `<table><thead><tr>
+    <th>Tipo</th><th>Descrição</th><th>Fator</th><th>Natureza</th><th>Reflete DSR</th><th>Cód. A</th><th>Cód. B</th><th></th>
+  </tr></thead><tbody>${E.eventos.map((e,i) => {
+    const inp = (f,w="80px") => `<input data-ev="${i}" data-f="${f}" value="${esc(f==="fator"?String(e[f]).replace(".",","):e[f])}" style="width:${w}">`;
+    return `<tr>
+      <td>${inp("tipo")}</td><td>${inp("desc","140px")}</td><td>${inp("fator","60px")}</td>
+      <td><select data-ev="${i}" data-f="nat"><option value="P" ${e.nat==="P"?"selected":""}>Provento</option><option value="D" ${e.nat==="D"?"selected":""}>Desconto</option></select></td>
+      <td><input type="checkbox" data-ev="${i}" data-f="dsr" ${e.dsr?"checked":""}></td>
+      <td>${inp("codA")}</td><td>${inp("codB")}</td>
+      <td><button class="small" data-delev="${i}">Excluir</button></td>
+    </tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+const codigos = s => [...new Set(String(s??"").split(/[,;\s]+/).map(x=>x.replace(/[^A-Za-z0-9._-]/g,"")).filter(Boolean))];
+
+function mapaEventos(){
+  const usados=new Set(), repetidos=new Set(), grupos=[], separados=[], soA=[], soB=[];
+  const livres = cods => cods.filter(x => { if(usados.has(x)){ repetidos.add(x); return false; } usados.add(x); return true; });
+  for(const e of E.eventos){
+    const t = String(e.tipo).replace(/[^A-Za-z0-9_]/g,"").toUpperCase();
+    const a = codigos(e.codA), b = codigos(e.codB);
+    const cods = livres([...new Set([...a,...b])]);
+    if(!cods.length) continue;
+    grupos.push({tipo:t, cods});
+    if(a.length && b.length && !a.some(x=>b.includes(x))){
+      separados.push(t);
+      soA.push(...a.filter(x=>cods.includes(x)));
+      soB.push(...b.filter(x=>cods.includes(x)));
+    }
+  }
+  const dsr = livres(codigos(E.cfg.codDsr));
+  const base = livres(codigos(E.cfg.codBase));
+  return {grupos, dsr, base, separados, soA, soB, repetidos:[...repetidos]};
+}
+
+function montaSql(){
+  const c = E.cfg, rm = c.alvo !== "ssms", d = c.dataMud.replace(/-/g,"");
+  const m = mapaEventos();
+  if(!m.grupos.length) return "";
+  const [ano,mes] = c.comp.split("-").map(Number);
+  const dt = s => String(s).replace(/\D/g,"");
+  const p = (nome,tipo) => rm ? `:${nome}_${tipo}` : `@${nome}`;
+  const lista = a => a.map(x=>`'${x}'`).join(", ");
+  const horasCod = m.grupos.flatMap(g=>g.cods);
+  const todos = [...horasCod, ...m.dsr];
+  const caso = (col,grupos) => `CASE ${grupos.map(g=>`WHEN ${col} IN (${lista(g.cods)}) THEN '${g.tipo}'`).join("\n                         ")} END`;
+  const gruposFin = m.dsr.length ? [...m.grupos,{tipo:"DSR",cods:m.dsr}] : m.grupos;
+  const porCodigo = (per,cods) => cods.length ? `CASE WHEN F.CODEVENTO IN (${lista(cods)}) THEN F.HORA END AS FIN_${per}` : `CAST(NULL AS int) AS FIN_${per}`;
+  const horasPeriodo = per => `CASE WHEN M.QTD_PONTO > 0 THEN COALESCE(M.PTO_${per}, 0) / 60.0${m.separados.length?`
+            WHEN M.TIPO IN (${lista(m.separados)}) THEN COALESCE(M.FIN_${per}, 0) / 60.0`:""}
+       END AS HORAS_${per},`;
+  const filtroFin = (a,recuo) => ["CODCOLIGADA","ANOCOMP","MESCOMP","NROPERIODO"].map(n=>`${a}.${n} = ${p(n,"N")}`).join(`\n${" ".repeat(recuo)}AND `);
+  const declara = rm ? "" : `DECLARE @CODCOLIGADA INT = ${+c.colig||1}, @ANOCOMP INT = ${ano||2026}, @MESCOMP INT = ${mes||12}, @NROPERIODO INT = ${+c.periodo||1};
+DECLARE @DTINIPONTO DATETIME = '${dt(c.ptoIni)}', @DTFIMPONTO DATETIME = '${dt(c.ptoFim)}';
+
+`;
+  return `${declara}SELECT P.CHAPA,
+       P.NOME,
+       P.SALARIO,
+       ${m.base.length?"B.BASE_ADIC":"NULL"} AS BASE_ADIC,
+       COALESCE((SELECT TOP 1 CASE WHEN S.JORNADA < 1000 THEN S.JORNADA
+                                    ELSE S.JORNADA / 60.0 END
+                   FROM PFHSTSAL S (NOLOCK)
+                  WHERE S.CODCOLIGADA = P.CODCOLIGADA
+                    AND S.CHAPA = P.CHAPA
+                    AND S.DTMUDANCA < '${d}'
+                  ORDER BY S.DTMUDANCA DESC),
+                CASE WHEN P.JORNADAMENSAL < 1000 THEN P.JORNADAMENSAL
+                     ELSE P.JORNADAMENSAL / 60.0 END) AS JORNADA_A,
+       NULL AS JORNADA_B,
+       CASE WHEN P.JORNADAMENSAL < 1000 THEN P.JORNADAMENSAL
+            ELSE P.JORNADAMENSAL / 60.0 END AS JORNADA_CADASTRO,
+       M.TIPO,
+       ${horasPeriodo("A")}
+       ${horasPeriodo("B")}
+       M.FIN_MIN / 60.0 AS HORAS_TOTAL,
+       COALESCE(M.VALOR, 0) AS VALOR_RM
+  FROM (SELECT U.CHAPA, U.TIPO,
+               SUM(U.QTD_PONTO) AS QTD_PONTO,
+               SUM(U.PTO_A) AS PTO_A, SUM(U.PTO_B) AS PTO_B,
+               SUM(U.FIN_A) AS FIN_A, SUM(U.FIN_B) AS FIN_B,
+               SUM(U.FIN_MIN) AS FIN_MIN, SUM(U.VALOR) AS VALOR
+          FROM (SELECT F.CHAPA,
+                       ${caso("F.CODEVENTO",gruposFin)} AS TIPO,
+                       0 AS QTD_PONTO, NULL AS PTO_A, NULL AS PTO_B,
+                       ${porCodigo("A",m.soA)},
+                       ${porCodigo("B",m.soB)},
+                       F.HORA AS FIN_MIN, F.VALOR
+                  FROM PFFINANC F (NOLOCK)
+                 WHERE ${filtroFin("F",19)}
+                   AND F.CODEVENTO IN (${lista(todos)})
+                UNION ALL
+                SELECT D.CHAPA,
+                       ${caso("D.CODEVE",m.grupos)} AS TIPO,
+                       1 AS QTD_PONTO,
+                       CASE WHEN D.DATA < '${d}' THEN D.NUMHORAS END AS PTO_A,
+                       CASE WHEN D.DATA >= '${d}' THEN D.NUMHORAS END AS PTO_B,
+                       NULL, NULL, NULL, NULL
+                  FROM AMOVFUNDIA D (NOLOCK)
+                 WHERE D.CODCOLIGADA = ${p("CODCOLIGADA","N")}
+                   AND D.DATA >= ${p("DTINIPONTO","D")}
+                   AND D.DATA <= ${p("DTFIMPONTO","D")}
+                   AND D.CODEVE IN (${lista(horasCod)})
+               ) U
+         GROUP BY U.CHAPA, U.TIPO) M
+ INNER JOIN PFUNC P (NOLOCK)
+         ON P.CODCOLIGADA = ${p("CODCOLIGADA","N")}
+        AND P.CHAPA = M.CHAPA${m.base.length?`
+  LEFT JOIN (SELECT G.CHAPA, SUM(G.VALOR) AS BASE_ADIC
+               FROM PFFINANC G (NOLOCK)
+              WHERE ${filtroFin("G",16)}
+                AND G.CODEVENTO IN (${lista(m.base)})
+              GROUP BY G.CHAPA) B
+         ON B.CHAPA = M.CHAPA`:""}
+ ORDER BY P.NOME, M.TIPO`;
+}
+
+const SQL_COLUNAS = `SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE
+  FROM INFORMATION_SCHEMA.COLUMNS
+ WHERE (TABLE_NAME = 'PFFINANC'   AND COLUMN_NAME IN ('CODCOLIGADA','CHAPA','ANOCOMP','MESCOMP','NROPERIODO','CODEVENTO','HORA','VALOR'))
+    OR (TABLE_NAME = 'AMOVFUNDIA' AND COLUMN_NAME IN ('CODCOLIGADA','CHAPA','DATA','CODEVE','NUMHORAS'))
+    OR (TABLE_NAME = 'PFHSTSAL'   AND COLUMN_NAME IN ('CODCOLIGADA','CHAPA','DTMUDANCA','JORNADA'))
+    OR (TABLE_NAME = 'PFUNC'      AND COLUMN_NAME IN ('CODCOLIGADA','CHAPA','NOME','SALARIO','JORNADAMENSAL'))
+ ORDER BY TABLE_NAME, COLUMN_NAME`;
+
+function telaSql(){
+  const m = mapaEventos(), sql = montaSql(), av = [];
+  if(!m.grupos.length) av.push("Informe os códigos de evento no passo 2 para gerar a consulta.");
+  else {
+    const sem = E.eventos.filter(e => !codigos(e.codA).length && !codigos(e.codB).length).map(e=>e.tipo);
+    if(sem.length) av.push(`Sem código, ficam fora da consulta: ${sem.join(", ")}.`);
+    if(!m.dsr.length) av.push("Sem código de DSR: o valor do DSR terá de ser digitado.");
+    if(!m.base.length) av.push("Sem códigos de adicionais: a base da hora usará somente o salário.");
+  }
+  if(m.repetidos.length) av.push(`Código repetido, considerado só na primeira ocorrência: ${m.repetidos.join(", ")}.`);
+  $("#avisoSql").innerHTML = av.map(t => `<div class="aviso">ℹ️ <span>${esc(t)}</span></div>`).join("");
+  $("#sql").textContent = sql || "-- preencha os códigos de evento no passo 2";
+  $("#sqlColunas").textContent = SQL_COLUNAS;
+}
+
+function telaCfg(){
+  $$("[data-cfg]").forEach(el => {
+    if(el.type==="checkbox") el.checked = !!E.cfg[el.dataset.cfg];
+    else el.value = E.cfg[el.dataset.cfg] ?? "";
+  });
+}
+
+function tudo(){
+  const c = E.cfg;
+  const br = c.dataMud.split("-").reverse().join("/");
+  $("#subtitulo").textContent = `Período A: antes de ${br} (÷${c.divA}) · Período B: a partir de ${br} (÷${c.divB}) · valor-hora +${dec((c.divA/c.divB-1)*100)}%`;
+  telaCfg();
+  if(passoAtual===2) telaEventos();
+  if(passoAtual===3) telaSql();
+  if(passoAtual===4) telaDados();
+  if(passoAtual===5){
+    telaConf();
+    const feitos = CHECK.filter(([k])=>E.check[k]).length;
+    $("#progCheck").innerHTML = `<div class="muted">${feitos} de ${CHECK.length} itens revisados</div>
+      <div style="height:8px;background:var(--soft);border-radius:99px;margin:6px 0 12px;overflow:hidden">
+        <div style="height:100%;width:${feitos/CHECK.length*100}%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div>
+      </div>`;
+    $("#checklist").innerHTML = CHECK.map(([k,t]) =>
+      `<label class="check-item"><input type="checkbox" data-chk="${k}" ${E.check[k]?"checked":""}><span>${esc(t)}</span></label>`
+    ).join("");
+  }
+}
+
+function irPara(n){
+  passoAtual = +n;
+  $$(".step-btn").forEach(b => {
+    const s = +b.dataset.step;
+    b.classList.toggle("active", s===passoAtual);
+    b.classList.toggle("done", s<passoAtual);
+  });
+  $$("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "step-"+passoAtual));
+  window.scrollTo(0,0);
+  tudo();
+}
+
+const atualizar = () => { salvar(); tudo(); };
+
+/* ---------- IMPORT / EXPORT ---------- */
+const ALIAS = {chapa:"chapa",nome:"nome",salario:"salario",base_adic:"adic",jornada_a:"jornA",jornada_b:"jornB",jornada_cadastro:"jornCad",tipo:"tipo",horas_a:"hA",horas_b:"hB",horas_total:"hT",valor_rm:"rm"};
+
+function dividir(linha,sep){
+  const out=[]; let v="", q=false;
+  for(let i=0;i<linha.length;i++){
+    const ch=linha[i];
+    if(q){ if(ch==='"'){ if(linha[i+1]==='"'){v+='"';i++;} else q=false; } else v+=ch; }
+    else if(ch==='"' && v==="") q=true;
+    else if(ch===sep){ out.push(v); v=""; }
+    else v+=ch;
+  }
+  out.push(v); return out.map(s=>s.trim());
+}
+
+function importar(substituir){
+  const msg = $("#msgImport");
+  const ls = $("#colar").value.replace(/^\uFEFF/,"").split(/\r?\n/).filter(l=>l.trim());
+  if(ls.length<2){ msg.textContent="Cole o cabeçalho e pelo menos uma linha."; return; }
+  const sep = ls[0].includes("\t") ? "\t" : ls[0].includes(";") ? ";" : ",";
+  const cab = dividir(ls[0],sep).map(h => ALIAS[h.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g,"_")]);
+  if(!cab.includes("chapa") || !cab.includes("tipo")){ msg.textContent="Cabeçalho precisa ter CHAPA e TIPO."; return; }
+  if(substituir && E.linhas.length && !confirm(`Substituir as ${E.linhas.length} linhas atuais?`)) return;
+  if(substituir){ E.linhas=[]; E.dsr={}; abertas.clear(); }
+  let n=0, ign=0;
+  for(const t of ls.slice(1)){
+    const o={}; dividir(t,sep).forEach((v,i)=>{ if(cab[i]) o[cab[i]] = vazio(v)?"":v; });
+    if(!o.chapa || !o.tipo){ ign++; continue; }
+    o.tipo = o.tipo.toUpperCase();
+    if(o.tipo==="DSR") E.dsr[o.chapa] = {...E.dsr[o.chapa], rm:o.rm??""};
+    else E.linhas.push({...o, id:seq++});
+    n++;
+  }
+  $("#colar").value = "";
+  msg.textContent = `${n} linha(s) importada(s)${ign?`; ${ign} ignorada(s)`:""}.`;
+  atualizar();
+  if(n) irPara(5);
+}
+
+function baixar(nome,texto,mime){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto],{type:mime}));
+  a.download = nome; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+function exportarCsv(){
+  const q = s => { s=String(s??""); if(/^[=+@\t]|^-(?![\d.,]+$)/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+  const n = x => x===undefined||x===null||Number.isNaN(x)?"":String(x).replace(".",",");
+  const L = [["Chapa","Nome","Evento","Valor hora A","Valor hora B","Horas A","Horas B","Esperado","Valor RM","Diferença","Situação","Diagnóstico","Revisado","Observação"].map(q).join(";")];
+  ultimo.forEach(r => L.push([
+    q(r.chapa),q(r.nome),q(r.desc),n(r.vA),n(r.vB),n(r.hA),n(r.hB),n(r.esp),n(r.rm),n(r.dif),
+    q(r.status==="ok"?"OK":r.status==="bad"?"Divergente":"Pendente"),
+    q([r.diag||r.msg,...r.avisos].join(" ")), q(revisado(r)?"Sim":"Não"), q(obs(r))
+  ].join(";")));
+  baixar(`conferencia-${E.cfg.comp}.csv`, "\uFEFF"+L.join("\r\n"), "text/csv;charset=utf-8");
+  toast("CSV exportado.");
+}
+
+function exemplo(){
+  if(E.linhas.length && !confirm("Substituir os dados atuais pelo exemplo fictício?")) return;
+  const base = padrao();
+  E = {...base, cfg:{...base.cfg, cliente:"EXEMPLO FICTÍCIO", colig:E.cfg.colig, periodo:E.cfg.periodo, alvo:E.cfg.alvo, codDsr:E.cfg.codDsr, codBase:E.cfg.codBase}, eventos:E.eventos};
+  abertas.clear();
+  const L = (chapa,nome,salario,adic,jornA,jornCad,tipo,hA,hB,rm) =>
+    E.linhas.push({id:seq++,chapa,nome,salario,adic,jornA,jornB:"",jornCad,tipo,hA,hB,hT:"",rm});
+  L("00001","Exemplo Correto","2200,00","","220","210","HE50","10","10","307,14");
+  L("00002","Exemplo 210 no mês","3300,00","","220","210","HE100","8:00","4:00","377,14");
+  L("00003","Exemplo Cadastro 220","2640,00","324,20","220","220","ADN","40","40","215,58");
+  L("00004","Exemplo Jornada 180","1800,00","","180","180","ATRASO","1:30","0","15,00");
+  E.dsr = {"00001":{rm:"89,58"}};
+  atualizar();
+  irPara(5);
+  toast("Exemplo carregado. Veja as divergências.");
+}
+
+/* ---------- EVENTOS DE TELA ---------- */
+function toast(texto){
+  const t = $("#toast");
+  t.textContent = texto; t.classList.add("on");
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove("on"), 2800);
+}
+
+$$(".step-btn").forEach(b => b.onclick = () => irPara(b.dataset.step));
+document.addEventListener("click", ev => {
+  const goto = ev.target.closest("[data-goto]");
+  if(goto) irPara(goto.dataset.goto);
+  const f = ev.target.closest("[data-filtro]");
+  if(f){ window._filtroStatus = f.dataset.filtro; telaConf(); }
+  const memo = ev.target.closest("[data-memo]");
+  if(memo){ abertas.has(memo.dataset.memo) ? abertas.delete(memo.dataset.memo) : abertas.add(memo.dataset.memo); telaConf(); }
+  const del = ev.target.closest("[data-del]");
+  if(del){ E.linhas = E.linhas.filter(l=>l.id!==+del.dataset.del); atualizar(); }
+  const dup = ev.target.closest("[data-dup]");
+  if(dup){
+    const i = E.linhas.findIndex(l=>l.id===+dup.dataset.dup);
+    E.linhas.splice(i+1,0,{...E.linhas[i],id:seq++,hA:"",hB:"",hT:"",rm:"",rev:false,obs:""});
+    atualizar();
+  }
+  const delev = ev.target.closest("[data-delev]");
+  if(delev && confirm("Excluir este tipo de evento?")){ E.eventos.splice(+delev.dataset.delev,1); atualizar(); }
+});
+
+document.addEventListener("change", ev => {
+  const t = ev.target, d = t.dataset, val = t.type==="checkbox" ? t.checked : t.value;
+  if(d.cfg){
+    if(["divA","divB","tol"].includes(d.cfg) && !(val!=="" && Number(val)>=(d.cfg==="tol"?0:1))){ tudo(); return; }
+    E.cfg[d.cfg] = val;
+    if(["comp","feriados","sabado","dataMud"].includes(d.cfg)) Object.assign(E.cfg, calendario(E.cfg)||{});
+  } else if(d.k){
+    const [tp,...resto] = d.k.split("|"), id = resto.join("|");
+    if(tp==="d") E.dsr[id] = {...E.dsr[id], [d.f]:val};
+    else { const l = E.linhas.find(x=>x.id===+id); if(!l) return; l[d.f]=val; if(d.f==="rm") l.rev=false; }
+  } else if(d.id){ const l=E.linhas.find(x=>x.id===+d.id); if(!l) return; l[d.f]=val; l.rev=false; }
+  else if(d.ev!==undefined){
+    const e = E.eventos[+d.ev];
+    if(d.f==="fator"){ const n=numero(val,false); if(!(n>0)){tudo();return;} e.fator=n; }
+    else if(d.f==="tipo"){
+      const novo = val.trim().toUpperCase().replace(/[^A-Z0-9_]/g,"");
+      if(!novo || ["DSR","BASE"].includes(novo) || E.eventos.some((x,i)=>i!==+d.ev && x.tipo===novo)){ tudo(); return; }
+      E.linhas.forEach(l=>{ if(l.tipo===e.tipo) l.tipo=novo; }); e.tipo=novo;
+    } else e[d.f]=val;
+  } else if(d.chk) E.check[d.chk]=val;
+  else if(t.id==="fTipo"){ telaConf(); return; }
+  else return;
+  salvar();
+  setTimeout(atualizar, 0);
+});
+
+$("#fBusca").oninput = telaConf;
+$("#dBusca").oninput = telaDados;
+$("#btNova").onclick = () => { $("#dBusca").value=""; E.linhas.unshift({id:seq++,chapa:"",nome:"",tipo:E.eventos[0]?.tipo||"HE50"}); atualizar(); };
+$("#btEvento").onclick = () => { let i=1; while(evento("NOVO"+i)) i++; E.eventos.push({tipo:"NOVO"+i,desc:"Novo evento",fator:1,dsr:false,nat:"P",codA:"",codB:""}); atualizar(); };
+$("#btCalendario").onclick = () => { Object.assign(E.cfg, calendario(E.cfg)||{}); atualizar(); };
+$("#btImportar").onclick = () => importar(false);
+$("#btSubstituir").onclick = () => importar(true);
+$("#btArquivo").onclick = () => $("#arqCsv").click();
+$("#arqCsv").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  const buf = await f.arrayBuffer();
+  let t; try{ t=new TextDecoder("utf-8",{fatal:true}).decode(buf); } catch(_){ t=new TextDecoder("windows-1252").decode(buf); }
+  $("#colar").value=t; $("#msgImport").textContent="Arquivo carregado. Escolha importar."; e.target.value="";
+};
+$("#btCsv").onclick = exportarCsv;
+$("#btPrint").onclick = () => print();
+$("#btExemplo").onclick = exemplo;
+$("#btBackup").onclick = () => { baixar(`backup-conferencia-${(E.cfg.cliente||"geral").replace(/[^\w-]+/g,"_")}.json`, JSON.stringify(E,null,1), "application/json"); toast("Backup gerado."); };
+$("#btRestaurar").onclick = () => $("#arqBackup").click();
+$("#arqBackup").onchange = async e => {
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const o=JSON.parse(await f.text());
+    if(!o.cfg||!Array.isArray(o.linhas)) throw 0;
+    if(E.linhas.length && !confirm("Substituir os dados atuais pelo backup?")) return;
+    carregar(o); abertas.clear(); atualizar(); toast("Backup restaurado.");
+  } catch(_){ alert("Arquivo de backup inválido."); }
+  finally{ e.target.value=""; }
+};
+$("#btLimpar").onclick = () => { if(confirm("Apagar todos os dados deste navegador? Salve um backup antes.")){ E=padrao(); abertas.clear(); atualizar(); irPara(1); } };
+$("#btCopiarSql").onclick = async () => {
+  if(!montaSql()){ toast("Informe os códigos de evento no passo 2."); return; }
+  try{ await navigator.clipboard.writeText(montaSql()); $("#msgSql").textContent="Copiado!"; toast("SQL copiado."); }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($("#sql")); getSelection().removeAllRanges(); getSelection().addRange(r); $("#msgSql").textContent="Selecionado: use Ctrl+C."; }
+};
+
+try{ const t=localStorage.getItem(CHAVE+".tema"); if(t) document.documentElement.dataset.theme=t; }catch(e){}
+$("#btTema").onclick = () => {
+  const r=document.documentElement;
+  const escuro = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme = escuro ? "light" : "dark";
+  try{ localStorage.setItem(CHAVE+".tema", r.dataset.theme); }catch(e){}
+};
+
+irPara(1);
+</script>
+</body>
+</html>
