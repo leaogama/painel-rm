@@ -462,7 +462,144 @@ exclusiva do segurado (15 mensal, 16 no 13º).</p>
 </div>
 <div id="vRes"></div>
 
-<h2>10. Método e revisão</h2>
+<h2>10. Como preparar o RM — o plano do governo e da TOTVS</h2>
+<p class="sub">Levantado em 28/11/2026. Os dois publicaram orientação, e são documentos
+<b>diferentes</b>: um diz o que declarar, o outro diz como o produto reage. Um não substitui o outro.</p>
+
+<h3>Quatro documentos, três assuntos</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Quem</th><th>Documento</th><th>Serve para</th></tr></thead>
+<tbody>
+<tr><td><b>Governo (eSocial)</b></td><td>Notícia oficial "empregadores devem informar as mudanças até 15 de janeiro"</td><td>O que transmitir e até quando</td></tr>
+<tr><td><b>TOTVS (TDN 1146462301)</b></td><td>"Fim da Escala 6X1 — Orientações no Produto"</td><td>Como o <b>cálculo</b> da folha reage</td></tr>
+<tr><td><b>TOTVS (Central)</b></td><td>"Adequações no módulo Automação de Ponto à EC 141"</td><td>Como mexer em <b>horário e escala</b></td></tr>
+<tr><td><b>TOTVS (Blog Fiscal)</b></td><td>"Redução da Jornada: Novas Regras para Cálculo e Escalas"</td><td>Recomendações a RH, DP, Jurídico e Contábil</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Governo — o passo a passo oficial no eSocial</h3>
+<div class="box">
+<b>1.</b> Revisar a jornada contratual de <b>todos</b> os empregados com vínculo ativo.<br>
+<b>2.</b> Enviar <b>S-2206</b> (Alteração de Contrato) com o <code>tpJornada</code> novo.<br>
+<b>3.</b> Informar a carga horária semanal <code>qtdHrsSem</code> no novo limite.<br>
+<b>4.</b> Admissões a partir de 16/12/2026 usam o código novo <b>já no S-2200</b>.
+</div>
+<p class="sub" style="margin-top:-6px">Os códigos novos ficam disponíveis no leiaute a partir de
+<b>1º de dezembro</b> (NT S-1.3 nº 08/2026).</p>
+
+<div class="aviso">
+<b>A armadilha que o próprio eSocial destacou.</b> A atualização é necessária
+<b>mesmo para quem já estava nos novos limites</b>. Funcionário que já tinha duas folgas e
+trabalhava menos de 42 h <b>também precisa</b> ter o contrato atualizado — porque o que muda não
+é só o número de horas, é o <b>código do leiaute</b>. A maioria dos códigos antigos deixa de ser
+aceita para alteração ou admissão a partir de 16/12.
+<br><br>
+<b>Não dizer ao cliente:</b> "esse aqui já é 5×2, não precisa fazer nada". Precisa.
+</div>
+
+<div class="grid">
+  <div class="box"><b>16/12/2026</b><br><span class="sub">A regra <b>passa a valer</b>. Descumprir
+  a partir daqui já é infração.</span></div>
+  <div class="box"><b>15/01/2027</b><br><span class="sub">Prazo para <b>declarar</b> ao eSocial.
+  Trinta dias de defasagem entre cumprir e informar.</span></div>
+</div>
+
+<h3>TOTVS — o que a folha faz e o que não faz</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Perfil</th><th>O que acontece</th></tr></thead>
+<tbody>
+<tr><td><b>Adiantamento</b></td><td>40% do salário, <b>valor não muda</b>. Só a jornada muda.</td></tr>
+<tr><td><b>Mensalista</b></td><td>Cálculo <b>não muda</b> — a jornada e o salário cadastrados continuam valendo. <b>Se o valor mudou, o erro está no cadastro</b>, não na regra.</td></tr>
+<tr><td><b>Horista</b></td><td>Impacta. A TDN mostra valor de evento igual ao cálculo anterior (jornada 220 h).</td></tr>
+<tr><td><b>Hora extra</b></td><td>O evento atual <b>continua lendo a jornada do cadastro</b>. Mantendo o padrão, não precisa fórmula nem evento novo.</td></tr>
+<tr><td><b>Atrasos e faltas</b></td><td>Mesma lógica. Faltas e perda de DSR seguem calculadas em dias, pelo salário do cadastro.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info">
+<b>Evento novo só é necessário em um caso.</b> Se o cliente optar por usar as horas diárias
+(252) ou por <b>proporcionalizar</b> a primeira quinzena, aí precisa de um evento específico
+para as horas extras de 01 a 15/12/2026. Mantendo o cadastro padrão, <b>não precisa de nada</b>.
+</div>
+
+<h3>TOTVS — Automação de Ponto (o mais operacional)</h3>
+<div class="alerta">
+<b>A recomendação mais importante de todas.</b> A TOTVS orienta <b>criar horário novo ou
+duplicar</b> — e <b>não</b> editar horário que já está vinculado a funcionário.
+<br><br>
+Editar horário vinculado "pode <b>sobrescrever registros anteriores</b>, comprometendo o
+<b>histórico de ponto</b> em recálculos retroativos ou <b>fiscalizações do MTE</b>".
+<br><br>
+Ou seja: alterar o horário vinculado estraga o <b>passado</b> do funcionário — e o passado é
+justamente o que se fiscaliza. A cópia nasce sem vínculo, então pode ser editada à vontade.
+Vale também <b>entre coligadas</b>.
+</div>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Frente</th><th>Ação recomendada</th></tr></thead>
+<tbody>
+<tr><td><b>Horário</b></td><td>Duplicar ou criar do zero com as 2 folgas. <b>Nunca</b> editar o que já está vinculado.</td></tr>
+<tr><td><b>DSR</b></td><td>Sábado que estava marcado como <b>compensado</b> passa a <b>descanso</b>. Se as folgas forem <b>variáveis</b>, usar <b>grupo de descanso</b> em vez de horário fixo.</td></tr>
+<tr><td><b>Escala</b></td><td>Associar o horário novo em 16/12 — de forma <b>global</b> (por intervalo) ou individual.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>O que ninguém publicou — as três lacunas</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Lacuna</th><th>Evidência</th></tr></thead>
+<tbody>
+<tr><td><b>DSR sobre variáveis no mês partido</b></td><td>A própria TOTVS manda "monitorar atos do MTE quanto ao DSR" — <b>ela não fechou</b>.</td></tr>
+<tr><td><b>Divisor: 210 ou 252</b></td><td>A TDN trata como <b>"ponto ainda em discussão"</b>; o Decreto 13.173/2026 fixou <b>210</b>. Divergência entre a norma e a documentação de produto.</td></tr>
+<tr><td><b>Ordem de execução</b></td><td>Nem governo nem TOTVS dizem <b>a sequência</b>. Cada consultor monta a sua.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>A sequência que eu proponho, cruzando as quatro fontes</h3>
+<p class="sub">Não é documento oficial — é a ordem que evita retrabalho, derivada do que eles orientam.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>#</th><th>Passo</th><th>Base</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Backup</b> da base e ambiente de homologação</td><td>prática TOTVS</td></tr>
+<tr><td>2</td><td><b>Duplicar</b> horários e ajustar a cópia (2 folgas)</td><td>Central PTO §1</td></tr>
+<tr><td>3</td><td>Sábado: <b>compensado → descanso</b></td><td>Central PTO §2</td></tr>
+<tr><td>4</td><td><b>Grupo de descanso</b> se a folga for variável</td><td>Central PTO §2</td></tr>
+<tr><td>5</td><td><b>Jornada no cadastro</b>: 220 h → 210 h (13200 → 12600 minutos)</td><td>TDN</td></tr>
+<tr><td>6</td><td><b>Associar horário novo</b> em 16/12 (global por intervalo)</td><td>Central PTO §3</td></tr>
+<tr><td>7</td><td><b>Testar a folha em homologação</b> — mensalista não pode mudar de valor</td><td>TDN</td></tr>
+<tr><td>8</td><td><b>Conferir o cálculo</b> com o programa da jornada 5×2</td><td>—</td></tr>
+<tr><td>9</td><td>Enviar <b>S-2206</b>; admissões novas via S-2200</td><td>eSocial</td></tr>
+<tr><td>10</td><td>Revisar bases: <b>INSS patronal, RAT/FAP, Terceiros, FGTS</b></td><td>Blog TOTVS</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info">
+<b>O passo 8 é o único que verifica. Os outros nove alteram.</b> Sem ele, ninguém sabe se o
+cálculo saiu certo até o funcionário reclamar — e aí a folha já está fechada e a guia recolhida.
+</div>
+
+<div class="aviso">
+<b>Efeito cascata que se esquece.</b> Divisor menor eleva a hora, o que repercute em
+<b>INSS patronal, RAT/FAP, Terceiros e FGTS</b>, além das provisões de férias e 13º. No fiscal,
+o custo é dedutível em IRPJ/CSLL (Lucro Real) e mexe nas faixas de IRRF retido.
+</div>
+
+<p class="sub" style="margin-top:18px">
+<b>Fontes:</b> gov.br/esocial (notícia oficial e FAQ 5.9/5.10) · tdn.totvs.com pageId=1146462301 ·
+centraldeatendimento.totvs.com articles/44898478880791 (PTO) · totvs.com/blog/fiscal-clientes
+(redução da jornada) · NT S-1.3 nº 08/2026 · Decreto nº 13.173/2026.
+</p>
+
+<h2>11. Método e revisão</h2>
 <p>Fechado o conhecimento, aqui está o que depende de você. Nada disso é lacuna técnica minha —
 a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 
@@ -478,7 +615,7 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 <label for="saida-txt" class="oculto" id="lbl-saida">Texto consolidado — já selecionado, é só Ctrl+C</label>
 <textarea id="saida-txt" class="oculto" rows="14" readonly></textarea>
 
-<h2>11. Vigia diária — sua decisão, já em operação</h2>
+<h2>12. Vigia diária — sua decisão, já em operação</h2>
 <p>Você pediu revisão <b>todos os dias</b>, no mínimo uma vez. Isso está rodando: uma varredura
 às <b>06:00</b> (horário de Brasília) compara o conteúdo de 8 fontes oficiais com o do dia anterior.
 <b>Só te aviso quando algo muda de verdade</b> — mudança de menu, rodapé ou contador de visitas não conta.</p>

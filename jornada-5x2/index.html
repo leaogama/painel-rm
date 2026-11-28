@@ -264,6 +264,9 @@ pre.sql{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflo
       <div class="row" style="margin-top:10px">
         <label class="inline" style="flex-direction:row;align-items:center;gap:8px;font-weight:400">
           <input type="checkbox" data-cfg="sabado"> Sábado conta como repouso a partir da mudança
+          <span class="muted" style="font-weight:400;font-size:.78rem;display:block;margin-top:2px">
+            A TOTVS orienta trocar o sábado de <b>compensado</b> para <b>descanso</b> a partir de 16/12.
+          </span>
         </label>
         <button id="btCalendario" class="small">Recalcular dias úteis</button>
       </div>
@@ -412,11 +415,11 @@ const EVENTOS_PADRAO = [
 const CHECK = [
   ["jor","Jornada mensal no cadastro alterada em 16/12 (210 h = 12.600 minutos), com motivo de mudança salarial e registro no histórico."],
   ["menor","Funcionários com jornada contratual menor que 210 (180, 150, parcial) ficaram fora da alteração global."],
-  ["hor","Horários 5×2 novos criados e vinculados (não alterar os antigos)."],
+  ["hor","Horários 5×2 novos criados e vinculados (não alterar os antigos). (TOTVS: editar horário já vinculado pode sobrescrever histórico de ponto — duplicar, nunca editar.)"],
   ["he1","Evento específico, com fórmula pelo divisor 220, para HE realizadas de 01 a 15/12."],
   ["atr","Atrasos e faltas em horas da 1ª quinzena com evento/fórmula pelo divisor 220."],
   ["form","Fórmulas com 220 fixo ou que leem a jornada do cadastro revisadas."],
-  ["dsr","Parâmetros de DSR do funcionário e contagem de úteis/repousos da competência revisados."],
+  ["dsr","Parâmetros de DSR do funcionário e contagem de úteis/repousos da competência revisados. (A TOTVS ainda remete ao MTE quanto ao DSR sobre variáveis no mês partido — não há regra fechada.)"],
   ["pto","Período de apuração do Ponto cruzando 16/12 conferido."],
   ["rec","Médias em horas em férias, 13º e rescisão simuladas antes e depois de 16/12."],
   ["12x36","12×36 e turnos de revezamento: média mensal e CCT/ACT."],
@@ -542,7 +545,7 @@ function diagHoras(r){
   const c=E.cfg, A=+c.divA, B=+c.divB, f=r.ev.fator, out=[];
   const pares = [
     [r.jA, r.jB, ""],
-    [r.jB, r.jB, `jornada ${r.jB} no mês inteiro (RM leu o cadastro novo também para o período A)`],
+    [r.jB, r.jB, `jornada ${r.jB} no mês inteiro (o evento lê a jornada do cadastro; as horas de 01–15/12 foram lançadas depois da troca. Corrigir com evento específico para a 1ª quinzena, ou lançá-la antes de alterar o cadastro)`],
     [r.jA, r.jA, `jornada ${r.jA} no mês inteiro (cadastro ou fórmula do período B não atualizados)`],
     [r.jB, r.jA, "divisores invertidos entre os períodos"],
     [A, A, `divisor ${A} no mês inteiro`],
