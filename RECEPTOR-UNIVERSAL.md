@@ -9,22 +9,22 @@ com as colunas que ele quiser. Sem backend, sem servidor, sem custo.
 
 | Item | Estado |
 |---|---|
-| Endpoint | `https://script.google.com/macros/s/AKfycbz.../exec` |
+| Endpoint | `https://script.google.com/macros/s/AKfycbz.../exec` (código `AKfycbzHuUI9...`) |
+| Versão publicada | **2** — receptor universal |
 | Planilha | **Painel RM - respostas** |
-| Aba | **Respostas** |
+| Aba de destino | **`painel-rm`** (nome vem do campo `origem` do painel) |
 | Colunas | Quando · De · Tema · Prioridade · Pergunta · Resposta · Origem |
-| Envio pelo painel | ✅ testado no navegador: "Enviado. 1 resposta(s) gravada(s)" |
+| Envio pelo painel | ✅ testado no navegador: *"Enviado. 1 resposta(s) confirmada(s) na planilha (aba "painel-rm")"* |
 
-**Mas atenção:** o script hoje instalado (`apps-script-recebe.gs`) é **específico do painel RM**
-e tem um defeito: se receber formato diferente, ele responde `ok:true` e grava linhas vazias —
-**perde o dado calado**. Comprovado em teste real.
+**Atenção — mudança de aba.** A versão antiga gravava em `Respostas`. A universal grava numa aba com
+o nome do `origem` enviado, então o painel RM agora escreve em **`painel-rm`**. As 8 linhas que
+estavam em `Respostas` são testes antigos e podem ser apagadas.
 
-Para uso em outros painéis, troque pelo **universal** (abaixo). A troca não quebra o painel RM:
-o cabeçalho gerado é idêntico ao atual.
+Editar a implantação existente **mantém a mesma URL `/exec`** — nada muda no painel.
 
 ---
 
-## Instalar o universal (5 minutos, uma vez)
+## Instalar / atualizar o universal (5 minutos)
 
 1. Abra a planilha → **Extensões → Apps Script**
 2. **Ctrl+A** → **Delete** (apaga o script atual)
@@ -36,6 +36,12 @@ o cabeçalho gerado é idêntico ao atual.
 > continua funcionando sem eu mexer em nada.
 
 Se preferir criar nova: **Implantar → Nova implantação → App da Web**, e me mande a URL nova.
+
+### Versão 3 (opcional, melhoria de robustez)
+
+A versão 2 funciona. A **3** corrige um detalhe: payload inválido **não cria mais aba vazia**.
+Antes, `origem: "lixo"` com corpo inválido deixava uma aba em branco na planilha — quem tivesse
+a URL podia poluir a planilha assim. Se quiser aplicar, repita o passo 5.
 
 ---
 
