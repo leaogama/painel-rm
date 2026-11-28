@@ -78,6 +78,21 @@ def carrega_naturezas() -> tuple[list[dict], list[dict]]:
     return aceita, armadilhas
 
 
+def carrega_naturezas_todas() -> list[dict]:
+    """Todas as naturezas da Tabela 03 (para o validador saber quem NAO aceita)."""
+    with open(NATUREZAS, encoding="utf-8") as fh:
+        bruto = json.load(fh)
+    vistas: dict[int, dict] = {}
+    for r in bruto:
+        cod = r["cod"]
+        ok = str(r["aceita_15_16"]).strip().lower().startswith("sim")
+        # se houver conflito entre vigencias, prevalece o True (mais permissivo)
+        if cod in vistas and vistas[cod]["ok"]:
+            continue
+        vistas[cod] = {"cod": cod, "nome": r["nome"], "ok": ok}
+    return sorted(vistas.values(), key=lambda x: x["cod"])
+
+
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -562,6 +577,7 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 const BLOCOS = __BLOCOS_JSON__;
 const PERGUNTAS = BLOCOS.flatMap(b => b.perguntas);
 const NATUREZAS = __NATUREZAS_JSON__;
+const NATUREZAS_TODAS = __NATUREZAS_TODAS_JSON__;
 const RUBRICAS = __RUBRICAS_JSON__;
 const TITULO_META = __META_JSON__;
 const ENDPOINT = __ENDPOINT_JSON__;
@@ -986,7 +1002,7 @@ function validarCombinacao(){
   const alvo = document.getElementById('vRes');
   if (!nat || !inc){ alvo.innerHTML = ''; return; }
 
-  const n = NATUREZAS.find(x => x.cod === nat);
+  const n = NATUREZAS_TODAS.find(x => x.cod === nat);
   if (inc !== 15 && inc !== 16){
     alvo.innerHTML = '<div class="info"><b>OK.</b> codIncCP ' + inc +
       ' não exige compatibilidade de natureza — a regra da NT 04/2025 vale só para 15 e 16.</div>';
@@ -1058,6 +1074,7 @@ def main() -> None:
         dados = json.load(fh)
 
     aceita, armadilhas = carrega_naturezas()
+    naturezas_todas = carrega_naturezas_todas()
     endpoint = carrega_endpoint()
     rubricas = carrega_rubricas()
     meta = dados["meta"]
@@ -1079,15 +1096,16 @@ def main() -> None:
     html = html.replace("__BLOCOS_JSON__", json.dumps(blocos, ensure_ascii=False))
     html = html.replace("__PERGUNTAS_JSON__", json.dumps(perguntas, ensure_ascii=False))
     html = html.replace("__NATUREZAS_JSON__", json.dumps(aceita, ensure_ascii=False))
+    html = html.replace("__NATUREZAS_TODAS_JSON__", json.dumps(naturezas_todas, ensure_ascii=False))
     html = html.replace("__META_JSON__", json.dumps(meta, ensure_ascii=False))
     html = html.replace("__ENDPOINT_JSON__", json.dumps(endpoint, ensure_ascii=False))
     html = html.replace("__RUBRICAS_JSON__", json.dumps(rubricas, ensure_ascii=False))
 
     # guarda de sanidade: nenhum placeholder pode sobrar no arquivo final
     sobras = [t for t in ("__BLOCOS_JSON__", "__PERGUNTAS_JSON__", "__NATUREZAS_JSON__",
-                          "__META_JSON__", "__ENDPOINT_JSON__", "__RUBRICAS_JSON__",
-                          "__TITULO__", "__PARA__", "__DE__", "__DATA_REF__",
-                          "__N_ACEITA__", "__LINHAS_ARMADILHA__")
+                          "__NATUREZAS_TODAS_JSON__", "__META_JSON__", "__ENDPOINT_JSON__",
+                          "__RUBRICAS_JSON__", "__TITULO__", "__PARA__", "__DE__",
+                          "__DATA_REF__", "__N_ACEITA__", "__LINHAS_ARMADILHA__")
               if t in html]
     if sobras:
         raise SystemExit(f"ERRO: placeholders nao substituidos: {sobras}")
