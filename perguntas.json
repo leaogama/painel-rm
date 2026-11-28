@@ -1,202 +1,211 @@
 {
-  "meta": {
-    "titulo": "Painel TOTVS RM — Folha, eSocial e SST",
-    "para": "Catia",
-    "de": "DATA",
-    "data_referencia": "2026-11-28",
-    "nota": "Conhecimento conferido em fonte oficial (gov.br, DOU, TDN TOTVS). Onde não confirmei, está marcado como não confirmado."
-  },
-  "blocos": [
+ "meta": {
+  "titulo": "Painel TOTVS RM — Folha, eSocial e SST",
+  "para": "Catia",
+  "de": "DATA",
+  "data_referencia": "2026-11-28",
+  "nota": "Conhecimento conferido em fonte oficial (gov.br, DOU, TDN TOTVS). Onde não confirmei, está marcado como não confirmado.",
+  "revisao": {
+   "decisao": "Revisar todos os dias, no mínimo 1 vez por dia",
+   "confirmado_por": "Flávio (operador), 28/11/2026",
+   "origem": "resposta da Catia no painel + confirmação do Flávio",
+   "como": "varredura diária às 06:00 (America/Sao_Paulo) de 8 fontes normativas; aviso só quando algo muda"
+  }
+ },
+ "blocos": [
+  {
+   "id": "metodo",
+   "titulo": "Decisões de método — você define",
+   "intro": "Não é dúvida minha: é escolha sobre como trabalhamos. A verdade técnica eu busco e respondo; aqui você decide o formato, a prioridade e o que entra no painel.",
+   "perguntas": [
     {
-      "id": "metodo",
-      "titulo": "Decisões de método — você define",
-      "intro": "Não é dúvida minha: é escolha sobre como trabalhamos. A verdade técnica eu busco e respondo; aqui você decide o formato, a prioridade e o que entra no painel.",
-      "perguntas": [
-        {
-          "id": "m_frequencia",
-          "prioridade": "alta",
-          "tema": "Método",
-          "pergunta": "Com que frequência faz sentido eu revisar este painel e te avisar?",
-          "porque": "Define se eu crio alerta automático ou entrego revisão sob demanda. Muda o desenho da automação.",
-          "tipo": "escolha",
-          "opcoes": [
-            "Só quando mudar lei ou leiaute",
-            "Toda semana",
-            "Todo dia 1º do mês",
-            "Só quando eu pedir"
-          ],
-          "resposta": "Só quando mudar lei ou leiaute — Revisar tudo dia pois a folha e suas leis estão sempre mudando",
-          "respondida_em": "2026-11-28"
-        },
-        {
-          "id": "m_frequencia_2",
-          "prioridade": "alta",
-          "tema": "Método",
-          "pergunta": "Sobre a frequência: você marcou \"só quando mudar lei ou leiaute\", mas escreveu \"revisar todo dia\". Assumi revisão diária. Confirma?",
-          "porque": "São coisas diferentes. Revisar todo dia custa pouco e evita perda; revisar só na mudança economiza e arrisca. Preciso da sua palavra final para fixar o agendamento.",
-          "tipo": "escolha",
-          "opcoes": [
-            "Revisar todo dia, como escrevi",
-            "Só quando mudar lei ou leiaute, como marquei",
-            "Toda semana basta"
-          ],
-          "resposta": ""
-        },
-        {
-          "id": "m_formato",
-          "prioridade": "alta",
-          "tema": "Método",
-          "pergunta": "Como você prefere receber o que eu apuro?",
-          "porque": "Muda se eu invisto em painel, PDF, áudio ou mensagem curta.",
-          "tipo": "multipla",
-          "opcoes": [
-            "Este painel visual",
-            "Mensagem curta no WhatsApp",
-            "PDF para arquivar",
-            "Áudio de 1-2 min",
-            "Planilha"
-          ],
-          "resposta": "Este painel visual; Mensagem curta no WhatsApp",
-          "respondida_em": "2026-11-28"
-        },
-        {
-          "id": "m_prioridade",
-          "prioridade": "alta",
-          "tema": "Método",
-          "pergunta": "O que eu devo aprofundar primeiro?",
-          "porque": "Tenho 9 lacunas abertas e recurso limitado. Sua ordem evita que eu gaste tempo no que não serve ao cliente.",
-          "tipo": "escolha",
-          "opcoes": [
-            "Virada de 16/12/2026 (2 DSR, 42h, divisor 210)",
-            "S-1010 e naturezas de rubrica",
-            "S-2240 / PGR / NR-1 psicossocial",
-            "S-5011 e fechamento da base previdenciária"
-          ],
-          "resposta": "Virada de 16/12/2026 (2 DSR, 42h, divisor 210)",
-          "respondida_em": "2026-11-28"
-        },
-        {
-          "id": "m_autonomia",
-          "prioridade": "alta",
-          "tema": "Método",
-          "pergunta": "Quando eu encontrar divergência entre a lei e o que o RM faz, o que você quer que eu faça?",
-          "porque": "Define se eu te aviso na hora, se documento em silêncio ou se só respondo quando perguntada.",
-          "tipo": "escolha",
-          "opcoes": [
-            "Documenta e me avisa na hora",
-            "Documenta e me avisa só se afetar cliente",
-            "Só documenta, eu leio quando quiser",
-            "Abre chamado na TOTVS e me conta o retorno"
-          ],
-          "resposta": "Documenta e me avisa na hora",
-          "respondida_em": "2026-11-28"
-        },
-        {
-          "id": "m_cliente",
-          "prioridade": "média",
-          "tema": "Método",
-          "pergunta": "Posso usar nome de cliente em material interno, ou trabalho sempre com caso anonimizado?",
-          "porque": "É regra de sigilo, não dúvida técnica. Vale para painel, skill e qualquer análise que eu gerar.",
-          "tipo": "escolha",
-          "opcoes": [
-            "Sempre anonimizado",
-            "Pode o nome em material interno",
-            "Depende do cliente — pergunta antes"
-          ],
-          "resposta": "Pode o nome em material interno",
-          "respondida_em": "2026-11-28"
-        }
-      ]
+     "id": "m_frequencia",
+     "prioridade": "alta",
+     "tema": "Método",
+     "pergunta": "Com que frequência faz sentido eu revisar este painel e te avisar?",
+     "porque": "Define se eu crio alerta automático ou entrego revisão sob demanda. Muda o desenho da automação.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Só quando mudar lei ou leiaute",
+      "Toda semana",
+      "Todo dia 1º do mês",
+      "Só quando eu pedir"
+     ],
+     "resposta": "Revisar todo dia — no mínimo 1 vez por dia",
+     "respondida_em": "2026-11-28",
+     "fechada": true
     },
     {
-      "id": "revisao",
-      "titulo": "Revisão do que eu concluí — me aponte erro",
-      "intro": "Aqui eu apresento o que apurei e onde eu mesmo fiquei em dúvida. Se você viu diferente na prática, me diga: eu trato como pista e vou conferir na fonte oficial. Não vira verdade só porque foi dito — vira prioridade de verificação.",
-      "perguntas": [
-        {
-          "id": "r_redutor_irrf",
-          "prioridade": "alta",
-          "tema": "IRRF 2026",
-          "pergunta": "Eu não fechei esta: quem ganha R$ 5.000 zera o IRRF de verdade? O redutor de R$ 312,89 só zera quando a base é a do desconto simplificado (R$ 4.392,80). Com base só de INSS (R$ 4.498,49) o imposto dá R$ 336,67 e sobra R$ 23,78. Na sua prática o RM zera ou cobra?",
-          "porque": "As fontes oficiais dizem “redução de até R$ 312,89 de modo que o imposto seja zero”, mas a conta não fecha com base só de INSS. Suspeito que a redução seja limitada ao imposto apurado, e não um valor fixo. Vou conferir na legislação — se você já viu na prática, diga qual caminho que eu valido.",
-          "tipo": "texto",
-          "resposta": "Até 5 mil zera",
-          "respondida_em": "2026-11-28",
-          "retorno_data": "✅ CONFIRMADO — você estava certa. A Lei 15.270/2025 obriga a fonte pagadora a comparar desconto simplificado (R$ 607,20) com deduções legais e usar a menor base. Com simplificado: base 4.392,80 → imposto 312,89 → redutor 312,89 → IRRF zero. Meu cálculo estava incompleto. Corrigido."
-        },
-        {
-          "id": "r_tpjornada",
-          "prioridade": "alta",
-          "tema": "EC 141/2026",
-          "pergunta": "O tpJornada de 2 dígitos já é exigido em produção hoje, ou o ambiente nacional ainda aceita o de 1 dígito?",
-          "porque": "A NT S-1.3 08/2026 é de 24/11/2026 e fala em prazo de 15 de janeiro, mas não achei o cronograma de obrigatoriedade. Isso decide se o cliente tem 2 semanas ou 1 ano.",
-          "tipo": "texto",
-          "resposta": "Não vi isso não sei te responder veja na documentação do esocial e da clt",
-          "respondida_em": "2026-11-28",
-          "retorno_data": "✅ RESOLVIDO (gov.br/esocial) — 01/12/2026: códigos novos disponíveis · 16/12/2026: antigos deixam de ser aceitos e admissão já exige novo · 15/01/2027: prazo final do S-2206. Atenção: vale para TODO vínculo ativo, mesmo quem já está em 42h ou menos."
-        },
-        {
-          "id": "r_divisor_210",
-          "prioridade": "alta",
-          "tema": "EC 141/2026",
-          "pergunta": "O divisor 210 (a partir de 16/12/2026) já tem parâmetro no RM, ou depende de ajuste manual no cadastro do evento?",
-          "porque": "O Decreto 13.173/2026 fixou o número, mas não achei documentação TOTVS sobre o caminho no sistema. Sem isso eu não consigo orientar cliente sobre o que fazer em 18 dias.",
-          "tipo": "texto",
-          "resposta": "É ajuste no cadastro do funcionário da pra fazer manual um a um ou em lote",
-          "respondida_em": "2026-11-28",
-          "retorno_data": "✅ CONFIRMADO — não há parâmetro global. É cadastro do funcionário, individual ou em lote. Histórico fica em PFHSTSAL com a flag ALTERACAOJORNADA."
-        },
-        {
-          "id": "r_natureza_criterio",
-          "prioridade": "alta",
-          "tema": "S-1010",
-          "pergunta": "Para verba ambígua, existe critério objetivo para escolher a Natureza de Rubrica, ou é análise caso a caso?",
-          "porque": "A TOTVS não orienta qual natureza usar e só 24 de 212 aceitam INSS 15/16. Se houver regra objetiva, eu documento e automatizo; se for caso a caso, eu documento como decisão humana obrigatória.",
-          "tipo": "texto",
-          "resposta": "A decisão é humana baseada em documentos de treinamento vou te passar uma planilha depois",
-          "respondida_em": "2026-11-28",
-          "retorno_data": "✅ ENTENDIDO — não automatizo. O painel entrega o filtro (INCINSSEXCLUSIVASEGURADO), as 24 naturezas que aceitam codIncCP 15/16 e o roteiro. A decisão fica com você. Aguardo a planilha."
-        },
-        {
-          "id": "r_psicossocial_s2240",
-          "prioridade": "média",
-          "tema": "SST",
-          "pergunta": "Risco psicossocial da NR-1 gera evento S-2240, ou fica restrito ao PGR?",
-          "porque": "Há divergência entre fornecedores. A NR-1 vigora desde 25/05/2026 e o S-2240 trata de agente nocivo — psicossocial não é agente físico, químico ou biológico. Preciso da regra, não da prática.",
-          "tipo": "escolha",
-          "opcoes": [
-            "Gera S-2240",
-            "Não gera, fica só no PGR",
-            "Depende do caso — explicar",
-            "Não sei / verificar junto"
-          ],
-          "resposta": "Não sei / verificar junto",
-          "respondida_em": "2026-11-28",
-          "retorno_data": "✅ RESOLVIDO (TOTVS) — NÃO gera S-2240. Motivo: não confere aposentadoria especial; a Tabela 24 só tem agente físico, químico e biológico. No RM: flag Psicossocial em VPPRARISCOS, só para risco Ergonômico."
-        },
-        {
-          "id": "r_erro_que_vi",
-          "prioridade": "alta",
-          "tema": "Revisão",
-          "pergunta": "Tem algo neste painel que está errado ou desatualizado?",
-          "porque": "Prefiro ser corrigido agora. Eu confiro cada apontamento na fonte oficial e corrijo o painel e as skills — se eu confirmar o erro, ele sai de todo lugar.",
-          "tipo": "texto",
-          "resposta": "Não sei revisar com documentos do esocial e da clt",
-          "respondida_em": "2026-11-28",
-          "retorno_data": "✅ ACHEI UM — o artigo da linha RM da TOTVS cita vigência da NR-1 como 26/05/2025, mas o da linha Datasul diz 26/05/2026, e a Portaria 765/2025 fixou 25/05/2026. O artigo RM está com a data errada."
-        },
-        {
-          "id": "r_falta",
-          "prioridade": "alta",
-          "tema": "Painel",
-          "pergunta": "O que falta aqui que te faria abrir este painel toda semana?",
-          "porque": "Conteúdo que não serve ao seu dia vira arquivo morto. Prefiro cortar o que sobra e pôr o que falta.",
-          "tipo": "texto",
-          "resposta": "Novidades de versão da totvs que atendam as novas exigências",
-          "respondida_em": "2026-11-28",
-          "retorno_data": "✅ FEITO — nova seção 8 'Versão TOTVS que entrega cada exigência'."
-        }
-      ]
+     "id": "m_frequencia_2",
+     "prioridade": "alta",
+     "tema": "Método",
+     "pergunta": "Sobre a frequência: você marcou \"só quando mudar lei ou leiaute\", mas escreveu \"revisar todo dia\". Assumi revisão diária. Confirma?",
+     "porque": "São coisas diferentes. Revisar todo dia custa pouco e evita perda; revisar só na mudança economiza e arrisca. Preciso da sua palavra final para fixar o agendamento.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Revisar todo dia, como escrevi",
+      "Só quando mudar lei ou leiaute, como marquei",
+      "Toda semana basta"
+     ],
+     "resposta": "Revisar todo dia — no mínimo 1 vez por dia (confirmado pelo Flávio em 28/11/2026)",
+     "respondida_em": "2026-11-28",
+     "fechada": true
+    },
+    {
+     "id": "m_formato",
+     "prioridade": "alta",
+     "tema": "Método",
+     "pergunta": "Como você prefere receber o que eu apuro?",
+     "porque": "Muda se eu invisto em painel, PDF, áudio ou mensagem curta.",
+     "tipo": "multipla",
+     "opcoes": [
+      "Este painel visual",
+      "Mensagem curta no WhatsApp",
+      "PDF para arquivar",
+      "Áudio de 1-2 min",
+      "Planilha"
+     ],
+     "resposta": "Este painel visual; Mensagem curta no WhatsApp",
+     "respondida_em": "2026-11-28"
+    },
+    {
+     "id": "m_prioridade",
+     "prioridade": "alta",
+     "tema": "Método",
+     "pergunta": "O que eu devo aprofundar primeiro?",
+     "porque": "Tenho 9 lacunas abertas e recurso limitado. Sua ordem evita que eu gaste tempo no que não serve ao cliente.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Virada de 16/12/2026 (2 DSR, 42h, divisor 210)",
+      "S-1010 e naturezas de rubrica",
+      "S-2240 / PGR / NR-1 psicossocial",
+      "S-5011 e fechamento da base previdenciária"
+     ],
+     "resposta": "Virada de 16/12/2026 (2 DSR, 42h, divisor 210)",
+     "respondida_em": "2026-11-28"
+    },
+    {
+     "id": "m_autonomia",
+     "prioridade": "alta",
+     "tema": "Método",
+     "pergunta": "Quando eu encontrar divergência entre a lei e o que o RM faz, o que você quer que eu faça?",
+     "porque": "Define se eu te aviso na hora, se documento em silêncio ou se só respondo quando perguntada.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Documenta e me avisa na hora",
+      "Documenta e me avisa só se afetar cliente",
+      "Só documenta, eu leio quando quiser",
+      "Abre chamado na TOTVS e me conta o retorno"
+     ],
+     "resposta": "Documenta e me avisa na hora",
+     "respondida_em": "2026-11-28"
+    },
+    {
+     "id": "m_cliente",
+     "prioridade": "média",
+     "tema": "Método",
+     "pergunta": "Posso usar nome de cliente em material interno, ou trabalho sempre com caso anonimizado?",
+     "porque": "É regra de sigilo, não dúvida técnica. Vale para painel, skill e qualquer análise que eu gerar.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Sempre anonimizado",
+      "Pode o nome em material interno",
+      "Depende do cliente — pergunta antes"
+     ],
+     "resposta": "Pode o nome em material interno",
+     "respondida_em": "2026-11-28"
     }
-  ]
+   ]
+  },
+  {
+   "id": "revisao",
+   "titulo": "Revisão do que eu concluí — me aponte erro",
+   "intro": "Aqui eu apresento o que apurei e onde eu mesmo fiquei em dúvida. Se você viu diferente na prática, me diga: eu trato como pista e vou conferir na fonte oficial. Não vira verdade só porque foi dito — vira prioridade de verificação.",
+   "perguntas": [
+    {
+     "id": "r_redutor_irrf",
+     "prioridade": "alta",
+     "tema": "IRRF 2026",
+     "pergunta": "Eu não fechei esta: quem ganha R$ 5.000 zera o IRRF de verdade? O redutor de R$ 312,89 só zera quando a base é a do desconto simplificado (R$ 4.392,80). Com base só de INSS (R$ 4.498,49) o imposto dá R$ 336,67 e sobra R$ 23,78. Na sua prática o RM zera ou cobra?",
+     "porque": "As fontes oficiais dizem “redução de até R$ 312,89 de modo que o imposto seja zero”, mas a conta não fecha com base só de INSS. Suspeito que a redução seja limitada ao imposto apurado, e não um valor fixo. Vou conferir na legislação — se você já viu na prática, diga qual caminho que eu valido.",
+     "tipo": "texto",
+     "resposta": "Até 5 mil zera",
+     "respondida_em": "2026-11-28",
+     "retorno_data": "✅ CONFIRMADO — você estava certa. A Lei 15.270/2025 obriga a fonte pagadora a comparar desconto simplificado (R$ 607,20) com deduções legais e usar a menor base. Com simplificado: base 4.392,80 → imposto 312,89 → redutor 312,89 → IRRF zero. Meu cálculo estava incompleto. Corrigido."
+    },
+    {
+     "id": "r_tpjornada",
+     "prioridade": "alta",
+     "tema": "EC 141/2026",
+     "pergunta": "O tpJornada de 2 dígitos já é exigido em produção hoje, ou o ambiente nacional ainda aceita o de 1 dígito?",
+     "porque": "A NT S-1.3 08/2026 é de 24/11/2026 e fala em prazo de 15 de janeiro, mas não achei o cronograma de obrigatoriedade. Isso decide se o cliente tem 2 semanas ou 1 ano.",
+     "tipo": "texto",
+     "resposta": "Não vi isso não sei te responder veja na documentação do esocial e da clt",
+     "respondida_em": "2026-11-28",
+     "retorno_data": "✅ RESOLVIDO (gov.br/esocial) — 01/12/2026: códigos novos disponíveis · 16/12/2026: antigos deixam de ser aceitos e admissão já exige novo · 15/01/2027: prazo final do S-2206. Atenção: vale para TODO vínculo ativo, mesmo quem já está em 42h ou menos."
+    },
+    {
+     "id": "r_divisor_210",
+     "prioridade": "alta",
+     "tema": "EC 141/2026",
+     "pergunta": "O divisor 210 (a partir de 16/12/2026) já tem parâmetro no RM, ou depende de ajuste manual no cadastro do evento?",
+     "porque": "O Decreto 13.173/2026 fixou o número, mas não achei documentação TOTVS sobre o caminho no sistema. Sem isso eu não consigo orientar cliente sobre o que fazer em 18 dias.",
+     "tipo": "texto",
+     "resposta": "É ajuste no cadastro do funcionário da pra fazer manual um a um ou em lote",
+     "respondida_em": "2026-11-28",
+     "retorno_data": "✅ CONFIRMADO — não há parâmetro global. É cadastro do funcionário, individual ou em lote. Histórico fica em PFHSTSAL com a flag ALTERACAOJORNADA."
+    },
+    {
+     "id": "r_natureza_criterio",
+     "prioridade": "alta",
+     "tema": "S-1010",
+     "pergunta": "Para verba ambígua, existe critério objetivo para escolher a Natureza de Rubrica, ou é análise caso a caso?",
+     "porque": "A TOTVS não orienta qual natureza usar e só 24 de 212 aceitam INSS 15/16. Se houver regra objetiva, eu documento e automatizo; se for caso a caso, eu documento como decisão humana obrigatória.",
+     "tipo": "texto",
+     "resposta": "A decisão é humana baseada em documentos de treinamento vou te passar uma planilha depois",
+     "respondida_em": "2026-11-28",
+     "retorno_data": "✅ ENTENDIDO — não automatizo. O painel entrega o filtro (INCINSSEXCLUSIVASEGURADO), as 24 naturezas que aceitam codIncCP 15/16 e o roteiro. A decisão fica com você. Aguardo a planilha."
+    },
+    {
+     "id": "r_psicossocial_s2240",
+     "prioridade": "média",
+     "tema": "SST",
+     "pergunta": "Risco psicossocial da NR-1 gera evento S-2240, ou fica restrito ao PGR?",
+     "porque": "Há divergência entre fornecedores. A NR-1 vigora desde 25/05/2026 e o S-2240 trata de agente nocivo — psicossocial não é agente físico, químico ou biológico. Preciso da regra, não da prática.",
+     "tipo": "escolha",
+     "opcoes": [
+      "Gera S-2240",
+      "Não gera, fica só no PGR",
+      "Depende do caso — explicar",
+      "Não sei / verificar junto"
+     ],
+     "resposta": "Não sei / verificar junto",
+     "respondida_em": "2026-11-28",
+     "retorno_data": "✅ RESOLVIDO (TOTVS) — NÃO gera S-2240. Motivo: não confere aposentadoria especial; a Tabela 24 só tem agente físico, químico e biológico. No RM: flag Psicossocial em VPPRARISCOS, só para risco Ergonômico."
+    },
+    {
+     "id": "r_erro_que_vi",
+     "prioridade": "alta",
+     "tema": "Revisão",
+     "pergunta": "Tem algo neste painel que está errado ou desatualizado?",
+     "porque": "Prefiro ser corrigido agora. Eu confiro cada apontamento na fonte oficial e corrijo o painel e as skills — se eu confirmar o erro, ele sai de todo lugar.",
+     "tipo": "texto",
+     "resposta": "Não sei revisar com documentos do esocial e da clt",
+     "respondida_em": "2026-11-28",
+     "retorno_data": "✅ ACHEI UM — o artigo da linha RM da TOTVS cita vigência da NR-1 como 26/05/2025, mas o da linha Datasul diz 26/05/2026, e a Portaria 765/2025 fixou 25/05/2026. O artigo RM está com a data errada."
+    },
+    {
+     "id": "r_falta",
+     "prioridade": "alta",
+     "tema": "Painel",
+     "pergunta": "O que falta aqui que te faria abrir este painel toda semana?",
+     "porque": "Conteúdo que não serve ao seu dia vira arquivo morto. Prefiro cortar o que sobra e pôr o que falta.",
+     "tipo": "texto",
+     "resposta": "Novidades de versão da totvs que atendam as novas exigências",
+     "respondida_em": "2026-11-28",
+     "retorno_data": "✅ FEITO — nova seção 8 'Versão TOTVS que entrega cada exigência'."
+    }
+   ]
+  }
+ ]
 }

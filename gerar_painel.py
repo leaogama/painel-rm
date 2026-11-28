@@ -562,6 +562,40 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 <label for="saida-txt" class="oculto" id="lbl-saida">Texto consolidado — já selecionado, é só Ctrl+C</label>
 <textarea id="saida-txt" class="oculto" rows="14" readonly></textarea>
 
+<h2>11. Vigia diária — sua decisão, já em operação</h2>
+<p>Você pediu revisão <b>todos os dias</b>, no mínimo uma vez. Isso está rodando: uma varredura
+às <b>06:00</b> (horário de Brasília) compara o conteúdo de 8 fontes oficiais com o do dia anterior.
+<b>Só te aviso quando algo muda de verdade</b> — mudança de menu, rodapé ou contador de visitas não conta.</p>
+
+<div class="tab-wrap">
+<table>
+<thead><tr><th>Fonte vigiada</th><th>O que interessa nela</th></tr></thead>
+<tbody>
+<tr><td>eSocial — Notas Técnicas S-1.3</td><td>nota nova, leiaute novo, prazo de produção</td></tr>
+<tr><td>eSocial — Documentação Técnica</td><td>versão de leiaute, avisos de manutenção</td></tr>
+<tr><td>INSS — tabela de contribuição</td><td>faixas, alíquotas, teto</td></tr>
+<tr><td>Receita Federal — tabelas de IRPF</td><td>faixas, deduções, redutor</td></tr>
+<tr><td>MTE — NR-1 vigente</td><td>Portaria, item 1.5, GRO, psicossocial</td></tr>
+<tr><td>MTE — manuais e publicações</td><td>manual GRO/PGR, guias de SST</td></tr>
+<tr><td>FGTS Digital</td><td>nota orientativa, regra de recolhimento</td></tr>
+<tr><td>TOTVS — blog fiscal</td><td>nota técnica, versão que atende a exigência</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="aviso">
+<b>Como funciona na prática.</b> Às 06:00 o robô lê as 8 páginas e calcula uma "impressão digital"
+do texto de cada uma. Se todas forem iguais às de ontem, ele encerra sem gastar nada e sem te
+incomodar. Se alguma mudou, eu abro a página, leio o que mudou, avalio o impacto no RM e te aviso
+com o prazo. Este painel é atualizado junto.
+</div>
+
+<div class="ok">
+<b>Por que assim e não "toda hora".</b> Norma de folha não muda de madrugada para o dia. Uma vez
+por dia, de manhã cedo, pega tudo antes de você começar a trabalhar e custa quase nada. Verificar
+de hora em hora não traria informação nova — só ruído.
+</div>
+
 <div class="rodape">
   <b>Fontes.</b> gov.br/esocial (leiautes S-1.3, Tabela 03, Notas Técnicas 04/2025 e 08/2026) ·
   gov.br/inss (tabela de contribuição mensal) · gov.br/fazenda (IRRF 2026) · DOU / Casa Civil
