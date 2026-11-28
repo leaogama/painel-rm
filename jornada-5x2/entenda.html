@@ -64,9 +64,14 @@ a{color:var(--accent)}
 .dia{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;
   font-size:.72rem;font-weight:700;border:1px solid var(--line);background:var(--card)}
 .dia.t{background:var(--accent);color:#fff;border-color:var(--accent)}
-.dia.f{background:var(--soft);color:var(--muted)}
+/* Folga: caixa vazada (tracejada) — o contraste com o dia cheio é o que comunica
+   "não se trabalha aqui". Fundo transparente + borda tracejada funciona nos dois
+   temas; antes usava a mesma cor do cartão e a folga desaparecia. */
+.dia.f{background:transparent;color:var(--muted);font-weight:600;
+  border:1.5px dashed color-mix(in srgb,var(--muted) 65%,transparent)}
 .legenda{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:10px;flex-wrap:wrap}
-.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.legenda i.vazia{background:transparent;border:1.5px dashed color-mix(in srgb,var(--muted) 65%,transparent)}
 
 /* TABELAS */
 .tab{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
@@ -187,7 +192,7 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);
         </div>
         <div class="legenda">
           <span><i style="background:var(--accent)"></i>trabalho</span>
-          <span><i style="background:var(--soft);border:1px solid var(--line)"></i>folga</span>
+          <span><i class="vazia"></i>folga</span>
         </div>
         <p class="muted" style="margin-bottom:0">Uma folga por semana. Cabe nas atuais 44 h: cerca de 7 h20 por dia × 6 dias.</p>
       </div>
@@ -201,7 +206,7 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);
         </div>
         <div class="legenda">
           <span><i style="background:var(--accent)"></i>trabalho</span>
-          <span><i style="background:var(--soft);border:1px solid var(--line)"></i>folga</span>
+          <span><i class="vazia"></i>folga</span>
         </div>
         <p class="muted" style="margin-bottom:0">Duas folgas por semana, uma preferencialmente no domingo. Nunca mais de 6 dias seguidos.</p>
       </div>
