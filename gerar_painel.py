@@ -14,7 +14,19 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 PERGUNTAS = os.path.join(AQUI, "perguntas.json")
 NATUREZAS = os.path.join(AQUI, "naturezas-rubrica-codincCP.json")
+ENDPOINT_CFG = os.path.join(AQUI, "endpoint.json")
 SAIDA = os.path.join(AQUI, "index.html")
+
+
+def carrega_endpoint() -> str:
+    """URL do Apps Script que recebe as respostas. Vazia = envio desativado."""
+    if not os.path.exists(ENDPOINT_CFG):
+        return ""
+    try:
+        with open(ENDPOINT_CFG, encoding="utf-8") as fh:
+            return (json.load(fh).get("url") or "").strip()
+    except (json.JSONDecodeError, OSError):
+        return ""
 
 
 def carrega_naturezas() -> tuple[list[dict], list[dict]]:
@@ -400,7 +412,8 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 <div id="lista-perguntas"></div>
 
 <div class="btns">
-  <button class="prim" onclick="gerarRespostas()">Gerar respostas</button>
+  <button class="prim" id="btEnviar" onclick="enviar()">Enviar para o DATA</button>
+  <button onclick="gerarRespostas()">Gerar respostas</button>
   <button onclick="baixar()">Baixar .md</button>
   <button onclick="limpar()">Limpar respostas</button>
 </div>
@@ -424,6 +437,7 @@ const BLOCOS = __BLOCOS_JSON__;
 const PERGUNTAS = BLOCOS.flatMap(b => b.perguntas);
 const NATUREZAS = __NATUREZAS_JSON__;
 const TITULO_META = __META_JSON__;
+const ENDPOINT = __ENDPOINT_JSON__;
 
 /* ===== LOGICA PURA (testada fora do navegador) ===== */
 const FAIXAS_INSS = [
@@ -672,6 +686,72 @@ function ligarEventos(){
   }
 }
 
+/* Envia as respostas para a planilha (Apps Script).
+   Content-Type text/plain evita o preflight OPTIONS, que o Apps Script nao trata. */
+async function enviar(){
+  const s = document.getElementById('status');
+  const bt = document.getElementById('btEnviar');
+  s.style.display = 'block';
+
+  const preenchidas = PERGUNTAS.filter(q => respostaDe(q.id));
+  if (!preenchidas.length){
+    s.className = 'aviso';
+    s.textContent = 'Nenhuma resposta preenchida ainda. Escreva ao menos uma acima.';
+    return;
+  }
+
+  if (!ENDPOINT){
+    s.className = 'aviso';
+    s.innerHTML = '<b>Envio ainda não configurado.</b> O endereço da planilha não foi ' +
+                  'inserido neste painel. Use “Baixar .md” e mande o arquivo.';
+    return;
+  }
+
+  const respostas = preenchidas.map(q => ({
+    tema: q.tema,
+    prioridade: q.prioridade,
+    pergunta: q.pergunta,
+    resposta: respostaDe(q.id)
+  }));
+
+  const rotulo = bt.textContent;
+  bt.disabled = true;
+  bt.textContent = 'Enviando…';
+  s.className = 'info';
+  s.textContent = 'Enviando ' + respostas.length + ' resposta(s)…';
+
+  try {
+    const resp = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ de: 'Catia', origem: 'painel-rm', respostas: respostas })
+    });
+
+    const txt = await resp.text();
+    let j = null;
+    try { j = JSON.parse(txt); } catch(e){}
+
+    if (j && j.ok){
+      s.className = 'info';
+      s.innerHTML = '<b>Enviado.</b> ' + respostas.length + ' resposta(s) gravada(s) na ' +
+                    'planilha. O DATA já pode ler.';
+      bt.textContent = 'Enviado ✓';
+    } else {
+      throw new Error(j && j.erro ? j.erro : ('resposta inesperada: ' + txt.slice(0, 160)));
+    }
+  } catch (err) {
+    s.className = 'alerta';
+    s.innerHTML = '<b>Não consegui enviar.</b> ' + esc(String(err && err.message || err)) +
+                  '<br>Suas respostas continuam salvas neste aparelho. ' +
+                  'Use “Baixar .md” como alternativa — nada foi perdido.';
+    bt.textContent = rotulo;
+  } finally {
+    bt.disabled = false;
+    if (bt.textContent.indexOf('Enviado') < 0) bt.textContent = rotulo;
+    s.scrollIntoView({ block: 'nearest' });
+  }
+}
+
 function gerarRespostas(){
   const {texto, respondidas} = montarTexto();
   const ta = document.getElementById('saida-txt');
@@ -682,6 +762,7 @@ function gerarRespostas(){
   ta.value = texto;
   ta.focus();
   ta.select();
+  s.className = 'info';
   s.style.display = 'block';
   if (respondidas === 0){
     s.textContent = 'Nenhuma resposta ainda. Preencha ao menos uma pergunta acima.';
@@ -772,6 +853,7 @@ def main() -> None:
         dados = json.load(fh)
 
     aceita, armadilhas = carrega_naturezas()
+    endpoint = carrega_endpoint()
     meta = dados["meta"]
     blocos = dados["blocos"]
     perguntas = [q for b in blocos for q in b["perguntas"]]
@@ -792,11 +874,12 @@ def main() -> None:
     html = html.replace("__PERGUNTAS_JSON__", json.dumps(perguntas, ensure_ascii=False))
     html = html.replace("__NATUREZAS_JSON__", json.dumps(aceita, ensure_ascii=False))
     html = html.replace("__META_JSON__", json.dumps(meta, ensure_ascii=False))
+    html = html.replace("__ENDPOINT_JSON__", json.dumps(endpoint, ensure_ascii=False))
 
     # guarda de sanidade: nenhum placeholder pode sobrar no arquivo final
     sobras = [t for t in ("__BLOCOS_JSON__", "__PERGUNTAS_JSON__", "__NATUREZAS_JSON__",
-                          "__META_JSON__", "__TITULO__", "__PARA__", "__DE__",
-                          "__DATA_REF__", "__N_ACEITA__", "__LINHAS_ARMADILHA__")
+                          "__META_JSON__", "__ENDPOINT_JSON__", "__TITULO__", "__PARA__",
+                          "__DE__", "__DATA_REF__", "__N_ACEITA__", "__LINHAS_ARMADILHA__")
               if t in html]
     if sobras:
         raise SystemExit(f"ERRO: placeholders nao substituidos: {sobras}")

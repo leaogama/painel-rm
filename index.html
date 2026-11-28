@@ -358,7 +358,8 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 <div id="lista-perguntas"></div>
 
 <div class="btns">
-  <button class="prim" onclick="gerarRespostas()">Gerar respostas</button>
+  <button class="prim" id="btEnviar" onclick="enviar()">Enviar para o DATA</button>
+  <button onclick="gerarRespostas()">Gerar respostas</button>
   <button onclick="baixar()">Baixar .md</button>
   <button onclick="limpar()">Limpar respostas</button>
 </div>
@@ -382,6 +383,7 @@ const BLOCOS = [{"id": "metodo", "titulo": "Decisões de método — você defin
 const PERGUNTAS = BLOCOS.flatMap(b => b.perguntas);
 const NATUREZAS = [{"cod": 1017, "nome": "Terço constitucional de férias", "inicio": "01/01/2014", "termino": "31/12/2025", "ok": true}, {"cod": 1017, "nome": "Terço constitucional de férias", "inicio": "01/01/2026", "termino": "-", "ok": true}, {"cod": 1018, "nome": "Férias - Abono ou gratificação de férias superior a 20 dias", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1019, "nome": "Terço constitucional de férias - Abono ou gratificação de férias superior a 20 dias", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1021, "nome": "Férias - Abono ou gratificação de férias superior a 20 dias", "inicio": "01/01/2014", "termino": "30/04/2023", "ok": true}, {"cod": 1022, "nome": "Férias - Abono ou gratificação de férias não excedente a 20 dias", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1411, "nome": "Auxílio-natalidade", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1799, "nome": "Alimentação concedida em pecúnia com caráter indenizatório", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1800, "nome": "Alimentação concedida em pecúnia", "inicio": "01/01/2014", "termino": "31/12/2025", "ok": true}, {"cod": 1800, "nome": "Alimentação concedida em pecúnia com caráter salarial", "inicio": "01/01/2026", "termino": "-", "ok": true}, {"cod": 1801, "nome": "Alimentação", "inicio": "01/01/2014", "termino": "30/06/2021", "ok": true}, {"cod": 1802, "nome": "Etapas (marítimos)", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1805, "nome": "Moradia", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1806, "nome": "Alimentação em ticket ou cartão, vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1807, "nome": "Alimentação em ticket ou cartão, não vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1808, "nome": "Cesta básica ou refeição, vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1809, "nome": "Cesta básica ou refeição, não vinculada ao PAT", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 1810, "nome": "Transporte", "inicio": "01/01/2014", "termino": "31/12/2025", "ok": true}, {"cod": 1810, "nome": "Vale-transporte ou auxílio-transporte com caráter indenizatório", "inicio": "01/01/2026", "termino": "-", "ok": true}, {"cod": 1811, "nome": "Auxílio-transporte ou auxílio-combustível com caráter salarial", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 4050, "nome": "Salário-maternidade", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 4051, "nome": "Salário-maternidade - 13° salário", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 9930, "nome": "Salário-maternidade pago pela Previdência Social", "inicio": "01/01/2014", "termino": "-", "ok": true}, {"cod": 9931, "nome": "Salário-maternidade pago pela Previdência Social - 13° salário", "inicio": "01/01/2014", "termino": "-", "ok": true}];
 const TITULO_META = {"titulo": "Painel TOTVS RM — Folha, eSocial e SST", "para": "Catia", "de": "DATA", "data_referencia": "2026-11-28", "nota": "Conhecimento conferido em fonte oficial (gov.br, DOU, TDN TOTVS). Onde não confirmei, está marcado como não confirmado."};
+const ENDPOINT = "";
 
 /* ===== LOGICA PURA (testada fora do navegador) ===== */
 const FAIXAS_INSS = [
@@ -630,6 +632,72 @@ function ligarEventos(){
   }
 }
 
+/* Envia as respostas para a planilha (Apps Script).
+   Content-Type text/plain evita o preflight OPTIONS, que o Apps Script nao trata. */
+async function enviar(){
+  const s = document.getElementById('status');
+  const bt = document.getElementById('btEnviar');
+  s.style.display = 'block';
+
+  const preenchidas = PERGUNTAS.filter(q => respostaDe(q.id));
+  if (!preenchidas.length){
+    s.className = 'aviso';
+    s.textContent = 'Nenhuma resposta preenchida ainda. Escreva ao menos uma acima.';
+    return;
+  }
+
+  if (!ENDPOINT){
+    s.className = 'aviso';
+    s.innerHTML = '<b>Envio ainda não configurado.</b> O endereço da planilha não foi ' +
+                  'inserido neste painel. Use “Baixar .md” e mande o arquivo.';
+    return;
+  }
+
+  const respostas = preenchidas.map(q => ({
+    tema: q.tema,
+    prioridade: q.prioridade,
+    pergunta: q.pergunta,
+    resposta: respostaDe(q.id)
+  }));
+
+  const rotulo = bt.textContent;
+  bt.disabled = true;
+  bt.textContent = 'Enviando…';
+  s.className = 'info';
+  s.textContent = 'Enviando ' + respostas.length + ' resposta(s)…';
+
+  try {
+    const resp = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ de: 'Catia', origem: 'painel-rm', respostas: respostas })
+    });
+
+    const txt = await resp.text();
+    let j = null;
+    try { j = JSON.parse(txt); } catch(e){}
+
+    if (j && j.ok){
+      s.className = 'info';
+      s.innerHTML = '<b>Enviado.</b> ' + respostas.length + ' resposta(s) gravada(s) na ' +
+                    'planilha. O DATA já pode ler.';
+      bt.textContent = 'Enviado ✓';
+    } else {
+      throw new Error(j && j.erro ? j.erro : ('resposta inesperada: ' + txt.slice(0, 160)));
+    }
+  } catch (err) {
+    s.className = 'alerta';
+    s.innerHTML = '<b>Não consegui enviar.</b> ' + esc(String(err && err.message || err)) +
+                  '<br>Suas respostas continuam salvas neste aparelho. ' +
+                  'Use “Baixar .md” como alternativa — nada foi perdido.';
+    bt.textContent = rotulo;
+  } finally {
+    bt.disabled = false;
+    if (bt.textContent.indexOf('Enviado') < 0) bt.textContent = rotulo;
+    s.scrollIntoView({ block: 'nearest' });
+  }
+}
+
 function gerarRespostas(){
   const {texto, respondidas} = montarTexto();
   const ta = document.getElementById('saida-txt');
@@ -640,6 +708,7 @@ function gerarRespostas(){
   ta.value = texto;
   ta.focus();
   ta.select();
+  s.className = 'info';
   s.style.display = 'block';
   if (respondidas === 0){
     s.textContent = 'Nenhuma resposta ainda. Preencha ao menos uma pergunta acima.';

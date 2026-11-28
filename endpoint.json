@@ -1,0 +1,4 @@
+{
+  "url": "",
+  "_nota": "Cole aqui a URL do Apps Script (termina em /exec). Vazio = envio desativado, painel avisa e usa o fallback de baixar .md."
+}
