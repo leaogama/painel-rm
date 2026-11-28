@@ -1,4 +1,4 @@
 {
-  "url": "",
-  "_nota": "Cole aqui a URL do Apps Script (termina em /exec). Vazio = envio desativado, painel avisa e usa o fallback de baixar .md."
+  "url": "https://script.google.com/macros/s/AKfycbzHuUI915xboP-HpNFjLcyM2GqjiK9kemmVXs8mxnwWCfLypgqjdtN-MxkHiehO7fef/exec",
+  "_nota": "URL do Apps Script (termina em /exec). Vazio = envio desativado, painel avisa e usa o fallback de baixar .md."
 }
