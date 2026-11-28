@@ -5,6 +5,13 @@ cai de **220 para 210** (EC 141/2026) no meio do mês.
 
 **No ar:** https://leaogama.github.io/painel-rm/jornada-5x2/
 
+| Página | Para quem | O que é |
+|---|---|---|
+| `entenda.html` | **o cliente** | Explicação em linguagem simples: 6×1 vs 5×2, o que muda e quando, por que a hora fica mais cara, quanto o erro soma. Tem calculadora de salário e botão de imprimir/PDF. **Sem SQL, sem jargão.** |
+| `index.html` | **quem opera** | O programa de conferência em 5 passos, do SQL ao diagnóstico da divergência. |
+
+O programa tem um botão **"📖 Entenda a mudança"** no topo que abre a página do cliente.
+
 ## Como funciona
 
 5 passos: explicação → códigos de evento → SQL para rodar no RM → colar o resultado → conferência.
