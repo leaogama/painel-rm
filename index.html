@@ -79,6 +79,24 @@
   .busca{margin:8px 0 4px;max-width:340px}
   .rodape{margin-top:44px;padding-top:14px;border-top:1px solid var(--bd);font-size:12.5px;color:var(--muted)}
   .oculto{display:none}
+  /* tabelas largas rolam dentro do proprio bloco, sem esticar a pagina */
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;max-width:100%}
+  .tbl-wrap table{margin:0}
+  body{overflow-wrap:break-word}
+  h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
+  @media (max-width: 700px){
+    body{padding:14px 12px 60px;font-size:14.5px;max-width:100%}
+    h1{font-size:19px;line-height:1.25}
+    h2{font-size:16px}
+    h3{font-size:13px}
+    table{font-size:12.5px}
+    th,td{padding:5px 7px}
+    .num{white-space:normal}
+    .grid{grid-template-columns:1fr 1fr;gap:8px}
+    .box .v{font-size:17px}
+    .topo,.alerta,.info,.aviso{padding:10px 12px}
+    code{overflow-wrap:anywhere}
+  }
   @media print{ body{padding:0} .btns,button,.busca{display:none} .q{break-inside:avoid} }
 </style>
 </head>
@@ -655,6 +673,31 @@ function limpar(){
   document.getElementById('lbl-saida').classList.add('oculto');
   document.getElementById('status').style.display = 'none';
 }
+function envolveTabelas(){
+  document.querySelectorAll('table').forEach(t => {
+    const pai = t.parentElement;
+    if (pai && pai.classList.contains('tbl-wrap')) return;
+    const w = document.createElement('div');
+    w.className = 'tbl-wrap';
+    pai.insertBefore(w, t);
+    w.appendChild(t);
+  });
+}
+
+/* Diagnostico: com ?debug=1 mede o overflow horizontal e escreve no titulo
+   para eu poder conferir de fora (chrome --dump-dom). Nao afeta uso normal. */
+function relataOverflow(){
+  if (!/[?&]debug=1/.test(location.search)) return;
+  const sw = document.documentElement.scrollWidth;
+  const cw = document.documentElement.clientWidth;
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#000;color:#0f0;' +
+                    'font:12px monospace;padding:6px;z-index:9999';
+  d.textContent = 'scrollWidth=' + sw + ' clientWidth=' + cw + ' overflow=' + (sw - cw) + 'px';
+  document.body.appendChild(d);
+  document.title = 'OVERFLOW=' + (sw - cw);
+}
+
 function diasAte(){
   const alvo = new Date('2026-12-16T00:00:00-03:00');
   const hoje = new Date();
@@ -673,7 +716,9 @@ document.getElementById('busca-nat').addEventListener('input', e => renderNature
 atualizarCalculo();
 renderNaturezas('');
 renderPerguntas();
+envolveTabelas();
 diasAte();
+relataOverflow();
 </script>
 </body>
 </html>
