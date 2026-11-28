@@ -15,7 +15,22 @@ RAIZ = os.path.dirname(AQUI)
 PERGUNTAS = os.path.join(AQUI, "perguntas.json")
 NATUREZAS = os.path.join(AQUI, "naturezas-rubrica-codincCP.json")
 ENDPOINT_CFG = os.path.join(AQUI, "endpoint.json")
+RUBRICAS_CFG = os.path.expandvars(
+    r"%LOCALAPPDATA%\hermes\profiles\data\skills\software-development"
+    r"\totvs-rm-esocial\references\rubricas-dados.json")
 SAIDA = os.path.join(AQUI, "index.html")
+
+
+def carrega_rubricas() -> list[dict]:
+    """295 rubricas do material de treinamento. Lista vazia = secao oculta."""
+    for caminho in (RUBRICAS_CFG, os.path.join(AQUI, "rubricas-dados.json")):
+        if os.path.exists(caminho):
+            try:
+                with open(caminho, encoding="utf-8") as fh:
+                    return json.load(fh).get("rubricas", [])
+            except (json.JSONDecodeError, OSError):
+                continue
+    return []
 
 
 def carrega_endpoint() -> str:
@@ -483,7 +498,40 @@ o que a versão do cliente não tem.</p>
   pacote anterior.
 </div>
 
-<h2>9. Método e revisão</h2>
+<h2>9. Consulta de rubricas — nome → natureza e incidências</h2>
+<p>Base: <b>295 rubricas</b> do material de treinamento, cruzadas com a Tabela 03 do eSocial.
+Serve para responder "qual natureza uso para essa verba" e conferir as incidências antes de
+enviar. Nomes repetidos <b>não</b> são duplicata: são naturezas <b>alternativas válidas</b> —
+a escolha entre elas é sua.</p>
+
+<div class="grid">
+  <div><label for="bRub">Buscar por nome da rubrica</label>
+       <input id="bRub" type="search" placeholder="ex.: adicional noturno, férias, PLR…"></div>
+  <div><label for="bNat">Filtrar por natureza (código)</label>
+       <input id="bNat" type="number" placeholder="ex.: 1000"></div>
+</div>
+<p><small id="rubResumo"></small></p>
+<div class="tbl-wrap" style="max-height:62vh;overflow:auto">
+  <table>
+    <thead><tr>
+      <th>Rubrica</th><th>Natureza</th>
+      <th class="num" style="width:64px">INSS</th><th class="num" style="width:64px">IRRF</th>
+      <th class="num" style="width:64px">FGTS</th><th class="num" style="width:64px">PIS</th>
+    </tr></thead>
+    <tbody id="tbRub"></tbody>
+  </table>
+</div>
+
+<h3>Validar combinação — natureza × INSS 15/16</h3>
+<p>É a checagem que evita o <b>erro 1984</b>. Só as naturezas <b>Sim</b> aceitam incidência
+exclusiva do segurado (15 mensal, 16 no 13º).</p>
+<div class="grid">
+  <div><label for="vNat">Natureza</label><input id="vNat" type="number" placeholder="ex.: 1000"></div>
+  <div><label for="vInc">codIncCP</label><input id="vInc" type="number" placeholder="15 ou 16"></div>
+</div>
+<div id="vRes"></div>
+
+<h2>10. Método e revisão</h2>
 <p>Fechado o conhecimento, aqui está o que depende de você. Nada disso é lacuna técnica minha —
 a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 
@@ -514,6 +562,7 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 const BLOCOS = __BLOCOS_JSON__;
 const PERGUNTAS = BLOCOS.flatMap(b => b.perguntas);
 const NATUREZAS = __NATUREZAS_JSON__;
+const RUBRICAS = __RUBRICAS_JSON__;
 const TITULO_META = __META_JSON__;
 const ENDPOINT = __ENDPOINT_JSON__;
 
@@ -899,6 +948,65 @@ function envolveTabelas(){
   });
 }
 
+/* ---- Consulta de rubricas (295 do material de treinamento) ---- */
+function normTxt(s){
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+}
+
+function renderRubricas(){
+  const q = normTxt(document.getElementById('bRub').value);
+  const nq = document.getElementById('bNat').value.trim();
+  const tb = document.getElementById('tbRub');
+  const resumo = document.getElementById('rubResumo');
+
+  let lista = RUBRICAS;
+  if (q) lista = lista.filter(r => normTxt(r.nome).indexOf(q) >= 0);
+  if (nq) lista = lista.filter(r => String(r.nat) === nq);
+
+  resumo.textContent = lista.length + ' rubrica(s)' +
+    (lista.length > 150 ? ' — refine a busca para ver menos' : '');
+
+  const L = 150;
+  tb.innerHTML = lista.slice(0, L).map(r => {
+    const nat = NATUREZAS.find(n => n.cod === r.nat);
+    const alerta = (r.inss === '15' || r.inss === '16') && nat && nat.ok === false;
+    return '<tr' + (alerta ? ' style="background:rgba(185,28,28,.08)"' : '') + '>' +
+      '<td>' + esc(r.nome) + (alerta ? ' <b style="color:#b91c1c">⚠</b>' : '') + '</td>' +
+      '<td>' + r.nat + ' — ' + esc(r.nat_nome) + '</td>' +
+      '<td class="num">' + esc(r.inss) + '</td>' +
+      '<td class="num">' + esc(r.irrf) + '</td>' +
+      '<td class="num">' + esc(r.fgts) + '</td>' +
+      '<td class="num">' + esc(r.pis) + '</td></tr>';
+  }).join('') || '<tr><td colspan="6"><small>Nenhuma rubrica com esse filtro.</small></td></tr>';
+}
+
+function validarCombinacao(){
+  const nat = parseInt(document.getElementById('vNat').value, 10);
+  const inc = parseInt(document.getElementById('vInc').value, 10);
+  const alvo = document.getElementById('vRes');
+  if (!nat || !inc){ alvo.innerHTML = ''; return; }
+
+  const n = NATUREZAS.find(x => x.cod === nat);
+  if (inc !== 15 && inc !== 16){
+    alvo.innerHTML = '<div class="info"><b>OK.</b> codIncCP ' + inc +
+      ' não exige compatibilidade de natureza — a regra da NT 04/2025 vale só para 15 e 16.</div>';
+    return;
+  }
+  if (!n){
+    alvo.innerHTML = '<div class="aviso"><b>Indeterminado.</b> Natureza ' + nat +
+      ' não está na Tabela 03 medida (cons. NT 06/2026). Confira na tabela oficial do eSocial.</div>';
+    return;
+  }
+  if (n.ok === true){
+    alvo.innerHTML = '<div class="info"><b>OK.</b> Natureza ' + nat + ' (' + esc(n.nome) +
+      ') aceita codIncCP ' + inc + '.</div>';
+  } else {
+    alvo.innerHTML = '<div class="alerta"><b>Vai dar erro 1984.</b> Natureza ' + nat + ' (' +
+      esc(n.nome) + ') <b>não</b> aceita codIncCP ' + inc +
+      '. Corrija a natureza ou a incidência antes de enviar o S-1010.</div>';
+  }
+}
+
 /* Diagnostico: com ?debug=1 mede o overflow horizontal e escreve no titulo
    para eu poder conferir de fora (chrome --dump-dom). Nao afeta uso normal. */
 function relataOverflow(){
@@ -927,9 +1035,14 @@ function diasAte(){
 document.getElementById('bruto').addEventListener('input', atualizarCalculo);
 document.getElementById('outras').addEventListener('input', atualizarCalculo);
 document.getElementById('busca-nat').addEventListener('input', e => renderNaturezas(e.target.value));
+document.getElementById('bRub').addEventListener('input', renderRubricas);
+document.getElementById('bNat').addEventListener('input', renderRubricas);
+document.getElementById('vNat').addEventListener('input', validarCombinacao);
+document.getElementById('vInc').addEventListener('input', validarCombinacao);
 
 atualizarCalculo();
 renderNaturezas('');
+renderRubricas();
 renderPerguntas();
 envolveTabelas();
 diasAte();
@@ -946,6 +1059,7 @@ def main() -> None:
 
     aceita, armadilhas = carrega_naturezas()
     endpoint = carrega_endpoint()
+    rubricas = carrega_rubricas()
     meta = dados["meta"]
     blocos = dados["blocos"]
     perguntas = [q for b in blocos for q in b["perguntas"]]
@@ -967,11 +1081,13 @@ def main() -> None:
     html = html.replace("__NATUREZAS_JSON__", json.dumps(aceita, ensure_ascii=False))
     html = html.replace("__META_JSON__", json.dumps(meta, ensure_ascii=False))
     html = html.replace("__ENDPOINT_JSON__", json.dumps(endpoint, ensure_ascii=False))
+    html = html.replace("__RUBRICAS_JSON__", json.dumps(rubricas, ensure_ascii=False))
 
     # guarda de sanidade: nenhum placeholder pode sobrar no arquivo final
     sobras = [t for t in ("__BLOCOS_JSON__", "__PERGUNTAS_JSON__", "__NATUREZAS_JSON__",
-                          "__META_JSON__", "__ENDPOINT_JSON__", "__TITULO__", "__PARA__",
-                          "__DE__", "__DATA_REF__", "__N_ACEITA__", "__LINHAS_ARMADILHA__")
+                          "__META_JSON__", "__ENDPOINT_JSON__", "__RUBRICAS_JSON__",
+                          "__TITULO__", "__PARA__", "__DE__", "__DATA_REF__",
+                          "__N_ACEITA__", "__LINHAS_ARMADILHA__")
               if t in html]
     if sobras:
         raise SystemExit(f"ERRO: placeholders nao substituidos: {sobras}")
