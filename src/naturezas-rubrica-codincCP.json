@@ -1,0 +1,1486 @@
+[
+ {
+  "cod": 1000,
+  "nome": "Salário, vencimento, soldo",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1001,
+  "nome": "Subsídio",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1002,
+  "nome": "Descanso semanal remunerado - DSR",
+  "inicio": "01/01/2014",
+  "termino": "30/04/2024",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1003,
+  "nome": "Horas extraordinárias",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1004,
+  "nome": "Horas extraordinárias - Banco de horas",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1005,
+  "nome": "Direito de arena",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1006,
+  "nome": "Intervalos intra e inter jornadas não concedidos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1007,
+  "nome": "Luvas e premiações",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1009,
+  "nome": "Salário-família - Complemento",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1010,
+  "nome": "Salário *in natura* - Pagos em bens ou serviços",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1011,
+  "nome": "Sobreaviso e prontidão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1012,
+  "nome": "Descanso semanal remunerado - DSR e feriado",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1015,
+  "nome": "Adiantamento de férias",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1016,
+  "nome": "Férias",
+  "inicio": "01/01/2014",
+  "termino": "31/12/2025",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1016,
+  "nome": "Férias",
+  "inicio": "01/01/2026",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1017,
+  "nome": "Terço constitucional de férias",
+  "inicio": "01/01/2014",
+  "termino": "31/12/2025",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1017,
+  "nome": "Terço constitucional de férias",
+  "inicio": "01/01/2026",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1018,
+  "nome": "Férias - Abono ou gratificação de férias superior a 20 dias",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1019,
+  "nome": "Terço constitucional de férias - Abono ou gratificação de férias superior a 20 dias",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1020,
+  "nome": "Férias",
+  "inicio": "01/01/2014",
+  "termino": "30/04/2023",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1021,
+  "nome": "Férias - Abono ou gratificação de férias superior a 20 dias",
+  "inicio": "01/01/2014",
+  "termino": "30/04/2023",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1022,
+  "nome": "Férias - Abono ou gratificação de férias não excedente a 20 dias",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1023,
+  "nome": "Férias - Abono pecuniário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1024,
+  "nome": "Férias - Dobro na vigência do contrato",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1040,
+  "nome": "Licença-prêmio",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1041,
+  "nome": "Licença-prêmio indenizada",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1050,
+  "nome": "Remuneração de dias de afastamento",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1080,
+  "nome": "*Stock option*",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1099,
+  "nome": "Outras verbas salariais",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1201,
+  "nome": "Adicional de função / cargo confiança",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1202,
+  "nome": "Adicional de insalubridade",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1203,
+  "nome": "Adicional de periculosidade",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1204,
+  "nome": "Adicional de transferência",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1205,
+  "nome": "Adicional noturno",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1206,
+  "nome": "Adicional por tempo de serviço",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1207,
+  "nome": "Comissões, porcentagens, produção",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1208,
+  "nome": "Gueltas ou gorjetas - Repassadas por fornecedores ou clientes",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1209,
+  "nome": "Gueltas ou gorjetas - Repassadas pelo empregador",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1210,
+  "nome": "Gratificação por acordo ou convenção coletiva",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1211,
+  "nome": "Gratificações",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1212,
+  "nome": "Gratificações ou outras verbas de natureza permanente",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1213,
+  "nome": "Gratificações ou outras verbas de natureza transitória",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1214,
+  "nome": "Adicional de penosidade",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1215,
+  "nome": "Adicional de unidocência",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1216,
+  "nome": "Adicional de localidade",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1217,
+  "nome": "Gratificação de curso/concurso",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1225,
+  "nome": "Quebra de caixa",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1230,
+  "nome": "Remuneração do dirigente sindical",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1299,
+  "nome": "Outros adicionais",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1300,
+  "nome": "PLR - Participação em Lucros ou Resultados",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1350,
+  "nome": "Bolsa de estudo - Estagiário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1351,
+  "nome": "Bolsa de estudo - Médico residente",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1352,
+  "nome": "Bolsa de estudo ou pesquisa",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1401,
+  "nome": "Abono",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1402,
+  "nome": "Abono PIS/PASEP",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1403,
+  "nome": "Abono legal",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1404,
+  "nome": "Auxílio babá",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1405,
+  "nome": "Assistência médica",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1406,
+  "nome": "Auxílio-creche",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1407,
+  "nome": "Auxílio-educação",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1409,
+  "nome": "Salário-família",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1410,
+  "nome": "Auxílio - Locais de difícil acesso",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1411,
+  "nome": "Auxílio-natalidade",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1412,
+  "nome": "Abono permanência",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1601,
+  "nome": "Ajuda de custo - Aeronauta",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1602,
+  "nome": "Ajuda de custo de transferência",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1603,
+  "nome": "Ajuda de custo",
+  "inicio": "01/05/2018",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1604,
+  "nome": "Ajuda de custo - Acima de 50% da remuneração mensal",
+  "inicio": "01/05/2018",
+  "termino": "31/03/2019",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1619,
+  "nome": "Ajuda compensatória - Programa Emergencial de Manutenção do Emprego e da Renda",
+  "inicio": "01/04/2020",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1620,
+  "nome": "Ressarcimento de despesas pelo uso de veículo próprio",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1621,
+  "nome": "Ressarcimento de despesas de viagem, exceto despesas com veículos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1623,
+  "nome": "Ressarcimento de provisão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1629,
+  "nome": "Ressarcimento de outras despesas",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1650,
+  "nome": "Diárias de viagem",
+  "inicio": "01/05/2018",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1651,
+  "nome": "Diárias de viagem - Até 50% do salário",
+  "inicio": "01/01/2014",
+  "termino": "30/04/2018",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1652,
+  "nome": "Diárias de viagem - Acima de 50% do salário",
+  "inicio": "01/01/2014",
+  "termino": "30/04/2018",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1799,
+  "nome": "Alimentação concedida em pecúnia com caráter indenizatório",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1800,
+  "nome": "Alimentação concedida em pecúnia",
+  "inicio": "01/01/2014",
+  "termino": "31/12/2025",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1800,
+  "nome": "Alimentação concedida em pecúnia com caráter salarial",
+  "inicio": "01/01/2026",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1801,
+  "nome": "Alimentação",
+  "inicio": "01/01/2014",
+  "termino": "30/06/2021",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1802,
+  "nome": "Etapas (marítimos)",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1805,
+  "nome": "Moradia",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1806,
+  "nome": "Alimentação em ticket ou cartão, vinculada ao PAT",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1807,
+  "nome": "Alimentação em ticket ou cartão, não vinculada ao PAT",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1808,
+  "nome": "Cesta básica ou refeição, vinculada ao PAT",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1809,
+  "nome": "Cesta básica ou refeição, não vinculada ao PAT",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1810,
+  "nome": "Transporte",
+  "inicio": "01/01/2014",
+  "termino": "31/12/2025",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1810,
+  "nome": "Vale-transporte ou auxílio-transporte com caráter indenizatório",
+  "inicio": "01/01/2026",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1811,
+  "nome": "Auxílio-transporte ou auxílio-combustível com caráter salarial",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 1899,
+  "nome": "Outros auxílios",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 1901,
+  "nome": "Juros e/ou atualização monetária",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2501,
+  "nome": "Prêmios",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2502,
+  "nome": "Liberalidades concedidas em mais de duas parcelas anuais",
+  "inicio": "01/05/2018",
+  "termino": "31/03/2019",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2510,
+  "nome": "Direitos autorais e intelectuais",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2801,
+  "nome": "Quarentena remunerada",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2901,
+  "nome": "Empréstimos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2902,
+  "nome": "Vestuário e equipamentos",
+  "inicio": "01/01/2014",
+  "termino": "31/07/2021",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2903,
+  "nome": "Vestuário e equipamentos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2920,
+  "nome": "Reembolsos diversos",
+  "inicio": "01/01/2014",
+  "termino": "31/07/2021",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2930,
+  "nome": "Insuficiência de saldo",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 2999,
+  "nome": "Arredondamentos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3501,
+  "nome": "Remuneração por prestação de serviços",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3505,
+  "nome": "Retiradas (pró-labore) de diretores empregados",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3506,
+  "nome": "Retiradas (pró-labore) de diretores não empregados",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3508,
+  "nome": "Retiradas (pró-labore) de proprietários ou sócios",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3509,
+  "nome": "Honorários a conselheiros",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3510,
+  "nome": "Gratificação (*jeton*)",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3511,
+  "nome": "Gratificação eleitoral",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3520,
+  "nome": "Remuneração de cooperado",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 3525,
+  "nome": "Côngruas, prebendas e afins",
+  "inicio": "01/05/2018",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 4010,
+  "nome": "Complementação salarial de auxílio-doença",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 4011,
+  "nome": "Complemento de salário-mínimo - RPPS",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 4050,
+  "nome": "Salário-maternidade",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 4051,
+  "nome": "Salário-maternidade - 13° salário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 5001,
+  "nome": "13º salário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 5005,
+  "nome": "13° salário complementar",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 5501,
+  "nome": "Adiantamento de salário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 5504,
+  "nome": "13º salário - Adiantamento",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 5510,
+  "nome": "Adiantamento de benefícios previdenciários",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6000,
+  "nome": "Saldo de salários na rescisão contratual",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6001,
+  "nome": "13º salário relativo ao aviso prévio indenizado",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6002,
+  "nome": "13° salário proporcional na rescisão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6003,
+  "nome": "Indenização compensatória do aviso prévio",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6004,
+  "nome": "Férias - Dobro na rescisão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6006,
+  "nome": "Férias proporcionais",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6007,
+  "nome": "Férias vencidas na rescisão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6101,
+  "nome": "Indenização compensatória - Multa rescisória 20 ou 40% (CF/88)",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6102,
+  "nome": "Indenização do art. 9º da Lei 7.238/1984",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6103,
+  "nome": "Indenização do art. 14 da Lei 5.889/1973",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6104,
+  "nome": "Indenização do art. 479 da CLT",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6105,
+  "nome": "Indenização recebida a título de incentivo a demissão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6106,
+  "nome": "Multa do art. 477 da CLT",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6107,
+  "nome": "Indenização por quebra de estabilidade",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6108,
+  "nome": "Tempo de espera do motorista profissional",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6119,
+  "nome": "Indenização rescisória - Programa Emergencial de Manutenção do Emprego e da Renda",
+  "inicio": "01/04/2020",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6129,
+  "nome": "Outras verbas não remuneratórias (indenizatórias ou multas)",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6901,
+  "nome": "Desconto do aviso prévio",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 6904,
+  "nome": "Multa prevista no art. 480 da CLT",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7001,
+  "nome": "Proventos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7002,
+  "nome": "Proventos - Pensão por morte Civil",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7003,
+  "nome": "Proventos - Reserva",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7004,
+  "nome": "Proventos - Reforma",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7005,
+  "nome": "Pensão Militar",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7006,
+  "nome": "Auxílio-reclusão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7007,
+  "nome": "Pensões especiais",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 7008,
+  "nome": "Complementação de aposentadoria/ pensão",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9200,
+  "nome": "Desconto de adiantamentos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9201,
+  "nome": "Contribuição previdenciária",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9202,
+  "nome": "Contribuição militar",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9203,
+  "nome": "Imposto de Renda Retido na Fonte",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9205,
+  "nome": "Provisão de contribuição previdenciária",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9207,
+  "nome": "Faltas",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9208,
+  "nome": "Atrasos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9209,
+  "nome": "Faltas ou atrasos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9210,
+  "nome": "DSR s/faltas e atrasos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9211,
+  "nome": "DSR sobre faltas",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9212,
+  "nome": "DSR sobre atrasos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9213,
+  "nome": "Pensão alimentícia",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9214,
+  "nome": "13° salário - Desconto de adiantamento",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9216,
+  "nome": "Desconto de vale-transporte",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9217,
+  "nome": "Contribuição a Outras Entidades e Fundos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9218,
+  "nome": "Retenções judiciais",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9219,
+  "nome": "Desconto de assistência médica ou odontológica - Plano coletivo empresarial",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9220,
+  "nome": "Alimentação - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "30/06/2021",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9221,
+  "nome": "Desconto de férias",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9222,
+  "nome": "Desconto de outros impostos e contribuições",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9223,
+  "nome": "Previdência complementar - Parte do empregado",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9224,
+  "nome": "FAPI - Parte do empregado",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9225,
+  "nome": "Previdência complementar - Parte do servidor",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9226,
+  "nome": "Desconto de férias - Abono",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9230,
+  "nome": "Contribuição sindical laboral",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9231,
+  "nome": "Mensalidade sindical ou associativa",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9232,
+  "nome": "Contribuição sindical - Assistencial",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9233,
+  "nome": "Contribuição sindical - Confederativa",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9240,
+  "nome": "Alimentação concedida em pecúnia - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9241,
+  "nome": "Alimentação em ticket ou cartão, vinculada ao PAT - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9242,
+  "nome": "Alimentação em ticket ou cartão, não vinculada ao PAT - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9243,
+  "nome": "Cesta básica ou refeição, vinculada ao PAT - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9244,
+  "nome": "Cesta básica ou refeição, não vinculada ao PAT - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9250,
+  "nome": "Seguro de vida - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9253,
+  "nome": "Empréstimos eConsignado - Desconto",
+  "inicio": "01/07/2024",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9254,
+  "nome": "Empréstimos consignados - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9255,
+  "nome": "Empréstimos do empregador - Desconto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9258,
+  "nome": "Convênios",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9260,
+  "nome": "FIES - Desconto",
+  "inicio": "01/05/2018",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9270,
+  "nome": "Danos e prejuízos causados pelo trabalhador",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9290,
+  "nome": "Desconto de pagamento indevido em meses anteriores",
+  "inicio": "01/01/2014",
+  "termino": "31/07/2021",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9291,
+  "nome": "Abate-teto",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9292,
+  "nome": "Ressarcimento ao erário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9293,
+  "nome": "Honorários advocatícios",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9294,
+  "nome": "Redutor EC 41/03",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9299,
+  "nome": "Outros descontos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9901,
+  "nome": "Base de cálculo da contribuição previdenciária",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9902,
+  "nome": "Total da base de cálculo do FGTS",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9903,
+  "nome": "Total da base de cálculo do IRRF",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9904,
+  "nome": "Total da base de cálculo do FGTS rescisório",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9905,
+  "nome": "Serviço militar",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9906,
+  "nome": "Remuneração no exterior",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9907,
+  "nome": "Total da contribuição da previdenciária patronal - RPPS",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9908,
+  "nome": "FGTS - Depósito",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9910,
+  "nome": "Seguros",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9911,
+  "nome": "Assistência Médica",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9912,
+  "nome": "Desconto de assistência médica ou odontológica - Plano diferente de coletivo empresarial",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9930,
+  "nome": "Salário-maternidade pago pela Previdência Social",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 9931,
+  "nome": "Salário-maternidade pago pela Previdência Social - 13° salário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Sim"
+ },
+ {
+  "cod": 9932,
+  "nome": "Auxílio-doença acidentário",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9933,
+  "nome": "Auxílio-doença",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9938,
+  "nome": "Isenção IRRF - 65 anos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9939,
+  "nome": "Outros valores tributáveis",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9950,
+  "nome": "Horas extraordinárias - Banco de horas",
+  "inicio": "01/01/2014",
+  "termino": "31/10/2019",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9951,
+  "nome": "Horas compensadas - Banco de horas",
+  "inicio": "01/01/2014",
+  "termino": "31/10/2019",
+  "aceita_15_16": "Não"
+ },
+ {
+  "cod": 9989,
+  "nome": "Outros valores informativos",
+  "inicio": "01/01/2014",
+  "termino": "-",
+  "aceita_15_16": "Não"
+ }
+]
