@@ -683,7 +683,147 @@ centraldeatendimento.totvs.com articles/44898478880791 (PTO) · totvs.com/blog/f
 (redução da jornada) · NT S-1.3 nº 08/2026 · Decreto nº 13.173/2026.
 </p>
 
-<h2>11. Método e revisão</h2>
+<h2>11. Qual versão do RM atende — e o risco em reais</h2>
+<p class="sub">Levantado em 28/11/2026. Resposta curta: <b>o release corrente com patch de
+nov/dez 2026</b> — e a nossa base local está oito releases atrás.</p>
+
+<h3>Ciclo de vida oficial (situação hoje)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Versão</th><th>Situação</th><th>Recebe a NT 08/2026?</th></tr></thead>
+<tbody>
+<tr><td>12.1.2506</td><td><span class="tag">expirada</span></td><td><b>Não</b></td></tr>
+<tr><td>12.1.2510</td><td><span class="tag">expirada</span></td><td><b>Não</b></td></tr>
+<tr><td>12.1.2602</td><td>vigente</td><td><b>Não</b> — fora da janela corrente+anterior</td></tr>
+<tr><td>12.1.2606</td><td>vigente (release anterior)</td><td><b>Provavelmente não</b> — só segurança/impeditivo é replicado nele</td></tr>
+<tr><td><b>12.1.2610 + patch</b></td><td><b>release corrente</b> (14/10/2026)</td><td><b>Sim</b></td></tr>
+<tr><td>12.1.2702</td><td>prevista 05/02/2027</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="alerta">
+<b>A frase da TOTVS que define o mínimo.</b>
+<br><br>
+"Serão mantidos apenas os serviços de suporte, enquanto os serviços de atualização,
+responsáveis por tratar itens de manutenção, melhorias e <b>mudanças de legislação</b> serão
+tratados apenas na versão atual do produto, desde que seja no <b>release corrente ou anterior</b>."
+<br><br>
+E o aperto: "As manutenções serão realizadas <b>apenas na release atual (12.1.2610) e no próximo
+release (12.1.2702)</b>. <b>Somente questões de segurança ou impeditivos</b> serão replicadas na
+12.1.2606."
+<br><br>
+<b>Portanto:</b> a NT 08/2026 saiu em <b>24/11/2026</b>, depois do 12.1.2610 (14/10/2026). O
+mínimo real é <b>12.1.2610 com o patch da NT 08/2026</b>. Confirmar o número do patch no TOTVS
+Informa antes de prometer data ao cliente.
+</div>
+
+<h3>Contexto: o mínimo do leiaute S-1.3 (obrigatório desde 2024)</h3>
+<div class="box">
+Leiaute S-1.3 em produção desde <b>02/12/2024</b>. Mínimo do RM: <b>12.1.2402 e superiores</b>
+(patches 12.1.2402.245, 12.1.2406.185, 12.1.2410.121 e superiores).
+<br><br>
+<b>Atenção:</b> a mudança para S-1.3 é <b>irreversível</b> — não volta para S-1.2. Fica em
+Configurações | Parametrizador | eSocial | Configurações Gerais 1/7, campo "Versão do Leiaute".
+Exige patch atualizado <b>e</b> <code>RM.Atualizador.exe</code> executado.
+<br><br>
+Quem está abaixo de 12.1.2402 <b>já está fora de conformidade desde dezembro de 2024</b> — risco
+retroativo.
+</div>
+
+<h3>Onde a nossa base de teste está</h3>
+<p>Medido na <code>RM_EXEMPLO</code>, tabela <code>GUPGATUALIZACAO</code>:</p>
+<div class="grid">
+  <div class="box"><b>12.1.2302</b><br><span class="sub">última versão aplicada (fev/2023)</span></div>
+  <div class="box"><b>8 releases</b><br><span class="sub">atrás do mínimo do S-1.3</span></div>
+  <div class="box"><b>~20 releases</b><br><span class="sub">atrás do mínimo da EC 141</span></div>
+</div>
+<p class="sub">A base não serve para testar envio de eSocial. <b>Mas o programa de conferência
+continua funcionando nela</b> — ele lê tabelas de folha, que não mudaram de estrutura.</p>
+
+<h3>A regra de validação do eSocial (o que é rejeitado)</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Situação</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Alteração com data <b>antes</b> de 01/12/2026 com código novo</td><td><b>Rejeitada</b> — os códigos novos não podem ser informados antes dessa data</td></tr>
+<tr><td>Alteração com data <b>a partir de 16/12/2026</b> usando códigos <b>3, 4, 5, 6</b> (1 folga)</td><td><b>Rejeitada</b></td></tr>
+<tr><td>Códigos aceitos a partir de 16/12/2026</td><td><b>2, 7, 9, 13, 14, 15, 16, 17, 18, 19</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>O risco em reais</h3>
+<p class="sub">Multa por não informar alteração contratual (CLT art. 41, § único):
+<b>R$ 201,27 a R$ 402,54 por empregado</b>. Em reincidência, dobra.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Funcionários</th><th class="num">Mínimo</th><th class="num">Máximo</th><th class="num">Se reincidir</th></tr></thead>
+<tbody>
+<tr><td>10</td><td class="num">R$ 2.012,70</td><td class="num">R$ 4.025,40</td><td class="num">R$ 8.050,80</td></tr>
+<tr><td>30</td><td class="num">R$ 6.038,10</td><td class="num">R$ 12.076,20</td><td class="num">R$ 24.152,40</td></tr>
+<tr><td>50</td><td class="num">R$ 10.063,50</td><td class="num">R$ 20.127,00</td><td class="num">R$ 40.254,00</td></tr>
+<tr><td>100</td><td class="num">R$ 20.127,00</td><td class="num">R$ 40.254,00</td><td class="num">R$ 80.508,00</td></tr>
+<tr class="destaque"><td><b>200</b></td><td class="num"><b>R$ 40.254,00</b></td><td class="num"><b>R$ 80.508,00</b></td><td class="num"><b>R$ 161.016,00</b></td></tr>
+<tr><td>500</td><td class="num">R$ 100.635,00</td><td class="num">R$ 201.270,00</td><td class="num">R$ 402.540,00</td></tr>
+</tbody>
+</table>
+</div>
+<div class="aviso">
+<b>O ponto comercial.</b> A multa de <b>um único cliente de 200 pessoas</b> (R$ 40 mil a
+R$ 80 mil) é maior que qualquer honorário razoável de atualização. Não é argumento de venda —
+é a matemática do cliente.
+</div>
+
+<h3>Calendário de liberação da NT 08/2026</h3>
+<p class="sub">Três pacotes de XSD com datas distintas — o leiaute evolui em etapas.</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Data</th><th>O que entra</th></tr></thead>
+<tbody>
+<tr><td><b>01/12/2026</b></td><td>Códigos de jornada novos liberados (antes disso, proibidos)</td></tr>
+<tr><td><b>14/12/2026</b></td><td>Segundo pacote de XSD</td></tr>
+<tr><td><b>16/12/2026</b></td><td>Regra vigente; códigos antigos de 1 folga passam a ser rejeitados</td></tr>
+<tr><td><b>15/01/2027</b></td><td>Prazo final do S-2206</td></tr>
+<tr><td><b>18/01/2027</b></td><td>Terceiro pacote de XSD</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Checklist antes de prometer atualização</h3>
+<div class="box">
+<b>1.</b> Consultar <code>GUPGATUALIZACAO</code> → versão e patch atuais<br>
+<b>2.</b> Está entre 12.1.2610 e 12.1.2606? Se não, <b>não é patch — é upgrade de release</b>
+(mais tempo, mais risco)<br>
+<b>3.</b> Confirmar no TOTVS Informa qual patch entrega a NT 08/2026 naquela release<br>
+<b>4.</b> Verificar se há <b>Garantia Estendida</b> — muda o que a TOTVS atende em versão antiga<br>
+<b>5.</b> Backup + homologação antes de tudo<br>
+<b>6.</b> Rodar <code>RM.Atualizador.exe</code> — patch sozinho não basta<br>
+<b>7.</b> Depois: conferir leiaute em S-1.3 e se <code>tpJornada</code> aceita 2 dígitos<br>
+<b>8.</b> Só então rodar a conferência de cálculo
+</div>
+
+<h3>Como isso muda o escopo do serviço</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Situação do cliente</th><th>O que o serviço inclui</th></tr></thead>
+<tbody>
+<tr><td>Já em 12.1.2610 + patch</td><td>Só cadastro (jornada, horário, escala) + conferência + S-2206</td></tr>
+<tr><td>Em 12.1.2606</td><td>Provavelmente <b>subir para 2610</b> antes. É upgrade, não patch</td></tr>
+<tr><td>Em 12.1.2510 ou anterior</td><td><b>Upgrade de release obrigatório</b> — projeto maior, com homologação</td></tr>
+<tr><td>Abaixo de 12.1.2402</td><td>Além do upgrade, está fora de conformidade do S-1.3 <b>desde 12/2024</b> — risco retroativo</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="sub" style="margin-top:18px">
+<b>Fontes:</b> totvs-help.zendesk.com (Ciclo de vida do software) · centraldeatendimento.totvs.com
+articles/26091695488919 (Leiaute S-1.3) · informa.totvs.com (releases compatíveis) ·
+totvs.com/blog/fiscal-clientes (NT 08/2026) · gov.br/esocial (NT S-1.3 nº 08/2026) ·
+CLT art. 41 § único (valores de multa).
+</p>
+
+<h2>12. Método e revisão</h2>
 <p>Fechado o conhecimento, aqui está o que depende de você. Nada disso é lacuna técnica minha —
 a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 
@@ -699,7 +839,7 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 <label for="saida-txt" class="oculto" id="lbl-saida">Texto consolidado — já selecionado, é só Ctrl+C</label>
 <textarea id="saida-txt" class="oculto" rows="14" readonly></textarea>
 
-<h2>12. Vigia diária — sua decisão, já em operação</h2>
+<h2>13. Vigia diária — sua decisão, já em operação</h2>
 <p>Você pediu revisão <b>todos os dias</b>, no mínimo uma vez. Isso está rodando: uma varredura
 às <b>06:00</b> (horário de Brasília) compara o conteúdo de 8 fontes oficiais com o do dia anterior.
 <b>Só te aviso quando algo muda de verdade</b> — mudança de menu, rodapé ou contador de visitas não conta.</p>
