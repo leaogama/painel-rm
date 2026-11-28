@@ -1664,7 +1664,7 @@ diasAte();
 relataOverflow();
 
 /* ══════════════ navegação por tópicos ══════════════ */
-function abrirTopico(n, semHash) {
+function abrirTopico(n, semHash, semRolar) {
   var alvo = document.getElementById('t' + n);
   if (!alvo) return;
   document.querySelectorAll('.topico').forEach(function (s) {
@@ -1678,7 +1678,14 @@ function abrirTopico(n, semHash) {
   }
   // no mobile, fecha o menu depois de escolher
   if (window.innerWidth <= 900) document.getElementById('nav').classList.add('collapsed');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // rola para o TOPO DO CONTEÚDO — mas só quando o usuário pediu um tópico.
+  // Na carga inicial não rola: o cabeçalho (título, aviso de prazo) deve aparecer.
+  if (semRolar) return;
+  var topo = document.getElementById('conteudo');
+  if (topo) {
+    var y = topo.getBoundingClientRect().top + window.pageYOffset - 12;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
 }
 
 function toggleNav() {
@@ -1692,7 +1699,11 @@ function toggleNav() {
     var primeiro = document.querySelector('.topico');
     alvo = primeiro ? primeiro.dataset.t : null;
   }
-  if (alvo) abrirTopico(alvo, true);
+  if (alvo) {
+    // limpa o hash ANTES de posicionar, para o navegador não rolar sozinho
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    abrirTopico(alvo, true, true);   // sem rolar: mantém o cabeçalho visível
+  }
   window.addEventListener('hashchange', function () {
     var h = (location.hash || '').replace('#t', '');
     if (h && document.getElementById('t' + h)) abrirTopico(h, true);
