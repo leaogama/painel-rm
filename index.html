@@ -19,7 +19,7 @@
   body{
     color:var(--fg);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    font-size:15px; line-height:1.55; margin:0 auto; padding:20px 22px 70px; max-width:1080px;
+    font-size:15px; line-height:1.55; margin:0 auto; padding:20px 22px 70px; max-width:1320px;
   }
   h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
   h2{font-size:17px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--bd);letter-spacing:-.01em}
@@ -98,6 +98,56 @@
     code{overflow-wrap:anywhere}
   }
   @media print{ body{padding:0} .btns,button,.busca{display:none} .q{break-inside:avoid} }
+
+  /* ══════════ navegação por tópicos ══════════ */
+  .layout{display:flex;gap:26px;align-items:flex-start}
+  .nav{position:sticky;top:14px;flex:0 0 238px;max-height:calc(100vh - 28px);overflow-y:auto;
+       border:1px solid var(--bd);border-radius:10px;padding:10px;background:var(--card)}
+  .nav-g{margin-bottom:12px}
+  .nav-g:last-child{margin-bottom:0}
+  .nav-t{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+         color:var(--muted);padding:5px 7px 3px}
+  .nav-btn{display:block;width:100%;text-align:left;font-size:13px;font-weight:500;line-height:1.35;
+           padding:6px 8px;margin:1px 0;border:none;background:transparent;color:var(--fg);
+           border-radius:6px;cursor:pointer}
+  .nav-btn:hover{background:rgba(37,99,235,.09)}
+  .nav-btn.on{background:var(--acc);color:#fff;font-weight:600}
+  .nav-btn .n{opacity:.65;font-variant-numeric:tabular-nums;margin-right:5px;font-size:12px}
+  .nav-btn.on .n{opacity:.85}
+  .nav-ext{display:block;font-size:12.5px;padding:6px 8px;border-radius:6px;text-decoration:none;
+           color:var(--acc);font-weight:600;border:1px dashed var(--bd);margin-top:3px}
+  .nav-ext:hover{background:rgba(37,99,235,.09)}
+  .conteudo{flex:1 1 auto;min-width:0}
+  .topico{display:none}
+  .topico.on{display:block}
+  .topico h2{margin-top:0}
+  .nav-toggle{display:none}
+  @media (max-width: 900px){
+    .layout{display:block}
+    .nav{position:static;max-height:none;flex:none;margin-bottom:14px}
+    .nav-toggle{display:block;width:100%;text-align:left;margin-bottom:8px}
+    .nav.collapsed .nav-b{display:none}
+  }
+  @media print{ .nav,.nav-toggle{display:none} .topico{display:block!important} }
+
+  /* ══════════ tabela de eventos × jornada ══════════ */
+  .tg{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+      padding:1px 6px;border-radius:20px;white-space:nowrap;display:inline-block}
+  .tg.p{color:var(--ok);background:rgba(21,128,61,.12)}
+  .tg.d{color:var(--danger);background:rgba(185,28,28,.11)}
+  .tg.b{color:var(--acc);background:rgba(37,99,235,.13)}
+  .tg.x{color:var(--muted);background:rgba(100,116,139,.13)}
+  .tg.ok{color:#fff;background:var(--ok);font-size:9.5px;margin-left:3px}
+  .nova{color:var(--muted)}
+  .filtros{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+  .fbtn{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:20px;
+        border:1px solid var(--bd);background:transparent;color:var(--muted);cursor:pointer}
+  .fbtn:hover{color:var(--fg);border-color:var(--acc)}
+  .fbtn.ativo{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ok{border-left:4px solid var(--ok);background:rgba(21,128,61,.07);
+      border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0}
+  .ok b{color:var(--ok)}
+  tr[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -120,6 +170,41 @@
   <span id="dias-restantes"></span>
 </div>
 
+<div class="layout">
+
+<aside class="nav" id="nav">
+  <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">☰ Tópicos do painel</button>
+  <div class="nav-b" id="nav-b">
+<div class="nav-g"><div class="nav-t">Virada 6×1 → 5×2</div>
+<button class="nav-btn" data-t="1" onclick="abrirTopico('1')"><span class="n">1.</span>EC 141/2026 — fim da escala 6×1</button>
+<button class="nav-btn" data-t="14" onclick="abrirTopico('14')"><span class="n">14.</span>Eventos × jornada — o que muda de 220 h para 210 h</button>
+<button class="nav-btn" data-t="8" onclick="abrirTopico('8')"><span class="n">8.</span>Versão TOTVS que entrega cada exigência</button>
+<button class="nav-btn" data-t="10" onclick="abrirTopico('10')"><span class="n">10.</span>Como preparar o RM — o plano do governo e da TOTVS</button>
+<button class="nav-btn" data-t="11" onclick="abrirTopico('11')"><span class="n">11.</span>Qual versão do RM atende — e o risco em reais</button></div>
+<div class="nav-g"><div class="nav-t">Folha e encargos</div>
+<button class="nav-btn" data-t="2" onclick="abrirTopico('2')"><span class="n">2.</span>Calculadora 2026 — INSS e IRRF</button>
+<button class="nav-btn" data-t="3" onclick="abrirTopico('3')"><span class="n">3.</span>Tabelas oficiais 2026</button>
+<button class="nav-btn" data-t="5" onclick="abrirTopico('5')"><span class="n">5.</span>Armadilhas de evento — prioridade</button></div>
+<div class="nav-g"><div class="nav-t">eSocial</div>
+<button class="nav-btn" data-t="4" onclick="abrirTopico('4')"><span class="n">4.</span>S-1010 — Natureza de Rubrica × INSS 15/16</button>
+<button class="nav-btn" data-t="6" onclick="abrirTopico('6')"><span class="n">6.</span>Ordem do eSocial — e o que trava</button></div>
+<div class="nav-g"><div class="nav-t">Saúde e segurança</div>
+<button class="nav-btn" data-t="7" onclick="abrirTopico('7')"><span class="n">7.</span>NR-1 e riscos psicossociais</button></div>
+<div class="nav-g"><div class="nav-t">Consultas</div>
+<button class="nav-btn" data-t="9" onclick="abrirTopico('9')"><span class="n">9.</span>Consulta de rubricas — nome → natureza e incidências</button></div>
+<div class="nav-g"><div class="nav-t">Método e acompanhamento</div>
+<button class="nav-btn" data-t="12" onclick="abrirTopico('12')"><span class="n">12.</span>Método e revisão</button>
+<button class="nav-btn" data-t="13" onclick="abrirTopico('13')"><span class="n">13.</span>Vigia diária — sua decisão, já em operação</button></div>
+<div class="nav-g"><div class="nav-t">Programa da Cátia</div>
+<a class="nav-ext" href="jornada-5x2/" title="abre o conferidor de jornada">📋 Programa 5×2 (o app)</a>
+<a class="nav-ext" href="jornada-5x2/entenda.html" title="explicação para o cliente">🧭 Como a conferência funciona</a>
+</div>
+  </div>
+</aside>
+
+<div class="conteudo" id="conteudo">
+
+<section class="topico" id="t1" data-t="1">
 <h2>1. EC 141/2026 — fim da escala 6×1</h2>
 <p>Promulgada em <b>16/10/2026</b>. Direito a <b>2 dias de repouso semanal remunerado</b>, um
 preferencialmente aos domingos, <b>sem redução salarial</b>. Jornada máxima semanal cai de
@@ -182,6 +267,9 @@ Prazo divulgado para informar as mudanças de jornada: <b>15 de janeiro</b>.</p>
   </tbody>
 </table>
 
+</section>
+
+<section class="topico" id="t2" data-t="2">
 <h2>2. Calculadora 2026 — INSS e IRRF</h2>
 <p>Conferência rápida de desconto. Usa as faixas oficiais e o redutor novo do IRRF.
 Determine o valor de <i>outras deduções</i> você mesma (dependentes, pensão, previdência privada)
@@ -213,6 +301,9 @@ Determine o valor de <i>outras deduções</i> você mesma (dependentes, pensão,
   em R$ 6.000 as deduções legais passam a ser mais vantajosas.
 </div>
 
+</section>
+
+<section class="topico" id="t3" data-t="3">
 <h2>3. Tabelas oficiais 2026</h2>
 
 <h3>INSS — empregado, doméstico e avulso</h3>
@@ -277,6 +368,9 @@ Determine o valor de <i>outras deduções</i> você mesma (dependentes, pensão,
 <p><small>Aplica-se também ao 13º. Múltiplas fontes de renda exigem complementação na declaração
 anual, mesmo que cada rendimento isolado seja inferior a R$ 5.000.</small></p>
 
+</section>
+
+<section class="topico" id="t4" data-t="4">
 <h2>4. S-1010 — Natureza de Rubrica × INSS 15/16</h2>
 <p>Desde <b>29/08/2025</b> (NT S-1.3 nº 04/2025), verba com incidência de INSS <b>15</b> (exclusiva
 do segurado — mensal) ou <b>16</b> (exclusiva do segurado — 13º) é validada <b>contra a Natureza
@@ -330,6 +424,9 @@ rejeitados pelo ambiente nacional.</p>
   correção <b>não vale</b> para o evento que falhou. Ajuste a <b>Competência do gatilho</b> do S-1010.
 </div>
 
+</section>
+
+<section class="topico" id="t5" data-t="5">
 <h2>5. Armadilhas de evento — prioridade</h2>
 <p>Regra do produto, não bug. Custam horas de depuração:</p>
 <table>
@@ -347,6 +444,9 @@ rejeitados pelo ambiente nacional.</p>
   </tbody>
 </table>
 
+</section>
+
+<section class="topico" id="t6" data-t="6">
 <h2>6. Ordem do eSocial — e o que trava</h2>
 <table>
   <thead><tr><th style="width:26%">Grupo</th><th>Eventos</th></tr></thead>
@@ -362,6 +462,9 @@ rejeitados pelo ambiente nacional.</p>
   o <b>S-1298 (reabertura)</b> antes de qualquer correção.
 </div>
 
+</section>
+
+<section class="topico" id="t7" data-t="7">
 <h2>7. NR-1 e riscos psicossociais</h2>
 
 <table>
@@ -398,6 +501,9 @@ com inventário de riscos e plano de ação documentados.</p>
   não o artigo. Material do próprio fornecedor também precisa ser conferido.
 </div>
 
+</section>
+
+<section class="topico" id="t8" data-t="8">
 <h2>8. Versão TOTVS que entrega cada exigência</h2>
 <p>O que a Catia pediu: saber <b>qual versão/pacote do RM</b> traz cada recurso, para não prometer
 o que a versão do cliente não tem.</p>
@@ -429,6 +535,9 @@ o que a versão do cliente não tem.</p>
   pacote anterior.
 </div>
 
+</section>
+
+<section class="topico" id="t9" data-t="9">
 <h2>9. Consulta de rubricas — nome → natureza e incidências</h2>
 <p>Base: <b>295 rubricas</b> do material de treinamento, cruzadas com a Tabela 03 do eSocial.
 Serve para responder "qual natureza uso para essa verba" e conferir as incidências antes de
@@ -462,6 +571,9 @@ exclusiva do segurado (15 mensal, 16 no 13º).</p>
 </div>
 <div id="vRes"></div>
 
+</section>
+
+<section class="topico" id="t10" data-t="10">
 <h2>10. Como preparar o RM — o plano do governo e da TOTVS</h2>
 <p class="sub">Levantado em 28/11/2026. Os dois publicaram orientação, e são documentos
 <b>diferentes</b>: um diz o que declarar, o outro diz como o produto reage. Um não substitui o outro.</p>
@@ -599,6 +711,9 @@ centraldeatendimento.totvs.com articles/44898478880791 (PTO) · totvs.com/blog/f
 (redução da jornada) · NT S-1.3 nº 08/2026 · Decreto nº 13.173/2026.
 </p>
 
+</section>
+
+<section class="topico" id="t11" data-t="11">
 <h2>11. Qual versão do RM atende — e o risco em reais</h2>
 <p class="sub">Levantado em 28/11/2026. Resposta curta: <b>o release corrente com patch de
 nov/dez 2026</b> — e a nossa base local está oito releases atrás.</p>
@@ -739,6 +854,9 @@ totvs.com/blog/fiscal-clientes (NT 08/2026) · gov.br/esocial (NT S-1.3 nº 08/2
 CLT art. 41 § único (valores de multa).
 </p>
 
+</section>
+
+<section class="topico" id="t12" data-t="12">
 <h2>12. Método e revisão</h2>
 <p>Fechado o conhecimento, aqui está o que depende de você. Nada disso é lacuna técnica minha —
 a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
@@ -755,6 +873,9 @@ a primeira parte é escolha de método, a segunda é onde você me corrige.</p>
 <label for="saida-txt" class="oculto" id="lbl-saida">Texto consolidado — já selecionado, é só Ctrl+C</label>
 <textarea id="saida-txt" class="oculto" rows="14" readonly></textarea>
 
+</section>
+
+<section class="topico" id="t13" data-t="13">
 <h2>13. Vigia diária — sua decisão, já em operação</h2>
 <p>Você pediu revisão <b>todos os dias</b>, no mínimo uma vez. Isso está rodando: uma varredura
 às <b>06:00</b> (horário de Brasília) compara o conteúdo de 8 fontes oficiais com o do dia anterior.
@@ -788,6 +909,124 @@ com o prazo. Este painel é atualizado junto.
 por dia, de manhã cedo, pega tudo antes de você começar a trabalhar e custa quase nada. Verificar
 de hora em hora não traria informação nova — só ruído.
 </div>
+
+</section>
+
+<section class="topico" id="t14" data-t="14">
+<h2>14. Eventos × jornada — o que muda de 220 h para 210 h</h2>
+<p>Quais verbas do RM <b>usam a jornada do cadastro como divisor</b> e por isso mudam de valor na
+virada. A lista não é opinião: o fator de cada evento foi <b>medido</b> sobre o movimento real da
+base de exemplo. Se o evento calcula <code>valor = horas × (salário ÷ jornada) × fator</code>,
+dividir o valor pelas horas e comparar com o salário-hora do cadastro dá a mesma razão para todos
+os funcionários — é essa constância que prova a dependência.</p>
+
+<div class="box">
+  <div class="k">Eventos medidos</div><div class="v">21</div>
+</div>
+<div class="box">
+  <div class="k">Usam a jornada</div><div class="v">18</div>
+</div>
+<div class="box">
+  <div class="k">Entram na base do DSR</div><div class="v">7</div>
+</div>
+<div class="box">
+  <div class="k">Cadastrados sem movimento</div><div class="v">10</div>
+</div>
+
+<p><small>Base: RM_EXEMPLO2306 (exemplo oficial TOTVS 12.1.2306) · medição de 28/11/2026. A medição exclui as 8 chapas que o teste
+alterou, para o fator ser o da base TOTVS pura.</small></p>
+
+<div class="alerta">
+  <b>O adicional noturno não é o que geralmente se supõe.</b> A base da TOTVS paga o evento
+  <code>0155</code> a <b>×1,0 (hora cheia)</b>, não ×0,2. Prova na chapa 00003, competência
+  2011/08: 103,05 h × R$ 25,4978 = R$ 2.627,55, e o valor-hora efetivo pago é exatamente o
+  salário-hora do cadastro. Não é erro da base — é <b>configuração</b>, e o cliente pode estar
+  no outro regime. <b>Confirmar antes de criar o evento novo.</b>
+</div>
+
+<h3>Filtro</h3>
+<div class="filtros" id="filtros-ev">
+  <button class="fbtn ativo" data-f="todos">Todos (31)</button>
+  <button class="fbtn" data-f="jornada">Usam a jornada</button>
+  <button class="fbtn" data-f="dsr">Entram no DSR</button>
+  <button class="fbtn" data-f="semmov">Sem movimento</button>
+</div>
+
+<div class="tbl-wrap">
+<table id="tb-eventos">
+<thead><tr>
+  <th>Código</th><th>Descrição (literal TOTVS)</th><th>Tipo</th><th>Fator medido</th>
+  <th>DSR</th><th>Lanç.</th><th>Novo ÷210</th>
+</tr></thead>
+<tbody>
+<tr data-g="jornada dsr"><td class="num"><code>0082</code></td><td>HORA EXTRA 50%</td><td><span class="tg p">Provento</span></td><td class="num">1,5000</td><td class="num"><b>sim</b></td><td class="num">142</td><td class="num"><code>9102</code> <span class="tg ok">criado</span></td></tr>
+<tr data-g="jornada dsr"><td class="num"><code>0083</code></td><td>HORA EXTRA 100%</td><td><span class="tg p">Provento</span></td><td class="num">2,0001</td><td class="num"><b>sim</b></td><td class="num">38</td><td class="num"><code>9104</code> <span class="tg ok">criado</span></td></tr>
+<tr data-g="jornada dsr"><td class="num"><code>0172</code></td><td>HORA EXTRA FERIADO 2� FAIXA</td><td><span class="tg p">Provento</span></td><td class="num">2,5000</td><td class="num"><b>sim</b></td><td class="num">33</td><td class="num"><code>9118</code></td></tr>
+<tr data-g="jornada dsr"><td class="num"><code>0239</code></td><td>HORA EXTRA INTER-JORNADA</td><td><span class="tg p">Provento</span></td><td class="num">1,5001</td><td class="num"><b>sim</b></td><td class="num">12</td><td class="num"><code>9128</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0159</code></td><td>DSR EM HORAS (RM Chronus)</td><td><span class="tg p">Provento</span></td><td class="num">1,0000</td><td class="num">não</td><td class="num">270</td><td class="num"><code>9120</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0162</code></td><td>HORAS ABONADAS</td><td><span class="tg p">Provento</span></td><td class="num">1,0000</td><td class="num">não</td><td class="num">175</td><td class="num"><code>9122</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0182</code></td><td>FALTAS (EM HORAS)</td><td><span class="tg d">Desconto</span></td><td class="num">1,0000</td><td class="num">não</td><td class="num">140</td><td class="num"><code>9126</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0163</code></td><td>ATRASO</td><td><span class="tg d">Desconto</span></td><td class="num">0,9999</td><td class="num">não</td><td class="num">112</td><td class="num"><code>9124</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0233</code></td><td>HORAS DE GRATIFICACAO CALCULADO PELO CHRONUS</td><td><span class="tg p">Provento</span></td><td class="num">1,4989</td><td class="num">não</td><td class="num">84</td><td class="num"><code>9138</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0183</code></td><td>HORAS TRABALHADAS</td><td><span class="tg b">Base</span></td><td class="num">1,0000</td><td class="num">não</td><td class="num">73</td><td class="num">—</td></tr>
+<tr data-g="jornada"><td class="num"><code>0155</code></td><td>ADICIONAL NOTURNO HORAS NORMAIS</td><td><span class="tg p">Provento</span></td><td class="num">1,0000</td><td class="num">não</td><td class="num">62</td><td class="num"><code>9106</code> <span class="tg ok">criado</span></td></tr>
+<tr data-g="jornada"><td class="num"><code>0001</code></td><td>HORAS NORMAIS</td><td><span class="tg p">Provento</span></td><td class="num">1,0000</td><td class="num">não</td><td class="num">73</td><td class="num"><code>9110</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0157</code></td><td>HORA EXTRA 75%</td><td><span class="tg p">Provento</span></td><td class="num">1,7500</td><td class="num">não</td><td class="num">35</td><td class="num"><code>9112</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0164</code></td><td>HORA EXTRA FERIADO 1� FAIXA</td><td><span class="tg p">Provento</span></td><td class="num">1,7500</td><td class="num">não</td><td class="num">43</td><td class="num"><code>9116</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0158</code></td><td>HORA EXTRA 150%</td><td><span class="tg p">Provento</span></td><td class="num">2,4999</td><td class="num">não</td><td class="num">15</td><td class="num"><code>9114</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0176</code></td><td>ADICIONAL NOTURNO EXTRA 50%</td><td><span class="tg p">Provento</span></td><td class="num">1,8000</td><td class="num">não</td><td class="num">13</td><td class="num"><code>9132</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0160</code></td><td>ADICIONAL NOTURNO DESCANSO 1</td><td><span class="tg p">Provento</span></td><td class="num">1,0000</td><td class="num">não</td><td class="num">12</td><td class="num"><code>9130</code></td></tr>
+<tr data-g="jornada"><td class="num"><code>0156</code></td><td>NONA HORA</td><td><span class="tg p">Provento</span></td><td class="num">0,9993</td><td class="num">não</td><td class="num">5</td><td class="num"><code>9140</code></td></tr>
+<tr data-g="dsr"><td class="num"><code>0255</code></td><td>HORA AULA - SISTEMA DE INFORMACAO</td><td><span class="tg p">Provento</span></td><td class="num">1,0861</td><td class="num"><b>sim</b></td><td class="num">135</td><td class="num">—</td></tr>
+<tr data-g="dsr"><td class="num"><code>0253</code></td><td>HORA AULA - ADMINISTRACAO</td><td><span class="tg p">Provento</span></td><td class="num">1,1430</td><td class="num"><b>sim</b></td><td class="num">117</td><td class="num">—</td></tr>
+<tr data-g="dsr"><td class="num"><code>0254</code></td><td>HORA AULA - DIREITO</td><td><span class="tg p">Provento</span></td><td class="num">0,8009</td><td class="num"><b>sim</b></td><td class="num">117</td><td class="num">—</td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0161</code></td><td>ADICIONAL NOTURNO DESCANSO 2</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9142</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0173</code></td><td>HORAS TRABALHADAS NO SABADO</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9144</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0178</code></td><td>ADICIONAL NOTURNO EXTRA 75%</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9146</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0179</code></td><td>ADICIONAL NOTURNO EXTRA 150%</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9148</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0180</code></td><td>ADICIONAL NOTURNO FERIADO 1</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9150</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0181</code></td><td>ADICIONAL NOTURNO FERIADO 2</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9152</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0187</code></td><td>HORAS DE SOBREAVISO</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9154</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0189</code></td><td>H. EXTRA DE SOBREAVISO DESCANSO</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9156</code></td></tr>
+<tr data-g="jornada dsr semmov"><td class="num"><code>9000</code></td><td>HORA EXTRA 200%</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num"><b>sim</b></td><td class="num"><span class="nova">0</span></td><td class="num"><code>9158</code></td></tr>
+<tr data-g="jornada semmov"><td class="num"><code>0177</code></td><td>ADICIONAL NOTURNO EXTRA 100%</td><td><span class="tg p">Provento</span></td><td class="num">—</td><td class="num">não</td><td class="num"><span class="nova">0</span></td><td class="num"><code>9134</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><small><b>Fator</b> = multiplicador medido sobre o valor-hora do cadastro. <b>Lanç.</b> =
+quantidade de lançamentos na base de exemplo. <b>Novo ÷210</b> = evento que substitui este na 2ª
+quinzena, com divisor 210 fixo na fórmula.</small></p>
+
+<h3>O que precisa ser criado</h3>
+<p>A 1ª quinzena (01–15/12) continua com os eventos tradicionais: eles recebem o valor já apurado,
+com o cadastro ainda em 220. A 2ª quinzena (16–31/12) usa eventos novos com divisor 210 escrito na
+fórmula, e não lido do cadastro.</p>
+
+<div class="aviso">
+  <b>Fórmula padrão dos eventos novos:</b>
+  <code>(HR('&lt;código do ponto&gt;') / 60) × (RC / 210) × &lt;fator&gt;</code><br>
+  <code>HR('x')</code> = minutos lançados no evento · <code>RC</code> = salário nominal ·
+  <code>210</code> = divisor fixo. O divisor estar escrito é o ponto central: é o que impede o
+  evento de seguir o cadastro.
+</div>
+
+<div class="aviso">
+  <b>Regra do DSR.</b> Todo evento com <code>INCDSR = 1</code> que ganhar par ÷210 precisa entrar na
+  fórmula do DSR da 2ª quinzena. Hoje ela soma <code>C('9102') + C('9104') + C('9106')</code>.
+  Criar evento novo com DSR e esquecer de somar ali faz o DSR sair <b>menor</b> do que deveria —
+  erro silencioso, sem mensagem.
+</div>
+
+<h3>Perguntas para a Cátia</h3>
+<div class="aviso"><b>1.</b> Quais destes eventos o cliente realmente usa?<br><small>A lista tem 28 eventos com hora; um cliente típico usa 5 a 8. Com a lista dele, reduzo o teste ao que importa.</small></div><div class="aviso"><b>2.</b> O adicional noturno (0155) é hora cheia ×1,0 ou só os 20% ×0,2?<br><small>A base da TOTVS usa ×1,0 (provado na chapa 00003: R$ 25,4978/h = salário-hora). A lei fala em 20% de acréscimo. Essa resposta muda a fórmula.</small></div><div class="aviso"><b>3.</b> O cliente tem 0001 HORAS NORMAIS calculado pela jornada?<br><small>Se sim, é o evento de maior impacto e ainda não foi testado.</small></div><div class="aviso"><b>4.</b> Paga HE 75% (0157), 150% (0158) ou feriado (0164/0172)?<br><small>Fatores 1,75 / 2,5 / 1,75 / 2,5 — todos dependem da jornada.</small></div><div class="aviso"><b>5.</b> Falta (0008) e DSR perdido (0070) entram no teste?<br><small>A TOTVS diz que continuam em dias e não mudam. Falta confirmar para este cliente.</small></div><div class="aviso"><b>6.</b> Adicional noturno sobre hora extra (0176/0177) existe no cliente?<br><small>Pagam ×1,8 e ×2,4 — a jornada entra duas vezes.</small></div><div class="aviso"><b>7.</b> O cliente usa hora-aula (0253/0254/0255)?<br><small>Entram na base do DSR, mas o fator varia (desvio 0,20–0,32): o valor não depende da jornada mensal.</small></div>
+
+<h3>Correções no meu próprio trabalho</h3>
+<ul><li>Fator do adicional noturno: eu usei 0,20; a base da TOTVS usa 1,0. Erro meu.</li><li>Escopo: cobri 3 eventos quando são 18 que dependem da jornada. Faltou o 0001, o mais básico.</li><li>Hora-aula: eu tratava 0253–0255 como dependentes da jornada; o fator variável mostra que não são.</li><li>DSR perdido: não medi o efeito em cadeia no 0070.</li></ul>
+
+</section>
+
+</div><!-- /conteudo -->
+</div><!-- /layout -->
 
 <div class="rodape">
   <b>Fontes.</b> gov.br/esocial (leiautes S-1.3, Tabela 03, Notas Técnicas 04/2025 e 08/2026) ·
@@ -1293,6 +1532,59 @@ renderPerguntas();
 envolveTabelas();
 diasAte();
 relataOverflow();
+
+/* ══════════════ navegação por tópicos ══════════════ */
+function abrirTopico(n, semHash) {
+  var alvo = document.getElementById('t' + n);
+  if (!alvo) return;
+  document.querySelectorAll('.topico').forEach(function (s) {
+    s.classList.toggle('on', s === alvo);
+  });
+  document.querySelectorAll('.nav-btn').forEach(function (b) {
+    b.classList.toggle('on', b.dataset.t === String(n));
+  });
+  if (!semHash && location.hash !== '#t' + n) {
+    history.replaceState(null, '', '#t' + n);
+  }
+  // no mobile, fecha o menu depois de escolher
+  if (window.innerWidth <= 900) document.getElementById('nav').classList.add('collapsed');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleNav() {
+  document.getElementById('nav').classList.toggle('collapsed');
+}
+
+(function iniciarNav() {
+  var hash = (location.hash || '').replace('#t', '');
+  var alvo = hash && document.getElementById('t' + hash) ? hash : null;
+  if (!alvo) {
+    var primeiro = document.querySelector('.topico');
+    alvo = primeiro ? primeiro.dataset.t : null;
+  }
+  if (alvo) abrirTopico(alvo, true);
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#t', '');
+    if (h && document.getElementById('t' + h)) abrirTopico(h, true);
+  });
+})();
+
+/* ══════════════ filtro da tabela de eventos ══════════════ */
+(function filtroEventos() {
+  var caixa = document.getElementById('filtros-ev');
+  if (!caixa) return;
+  caixa.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.fbtn');
+    if (!b) return;
+    caixa.querySelectorAll('.fbtn').forEach(function (x) { x.classList.remove('ativo'); });
+    b.classList.add('ativo');
+    var f = b.dataset.f;
+    document.querySelectorAll('#tb-eventos tbody tr').forEach(function (tr) {
+      var g = (tr.dataset.g || '').split(' ');
+      tr.hidden = !(f === 'todos' || g.indexOf(f) !== -1);
+    });
+  });
+})();
 </script>
 </body>
 </html>

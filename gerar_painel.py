@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from datetime import date
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +20,146 @@ RUBRICAS_CFG = os.path.expandvars(
     r"%LOCALAPPDATA%\hermes\profiles\data\skills\software-development"
     r"\totvs-rm-esocial\references\rubricas-dados.json")
 SAIDA = os.path.join(AQUI, "index.html")
+EVENTOS_JORNADA = os.path.join(AQUI, "eventos-jornada.json")
+
+
+def carrega_eventos_jornada() -> dict:
+    """Eventos impactados pela mudança de jornada 220 -> 210. Vazio = seção oculta."""
+    if not os.path.exists(EVENTOS_JORNADA):
+        return {}
+    try:
+        with open(EVENTOS_JORNADA, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def monta_tabela_eventos(dados: dict) -> str:
+    """Uma linha de <tr> por evento. Vazia = seção oculta."""
+    eventos = dados.get("eventos") or []
+    if not eventos:
+        return ""
+
+    def tag(tipo: str) -> str:
+        cls = {"Provento": "p", "Desconto": "d", "Base": "b"}.get(tipo, "x")
+        return f'<span class="tg {cls}">{tipo}</span>'
+
+    linhas = []
+    for e in eventos:
+        fator = f'{e["fator"]:.4f}'.replace(".", ",") if e.get("fator") is not None else "—"
+        if e.get("fator") is not None:
+            fator = f'{e["fator"]:.4f}'.replace(".", ",")
+        dsr = '<b>sim</b>' if e.get("dsr") else "não"
+        mov = str(e.get("lanc") or 0)
+        if e.get("sem_mov"):
+            mov = '<span class="nova">0</span>'
+        novo = e.get("novo_cod")
+        if novo:
+            etiqueta = ' <span class="tg ok">criado</span>' if e.get("criado") else ""
+            novo_txt = f'<code>{novo}</code>{etiqueta}'
+        else:
+            novo_txt = "—"
+        # atributo para o filtro do JS
+        grupos = []
+        if e["usa_jornada"]:
+            grupos.append("jornada")
+        if e.get("dsr"):
+            grupos.append("dsr")
+        if e.get("sem_mov"):
+            grupos.append("semmov")
+        linhas.append(
+            f'<tr data-g="{" ".join(grupos)}">'
+            f'<td class="num"><code>{e["cod"]}</code></td>'
+            f'<td>{e["desc"]}</td>'
+            f'<td>{tag(e["tipo"])}</td>'
+            f'<td class="num">{fator}</td>'
+            f'<td class="num">{dsr}</td>'
+            f'<td class="num">{mov}</td>'
+            f'<td class="num">{novo_txt}</td></tr>'
+        )
+    return "\n".join(linhas)
+
+
+GRUPOS_NAV = [
+    ("Virada 6×1 → 5×2", ["1", "14", "8", "10", "11"]),
+    ("Folha e encargos", ["2", "3", "5"]),
+    ("eSocial", ["4", "6"]),
+    ("Saúde e segurança", ["7"]),
+    ("Consultas", ["9"]),
+    ("Método e acompanhamento", ["12", "13"]),
+]
+
+# menu lateral: links diretos para o que roda na nuvem
+LINKS_NAV = [
+    ("📋 Programa 5×2 (o app)", "jornada-5x2/", "abre o conferidor de jornada"),
+    ("🧭 Como a conferência funciona", "jornada-5x2/entenda.html", "explicação para o cliente"),
+]
+
+
+def monta_navegacao(html: str, extra: list[tuple[str, str]] | None = None
+                    ) -> tuple[str, str]:
+    """Envolve cada <h2>N. Título</h2> num <section class="topico"> e monta o menu.
+
+    Devolve (html_com_secoes, menu_html). Se não achar nenhum <h2> numerado,
+    devolve o html intacto e menu vazio (o painel continua funcionando como página única).
+    """
+    padrao = re.compile(r'<h2>(\d+)\.\s*(.*?)</h2>')
+    achados = list(padrao.finditer(html))
+    if not achados:
+        return html, ""
+
+    titulos: dict[str, str] = {m.group(1): m.group(2) for m in achados}
+
+    # insere os </section> e <section ...> de tras para frente, para os índices não mudarem
+    for i in range(len(achados) - 1, -1, -1):
+        m = achados[i]
+        num = m.group(1)
+        recorte_fim = achados[i + 1].start() if i + 1 < len(achados) else None
+        if recorte_fim is not None:
+            html = html[:recorte_fim] + "</section>\n\n" + html[recorte_fim:]
+        html = html[:m.start()] + f'<section class="topico" id="t{num}" data-t="{num}">\n' + html[m.start():]
+
+    # fecha a última seção antes do rodapé
+    if "</section>" not in html[:html.find('<div class="rodape"')]:
+        pass  # já foi fechada no laço acima (a última não teve próximo h2)
+    # a última seção precisa de fechamento explícito: vai antes do </div> do conteudo
+    html = html.replace('</div><!-- /conteudo -->',
+                        '</section>\n\n</div><!-- /conteudo -->', 1)
+
+    # ---- menu ----
+    ordem_extra = {n for n, _ in (extra or [])}
+    blocos = []
+    for grupo, numeros in GRUPOS_NAV:
+        botoes = []
+        for n in numeros:
+            if n not in titulos or n in ordem_extra:
+                continue
+            t = titulos[n]
+            botoes.append(
+                f'<button class="nav-btn" data-t="{n}" onclick="abrirTopico(\'{n}\')">'
+                f'<span class="n">{n}.</span>{t}</button>'
+            )
+        if botoes:
+            blocos.append(f'<div class="nav-g"><div class="nav-t">{grupo}</div>\n'
+                          + "\n".join(botoes) + "</div>")
+
+    # tópicos que não estão em nenhum grupo vão para "Outros"
+    conhecidos = {n for _, ns in GRUPOS_NAV for n in ns}
+    soltos = [n for n in titulos if n not in conhecidos and n not in ordem_extra]
+    if soltos:
+        botoes = [f'<button class="nav-btn" data-t="{n}" onclick="abrirTopico(\'{n}\')">'
+                  f'<span class="n">{n}.</span>{titulos[n]}</button>' for n in sorted(soltos, key=int)]
+        blocos.append('<div class="nav-g"><div class="nav-t">Outros</div>\n'
+                      + "\n".join(botoes) + "</div>")
+
+    if LINKS_NAV:
+        links = ['<div class="nav-g"><div class="nav-t">Programa da Cátia</div>']
+        for rotulo, url, desc in LINKS_NAV:
+            links.append(f'<a class="nav-ext" href="{url}" title="{desc}">{rotulo}</a>')
+        links.append("</div>")
+        blocos.append("\n".join(links))
+
+    return html, "\n".join(blocos)
 
 
 def carrega_rubricas() -> list[dict]:
@@ -114,7 +255,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   body{
     color:var(--fg);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    font-size:15px; line-height:1.55; margin:0 auto; padding:20px 22px 70px; max-width:1080px;
+    font-size:15px; line-height:1.55; margin:0 auto; padding:20px 22px 70px; max-width:1320px;
   }
   h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
   h2{font-size:17px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--bd);letter-spacing:-.01em}
@@ -193,6 +334,56 @@ TEMPLATE = r"""<!DOCTYPE html>
     code{overflow-wrap:anywhere}
   }
   @media print{ body{padding:0} .btns,button,.busca{display:none} .q{break-inside:avoid} }
+
+  /* ══════════ navegação por tópicos ══════════ */
+  .layout{display:flex;gap:26px;align-items:flex-start}
+  .nav{position:sticky;top:14px;flex:0 0 238px;max-height:calc(100vh - 28px);overflow-y:auto;
+       border:1px solid var(--bd);border-radius:10px;padding:10px;background:var(--card)}
+  .nav-g{margin-bottom:12px}
+  .nav-g:last-child{margin-bottom:0}
+  .nav-t{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+         color:var(--muted);padding:5px 7px 3px}
+  .nav-btn{display:block;width:100%;text-align:left;font-size:13px;font-weight:500;line-height:1.35;
+           padding:6px 8px;margin:1px 0;border:none;background:transparent;color:var(--fg);
+           border-radius:6px;cursor:pointer}
+  .nav-btn:hover{background:rgba(37,99,235,.09)}
+  .nav-btn.on{background:var(--acc);color:#fff;font-weight:600}
+  .nav-btn .n{opacity:.65;font-variant-numeric:tabular-nums;margin-right:5px;font-size:12px}
+  .nav-btn.on .n{opacity:.85}
+  .nav-ext{display:block;font-size:12.5px;padding:6px 8px;border-radius:6px;text-decoration:none;
+           color:var(--acc);font-weight:600;border:1px dashed var(--bd);margin-top:3px}
+  .nav-ext:hover{background:rgba(37,99,235,.09)}
+  .conteudo{flex:1 1 auto;min-width:0}
+  .topico{display:none}
+  .topico.on{display:block}
+  .topico h2{margin-top:0}
+  .nav-toggle{display:none}
+  @media (max-width: 900px){
+    .layout{display:block}
+    .nav{position:static;max-height:none;flex:none;margin-bottom:14px}
+    .nav-toggle{display:block;width:100%;text-align:left;margin-bottom:8px}
+    .nav.collapsed .nav-b{display:none}
+  }
+  @media print{ .nav,.nav-toggle{display:none} .topico{display:block!important} }
+
+  /* ══════════ tabela de eventos × jornada ══════════ */
+  .tg{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+      padding:1px 6px;border-radius:20px;white-space:nowrap;display:inline-block}
+  .tg.p{color:var(--ok);background:rgba(21,128,61,.12)}
+  .tg.d{color:var(--danger);background:rgba(185,28,28,.11)}
+  .tg.b{color:var(--acc);background:rgba(37,99,235,.13)}
+  .tg.x{color:var(--muted);background:rgba(100,116,139,.13)}
+  .tg.ok{color:#fff;background:var(--ok);font-size:9.5px;margin-left:3px}
+  .nova{color:var(--muted)}
+  .filtros{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+  .fbtn{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:20px;
+        border:1px solid var(--bd);background:transparent;color:var(--muted);cursor:pointer}
+  .fbtn:hover{color:var(--fg);border-color:var(--acc)}
+  .fbtn.ativo{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ok{border-left:4px solid var(--ok);background:rgba(21,128,61,.07);
+      border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0}
+  .ok b{color:var(--ok)}
+  tr[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -214,6 +405,17 @@ TEMPLATE = r"""<!DOCTYPE html>
   <b>42 horas</b> e o <b>divisor 210</b> (EC 141/2026 + Decreto 13.173/2026).
   <span id="dias-restantes"></span>
 </div>
+
+<div class="layout">
+
+<aside class="nav" id="nav">
+  <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">☰ Tópicos do painel</button>
+  <div class="nav-b" id="nav-b">
+__NAV__
+  </div>
+</aside>
+
+<div class="conteudo" id="conteudo">
 
 <h2>1. EC 141/2026 — fim da escala 6×1</h2>
 <p>Promulgada em <b>16/10/2026</b>. Direito a <b>2 dias de repouso semanal remunerado</b>, um
@@ -873,6 +1075,89 @@ por dia, de manhã cedo, pega tudo antes de você começar a trabalhar e custa q
 de hora em hora não traria informação nova — só ruído.
 </div>
 
+<h2>14. Eventos × jornada — o que muda de 220 h para 210 h</h2>
+<p>Quais verbas do RM <b>usam a jornada do cadastro como divisor</b> e por isso mudam de valor na
+virada. A lista não é opinião: o fator de cada evento foi <b>medido</b> sobre o movimento real da
+base de exemplo. Se o evento calcula <code>valor = horas × (salário ÷ jornada) × fator</code>,
+dividir o valor pelas horas e comparar com o salário-hora do cadastro dá a mesma razão para todos
+os funcionários — é essa constância que prova a dependência.</p>
+
+<div class="box">
+  <div class="k">Eventos medidos</div><div class="v">__EV_MEDIDOS__</div>
+</div>
+<div class="box">
+  <div class="k">Usam a jornada</div><div class="v">__EV_USAM__</div>
+</div>
+<div class="box">
+  <div class="k">Entram na base do DSR</div><div class="v">__EV_DSR__</div>
+</div>
+<div class="box">
+  <div class="k">Cadastrados sem movimento</div><div class="v">__EV_SEM_MOV__</div>
+</div>
+
+<p><small>Base: __EV_BASE__ · medição de __EV_DATA__. A medição exclui as 8 chapas que o teste
+alterou, para o fator ser o da base TOTVS pura.</small></p>
+
+<div class="alerta">
+  <b>O adicional noturno não é o que geralmente se supõe.</b> A base da TOTVS paga o evento
+  <code>0155</code> a <b>×1,0 (hora cheia)</b>, não ×0,2. Prova na chapa 00003, competência
+  2011/08: 103,05 h × R$ 25,4978 = R$ 2.627,55, e o valor-hora efetivo pago é exatamente o
+  salário-hora do cadastro. Não é erro da base — é <b>configuração</b>, e o cliente pode estar
+  no outro regime. <b>Confirmar antes de criar o evento novo.</b>
+</div>
+
+<h3>Filtro</h3>
+<div class="filtros" id="filtros-ev">
+  <button class="fbtn ativo" data-f="todos">Todos (__EV_TOTAL__)</button>
+  <button class="fbtn" data-f="jornada">Usam a jornada</button>
+  <button class="fbtn" data-f="dsr">Entram no DSR</button>
+  <button class="fbtn" data-f="semmov">Sem movimento</button>
+</div>
+
+<div class="tbl-wrap">
+<table id="tb-eventos">
+<thead><tr>
+  <th>Código</th><th>Descrição (literal TOTVS)</th><th>Tipo</th><th>Fator medido</th>
+  <th>DSR</th><th>Lanç.</th><th>Novo ÷210</th>
+</tr></thead>
+<tbody>
+__EV_LINHAS__
+</tbody>
+</table>
+</div>
+<p><small><b>Fator</b> = multiplicador medido sobre o valor-hora do cadastro. <b>Lanç.</b> =
+quantidade de lançamentos na base de exemplo. <b>Novo ÷210</b> = evento que substitui este na 2ª
+quinzena, com divisor 210 fixo na fórmula.</small></p>
+
+<h3>O que precisa ser criado</h3>
+<p>A 1ª quinzena (01–15/12) continua com os eventos tradicionais: eles recebem o valor já apurado,
+com o cadastro ainda em 220. A 2ª quinzena (16–31/12) usa eventos novos com divisor 210 escrito na
+fórmula, e não lido do cadastro.</p>
+
+<div class="aviso">
+  <b>Fórmula padrão dos eventos novos:</b>
+  <code>(HR('&lt;código do ponto&gt;') / 60) × (RC / 210) × &lt;fator&gt;</code><br>
+  <code>HR('x')</code> = minutos lançados no evento · <code>RC</code> = salário nominal ·
+  <code>210</code> = divisor fixo. O divisor estar escrito é o ponto central: é o que impede o
+  evento de seguir o cadastro.
+</div>
+
+<div class="aviso">
+  <b>Regra do DSR.</b> Todo evento com <code>INCDSR = 1</code> que ganhar par ÷210 precisa entrar na
+  fórmula do DSR da 2ª quinzena. Hoje ela soma <code>C('9102') + C('9104') + C('9106')</code>.
+  Criar evento novo com DSR e esquecer de somar ali faz o DSR sair <b>menor</b> do que deveria —
+  erro silencioso, sem mensagem.
+</div>
+
+<h3>Perguntas para a Cátia</h3>
+__EV_PERGUNTAS__
+
+<h3>Correções no meu próprio trabalho</h3>
+__EV_CORRECOES__
+
+</div><!-- /conteudo -->
+</div><!-- /layout -->
+
 <div class="rodape">
   <b>Fontes.</b> gov.br/esocial (leiautes S-1.3, Tabela 03, Notas Técnicas 04/2025 e 08/2026) ·
   gov.br/inss (tabela de contribuição mensal) · gov.br/fazenda (IRRF 2026) · DOU / Casa Civil
@@ -1377,6 +1662,59 @@ renderPerguntas();
 envolveTabelas();
 diasAte();
 relataOverflow();
+
+/* ══════════════ navegação por tópicos ══════════════ */
+function abrirTopico(n, semHash) {
+  var alvo = document.getElementById('t' + n);
+  if (!alvo) return;
+  document.querySelectorAll('.topico').forEach(function (s) {
+    s.classList.toggle('on', s === alvo);
+  });
+  document.querySelectorAll('.nav-btn').forEach(function (b) {
+    b.classList.toggle('on', b.dataset.t === String(n));
+  });
+  if (!semHash && location.hash !== '#t' + n) {
+    history.replaceState(null, '', '#t' + n);
+  }
+  // no mobile, fecha o menu depois de escolher
+  if (window.innerWidth <= 900) document.getElementById('nav').classList.add('collapsed');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleNav() {
+  document.getElementById('nav').classList.toggle('collapsed');
+}
+
+(function iniciarNav() {
+  var hash = (location.hash || '').replace('#t', '');
+  var alvo = hash && document.getElementById('t' + hash) ? hash : null;
+  if (!alvo) {
+    var primeiro = document.querySelector('.topico');
+    alvo = primeiro ? primeiro.dataset.t : null;
+  }
+  if (alvo) abrirTopico(alvo, true);
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#t', '');
+    if (h && document.getElementById('t' + h)) abrirTopico(h, true);
+  });
+})();
+
+/* ══════════════ filtro da tabela de eventos ══════════════ */
+(function filtroEventos() {
+  var caixa = document.getElementById('filtros-ev');
+  if (!caixa) return;
+  caixa.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.fbtn');
+    if (!b) return;
+    caixa.querySelectorAll('.fbtn').forEach(function (x) { x.classList.remove('ativo'); });
+    b.classList.add('ativo');
+    var f = b.dataset.f;
+    document.querySelectorAll('#tb-eventos tbody tr').forEach(function (tr) {
+      var g = (tr.dataset.g || '').split(' ');
+      tr.hidden = !(f === 'todos' || g.indexOf(f) !== -1);
+    });
+  });
+})();
 </script>
 </body>
 </html>
@@ -1391,6 +1729,7 @@ def main() -> None:
     naturezas_todas = carrega_naturezas_todas()
     endpoint = carrega_endpoint()
     rubricas = carrega_rubricas()
+    ev = carrega_eventos_jornada()
     meta = dados["meta"]
     blocos = dados["blocos"]
     perguntas = [q for b in blocos for q in b["perguntas"]]
@@ -1415,11 +1754,42 @@ def main() -> None:
     html = html.replace("__ENDPOINT_JSON__", json.dumps(endpoint, ensure_ascii=False))
     html = html.replace("__RUBRICAS_JSON__", json.dumps(rubricas, ensure_ascii=False))
 
+    # ---- seção 14: eventos × jornada ----
+    totais = (ev.get("meta") or {}).get("totais") or {}
+    ev_meta = ev.get("meta") or {}
+    html = html.replace("__EV_MEDIDOS__", str(totais.get("medidos", "—")))
+    html = html.replace("__EV_USAM__", str(totais.get("usam_jornada", "—")))
+    html = html.replace("__EV_DSR__", str(totais.get("com_dsr", "—")))
+    html = html.replace("__EV_SEM_MOV__", str(totais.get("sem_movimento", "—")))
+    html = html.replace("__EV_TOTAL__", str(len(ev.get("eventos") or [])))
+    html = html.replace("__EV_BASE__", str(ev_meta.get("base", "—")))
+    html = html.replace("__EV_DATA__", str(ev_meta.get("data", "—")))
+    html = html.replace("__EV_LINHAS__", monta_tabela_eventos(ev))
+
+    perguntas_ev = "".join(
+        f'<div class="aviso"><b>{p["n"]}.</b> {p["q"]}<br><small>{p["d"]}</small></div>'
+        for p in (ev.get("perguntas") or [])
+    ) or "<p><small>Nenhuma pergunta registrada.</small></p>"
+    html = html.replace("__EV_PERGUNTAS__", perguntas_ev)
+
+    correcoes_ev = "".join(
+        f"<li>{c}</li>" for c in (ev.get("correcoes") or [])
+    )
+    correcoes_ev = f"<ul>{correcoes_ev}</ul>" if correcoes_ev else "<p><small>—</small></p>"
+    html = html.replace("__EV_CORRECOES__", correcoes_ev)
+
+    # ---- navegação por tópicos (depois do conteúdo, antes de validar sobras) ----
+    html, nav = monta_navegacao(html)
+    html = html.replace("__NAV__", nav)
+
     # guarda de sanidade: nenhum placeholder pode sobrar no arquivo final
     sobras = [t for t in ("__BLOCOS_JSON__", "__PERGUNTAS_JSON__", "__NATUREZAS_JSON__",
                           "__NATUREZAS_TODAS_JSON__", "__META_JSON__", "__ENDPOINT_JSON__",
                           "__RUBRICAS_JSON__", "__TITULO__", "__PARA__", "__DE__",
-                          "__DATA_REF__", "__N_ACEITA__", "__LINHAS_ARMADILHA__")
+                          "__DATA_REF__", "__N_ACEITA__", "__LINHAS_ARMADILHA__",
+                          "__EV_MEDIDOS__", "__EV_USAM__", "__EV_DSR__", "__EV_SEM_MOV__",
+                          "__EV_TOTAL__", "__EV_BASE__", "__EV_DATA__", "__EV_LINHAS__",
+                          "__EV_PERGUNTAS__", "__EV_CORRECOES__", "__NAV__")
               if t in html]
     if sobras:
         raise SystemExit(f"ERRO: placeholders nao substituidos: {sobras}")
