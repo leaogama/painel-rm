@@ -5,7 +5,9 @@ Usa o desenho real da virada: um evento por quinzena, com divisor fixo.
   0082 / 2082  HE 50%    (÷220 na 1a quinzena / ÷210 na 2a)
   0083 / 2083  HE 100%   (÷220 na 1a quinzena / ÷210 na 2a)
   0155 / 2155  ADN       (÷220 na 1a quinzena / ÷210 na 2a)
-  0102 / 2102  DSR sobre variáveis (1a / 2a quinzena)
+  DSR sobre variáveis: fica só no 0102 tradicional. O RM calcula DSR pelo
+  módulo Automação de Ponto, não é verba que se lança — por isso NÃO existe
+  evento 210h para DSR.
 
   NUMERACAO (critério 0->2): o evento de 210h é o tradicional com o 0 trocado
   por 2 no primeiro dígito. 0082 -> 2082. A primeira quinzena NÃO tem evento
@@ -40,7 +42,7 @@ CFG = {
     "divA": 220, "divB": 210, "tol": 0.02, "arred": "",
     "feriados": "25", "sabado": True, "metodo": "periodo",
     "ptoIni": "2026-12-01", "ptoFim": "2026-12-31",
-    "codDsr": "0102,2102", "codBase": "",
+    "codDsr": "0102", "codBase": "",
 }
 
 # esperado: chave (chapa, tipo) -> status que o app DEVE dar
@@ -140,7 +142,7 @@ def main() -> int:
 
     d = engine({"acao": "sql", "cfg": CFG, "eventos": EVENTOS})
     sql = d["sql"]
-    print(f"1) SQL gerado: {len(sql)} caracteres · DSR: {'sim' if ('0102' in sql and '2102' in sql) else 'NAO'}")
+    print(f"1) SQL gerado: {len(sql)} caracteres · DSR: {'sim' if ('0102' in sql) else 'NAO'}")
 
     tabela = sqlcmd(sql)
     if not tabela:

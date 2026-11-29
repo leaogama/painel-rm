@@ -13,9 +13,20 @@ Base alvo: `RM_EXEMPLO2306` (única). Backup: `D:\backup_rm\RM_EXEMPLO2306_20261
 | Arquivo | O que faz |
 |---|---|
 | **`eventos_210h_criterio.sql`** | **Cria os 4 eventos de 210h** com o critério `0→2`: 0082→**2082**, 0083→**2083**, 0155→**2155**, 0102→**2102**. Cria as 4 fórmulas de mesmo código e aponta a 2ª quinzena do movimento para eles. A 1ª quinzena volta para os tradicionais. Remove os `91xx` antigos. |
+| **`eventos_210h_somente_certos.sql`** | **Refina para 3 eventos** — remove o `2102` (DSR) e funde o valor de volta no `0102` tradicional. Rode **este depois** do anterior. Ver "O DSR não entra" abaixo. |
 | `testar_ponta_a_ponta_catia.py` | **O teste que importa.** Gera o SQL com o app, roda na base, alimenta o motor, compara com o esperado. 16 verificações. |
 | `limpar_cenario_12_2026.sql` | Remove a folha de teste de 12/2026 e devolve a jornada do cadastro. Não remove eventos. |
 | `preparar_base_teste.py` | Recria uma base descartável a partir do backup, se algum dia precisar testar sem tocar na `RM_EXEMPLO2306`. |
+
+### O DSR não entra
+
+Ficaram **3 eventos 210h**, não 4. O DSR saiu por dois fatos medidos:
+
+- Na base histórica (2009–2011) o evento `0102` tem **zero** lançamentos. Os 8 que existiam eram do cenário de teste.
+- A Central TOTVS diz: *"o cálculo do DSR pode ser realizado por meio do módulo RM Automação de Ponto… de maneira nativa, sem a necessidade de customizações por fórmula no módulo RM Folha."*
+
+Ou seja: DSR é **cálculo do sistema**, não verba que se lança. Quem confere DSR continua funcionando — o app lê o `0102` e a soma das duas quinzenas já está nele.
+
 
 ### Como rodar
 
