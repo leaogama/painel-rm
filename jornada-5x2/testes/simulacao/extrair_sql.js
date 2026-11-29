@@ -19,8 +19,18 @@ global.document = {
   getElementById(id){ return this.querySelector('#'+id) },
 };
 global.window = global;
+global.location = { search:'', hash:'', href:'http://localhost/', pathname:'/', host:'localhost' };
+global.document.body = fakeEl();
+global.document.head = fakeEl();
+global.document.documentElement = fakeEl();
+global.getComputedStyle = () => ({ getPropertyValue: () => '' });
+global.requestAnimationFrame = fn => { try{ fn() }catch(e){} return 0 };
+global.performance = { now: () => 0 };
 global.localStorage = { _d:{}, getItem(k){return this._d[k]??null}, setItem(k,v){this._d[k]=String(v)}, removeItem(k){delete this._d[k]} };
 global.matchMedia = () => ({ matches:false, addEventListener(){} });
+global.addEventListener = () => {};
+global.removeEventListener = () => {};
+global.dispatchEvent = () => true;
 global.navigator = { clipboard:{ writeText: async()=>{} } };
 global.URL = { createObjectURL:()=> 'blob:x', revokeObjectURL(){} };
 global.Blob = class {};
@@ -31,10 +41,19 @@ global.scrollTo = () => {}; global.window.scrollTo = () => {};
 global.setTimeout = fn => { try{ fn() }catch(e){} return 0 };
 global.clearTimeout = () => {};
 
-new Function(js + `;globalThis.__api = { montaSql, mapaEventos, E: () => E };`)();
+new Function(js + `;globalThis.__api = { montaSql, mapaEventos, E: () => E, exemplo };`)();
 const api = globalThis.__api;
 
-const req = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
-Object.assign(api.E().cfg, req.cfg);
-api.E().eventos = req.eventos;
+// Uso:
+//   node extrair_sql.js <app.html>                 -> usa o exemplo embutido no app
+//   node extrair_sql.js <app.html> <pedido.json>   -> aplica cfg/eventos/linhas do JSON
+const reqPath = process.argv[3];
+if (reqPath) {
+  const req = JSON.parse(fs.readFileSync(reqPath, 'utf8'));
+  if (req.cfg) Object.assign(api.E().cfg, req.cfg);
+  if (req.eventos) api.E().eventos = req.eventos;
+  if (req.linhas) api.E().linhas = req.linhas;
+} else {
+  api.exemplo();   // preenche com o cenário de exemplo que já existe no app
+}
 console.log(api.montaSql());

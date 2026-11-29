@@ -14,6 +14,8 @@ Base alvo: `RM_EXEMPLO2306` (única). Backup: `D:\backup_rm\RM_EXEMPLO2306_20261
 |---|---|
 | **`eventos_210h_criterio.sql`** | **Cria os 4 eventos de 210h** com o critério `0→2`: 0082→**2082**, 0083→**2083**, 0155→**2155**, 0102→**2102**. Cria as 4 fórmulas de mesmo código e aponta a 2ª quinzena do movimento para eles. A 1ª quinzena volta para os tradicionais. Remove os `91xx` antigos. |
 | **`eventos_210h_somente_certos.sql`** | **Refina para 3 eventos** — remove o `2102` (DSR) e funde o valor de volta no `0102` tradicional. Rode **este depois** do anterior. Ver "O DSR não entra" abaixo. |
+| **`clonar_evento_210h.sql`** | **Obrigatório depois dos dois acima.** Copia do tradicional para o evento de 210h todas as ~70 colunas de `PEVENTO`, menos as 5 que mudam de propósito. Sem ele o evento calcula certo mas **não incide em IRRF/PIS/pensão/férias** — ver `../ESPECIFICACAO-verificada.md` §1. |
+| **`comparar_evento_campo_a_campo.sql`** | Só leitura. Lista toda divergência entre o evento novo e o tradicional. Depois do clone devem sobrar **4 linhas por evento** (código, descrição, fórmula, prioridade + ID). Qualquer quinta é defeito. |
 | `testar_ponta_a_ponta_catia.py` | **O teste que importa.** Gera o SQL com o app, roda na base, alimenta o motor, compara com o esperado. 16 verificações. |
 | `extrair_sql.js` | Sem banco: abre o `index.html`, executa o JS do app num DOM falso e imprime o SQL que ele geraria. Serve para inspecionar o SQL sem tocar em base nenhuma. `node extrair_sql.js ../../index.html`. |
 | `limpar_cenario_12_2026.sql` | Remove a folha de teste de 12/2026 e devolve a jornada do cadastro. Não remove eventos. |
@@ -32,13 +34,22 @@ Ou seja: DSR é **cálculo do sistema**, não verba que se lança. Quem confere 
 ### Como rodar
 
 ```bash
-cd "C:/_git/painel-rm-trabalho/jornada-5x2/testes/simulacao"
+cd "C:/_git/painel-rm/jornada-5x2/testes/simulacao"
 
-# eventos 210h (ensaio primeiro, sempre)
+# 1) eventos 210h (ensaio primeiro, sempre)
 sqlcmd -S localhost -U sa -P sa -d RM_EXEMPLO2306 -b -W -i eventos_210h_criterio.sql -v COMMIT=0
 sqlcmd -S localhost -U sa -P sa -d RM_EXEMPLO2306 -b -W -i eventos_210h_criterio.sql -v COMMIT=1
 
-# teste de ponta a ponta
+# 2) tira o DSR (ele é cálculo do sistema)
+sqlcmd -S localhost -U sa -P sa -d RM_EXEMPLO2306 -b -W -i eventos_210h_somente_certos.sql -v COMMIT=1
+
+# 3) clona as ~70 colunas do tradicional  <- NÃO PULE
+sqlcmd -S localhost -U sa -P sa -d RM_EXEMPLO2306 -b -W -i clonar_evento_210h.sql -v COMMIT=1
+
+# 4) confere: só 4 divergências por evento
+sqlcmd -S localhost -U sa -P sa -d RM_EXEMPLO2306 -b -W -i comparar_evento_campo_a_campo.sql
+
+# 5) teste de ponta a ponta
 python testar_ponta_a_ponta_catia.py
 ```
 
