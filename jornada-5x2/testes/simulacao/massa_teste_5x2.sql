@@ -1,9 +1,9 @@
 /* ============================================================================
    MASSA DE TESTE — virada 6x1 → 5x2 · dezembro/2026
    ----------------------------------------------------------------------------
-   Base alvo: RM_SIMULACAO (cópia da base de exemplo oficial TOTVS 12.1.2306)
-   A base é DESCARTÁVEL. As bases RM_EXEMPLO2306 (intacta) e RM_EXEMPLO
-   não são tocadas.
+   Base alvo: a cópia DESCARTÁVEL de teste (por padrão RM_TESTE_RESTORE).
+   A base é recriada por preparar_base_teste.py a partir do backup da
+   RM_EXEMPLO2306. Nenhuma base protegida é tocada.
 
    Cenários plantados (todos com desfecho conhecido):
 
@@ -14,10 +14,14 @@
      00006 ADN 20%   220 h     sem troca      DIVERGE (não atualizou)
      00007 ATRASO    220 h     sem troca      OK (atraso é em dias/valor fixo)
 
-   Interruptor: @COMMIT = 0 valida e desfaz | = 1 grava de verdade.
-   Rodar:  sqlcmd -S localhost -d RM_SIMULACAO -E -b -W -i massa_teste_5x2.sql
+   Interruptor: COMMIT = 0 valida e desfaz | = 1 grava de verdade.
+   Rodar ensaio (padrão):
+     sqlcmd -S localhost -d RM_TESTE_RESTORE -E -b -W -i massa_teste_5x2.sql
+   Rodar aplicando:
+     sqlcmd -S localhost -d RM_TESTE_RESTORE -E -b -W -i massa_teste_5x2.sql -v COMMIT=1
 ============================================================================ */
 
+:setvar COMMIT 0
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
@@ -25,7 +29,7 @@ DECLARE @COL   smallint = 1,
         @ANO   smallint = 2026,
         @MES   smallint = 12,
         @PER   smallint = 1,
-        @COMMIT bit     = 0;   -- <<< 0 = ensaio (rollback) | 1 = aplica
+        @COMMIT bit     = $(COMMIT);  -- 0 = ensaio (rollback) | 1 = aplica
 
 PRINT '>>> MODO: ' + CASE WHEN @COMMIT = 1 THEN 'APLICAR (commit)' ELSE 'ENSAIO (rollback)' END;
 PRINT '';

@@ -15,6 +15,7 @@ Base alvo: `RM_EXEMPLO2306` (única). Backup: `D:\backup_rm\RM_EXEMPLO2306_20261
 | **`eventos_210h_criterio.sql`** | **Cria os 4 eventos de 210h** com o critério `0→2`: 0082→**2082**, 0083→**2083**, 0155→**2155**, 0102→**2102**. Cria as 4 fórmulas de mesmo código e aponta a 2ª quinzena do movimento para eles. A 1ª quinzena volta para os tradicionais. Remove os `91xx` antigos. |
 | **`eventos_210h_somente_certos.sql`** | **Refina para 3 eventos** — remove o `2102` (DSR) e funde o valor de volta no `0102` tradicional. Rode **este depois** do anterior. Ver "O DSR não entra" abaixo. |
 | `testar_ponta_a_ponta_catia.py` | **O teste que importa.** Gera o SQL com o app, roda na base, alimenta o motor, compara com o esperado. 16 verificações. |
+| `extrair_sql.js` | Sem banco: abre o `index.html`, executa o JS do app num DOM falso e imprime o SQL que ele geraria. Serve para inspecionar o SQL sem tocar em base nenhuma. `node extrair_sql.js ../../index.html`. |
 | `limpar_cenario_12_2026.sql` | Remove a folha de teste de 12/2026 e devolve a jornada do cadastro. Não remove eventos. |
 | `preparar_base_teste.py` | Recria uma base descartável a partir do backup, se algum dia precisar testar sem tocar na `RM_EXEMPLO2306`. |
 
@@ -66,7 +67,7 @@ rodar qualquer um deles hoje desfaz o cenário vigente.
 | `testar_ponta_a_ponta_91xx.py` | Teste do desenho `91xx`. Aborta se a base não estiver nele. |
 | `testar_ponta_a_ponta_12_2026.py` | Teste da primeira versão (eventos únicos). |
 | `runner.py` | Suíte original em 4 camadas, apontada para a base `RM_TESTE_RESTORE`, que não existe mais. |
-| `massa_teste_5x2.sql` | Massa do cenário original em `RM_SIMULACAO`, base apagada. |
+| `massa_teste_5x2.sql` | Massa do cenário original em `RM_SIMULACAO`, base apagada. Tem a proteção `-v COMMIT` e aponta para uma base descartável, mas a base não existe mais. |
 
 ---
 
