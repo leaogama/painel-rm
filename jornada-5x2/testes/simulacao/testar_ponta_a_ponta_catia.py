@@ -33,7 +33,7 @@ BASE = "RM_EXEMPLO2306"
 EVENTOS = [
     {"tipo": "HE50",  "desc": "Hora extra 50%",   "fator": 1.5, "dsr": True, "nat": "P", "codA": "0082", "codB": "2082"},
     {"tipo": "HE100", "desc": "Hora extra 100%",  "fator": 2.0, "dsr": True, "nat": "P", "codA": "0083", "codB": "2083"},
-    {"tipo": "ADN",   "desc": "Adicional noturno", "fator": 0.2, "dsr": True, "nat": "P", "codA": "0155", "codB": "2155"},
+    {"tipo": "ADN",   "desc": "Adicional noturno", "fator": 0.2, "dsr": False, "nat": "P", "codA": "0155", "codB": "2155"},
 ]
 
 CFG = {
@@ -46,13 +46,15 @@ CFG = {
 }
 
 # esperado: chave (chapa, tipo) -> status que o app DEVE dar
+SEM_DSR = {"00006", "00017"}   # so tem ADN, e 0155 tem INCDSR=0 na base
+
 ESPERADO = {
     ("00002", "HE50"):  "ok",  ("00002", "DSR"): "ok",
     ("00005", "HE100"): "ok",  ("00005", "DSR"): "ok",
-    ("00006", "ADN"):   "ok",  ("00006", "DSR"): "ok",
+    ("00006", "ADN"):   "ok",
     ("00018", "HE100"): "ok",  ("00018", "DSR"): "ok",
     ("00014", "HE50"):  "ok",  ("00014", "DSR"): "bad",   # só o DSR está errado
-    ("00017", "ADN"):   "bad", ("00017", "DSR"): "ok",    # divisores trocados
+    ("00017", "ADN"):   "bad",   # divisores trocados; so tem ADN, e ADN nao gera DSR
     ("00008", "HE100"): "bad", ("00008", "DSR"): "ok",    # cadastro em 220
     ("00001", "HE50"):  "bad", ("00001", "DSR"): "ok",    # troca antecipada
 }
@@ -171,6 +173,7 @@ def main() -> int:
             "hB": str(num(row[i["HORAS_B"]]) or 0).replace(".", ","),
             "hT": str(num(row[i["HORAS_TOTAL"]]) or 0).replace(".", ","),
             "rm": f"{num(row[i['VALOR_RM']]):.2f}".replace(".", ","),
+            "inc": (row[i["INC_CFG"]] or "") if "INC_CFG" in i else "",
         })
     print(f"3) convertido: {len(linhas)} eventos + {len(dsr_vals)} DSR")
 
@@ -205,10 +208,29 @@ def main() -> int:
             print(f"  {chave[0]} {chave[1]}: previsto {prev}, veio {veio}")
         return 1
 
+    # o app nao pode inventar DSR para quem nao tem evento com INCDSR=1
+    tem_dsr = {r["chapa"] for r in res if r["tipo"] == "DSR"}
+    inventado = sorted(tem_dsr & SEM_DSR)
+    if inventado:
+        print(f"ERRO: o app gerou DSR para quem so tem ADN (INCDSR=0): {', '.join(inventado)}")
+        return 1
+
     pegos = [k for k, v in ESPERADO.items() if v == "bad"]
     print("O app respondeu exatamente o previsto, lendo os dados reais da base.")
     print(f"  · acusou os {len(pegos)} problemas plantados: " + ", ".join(f"{c}/{t}" for c, t in pegos))
     print("  · não acusou nada nos eventos corretos (5 funcionários)")
+    print(f"  · não inventou DSR para {', '.join(sorted(SEM_DSR))} (só ADN, INCDSR=0)")
+
+    # ---- prova de que a divergência tela x base é sinalizada ----
+    EV_TELA_ERRADA = [dict(e, dsr=True) if e["tipo"] == "ADN" else e for e in EVENTOS]
+    r2 = engine({"acao": "calcular", "cfg": CFG, "eventos": EV_TELA_ERRADA,
+                 "linhas": linhas, "dsr": req["dsr"]})["resultado"]
+    avisos = [r for r in r2 if r["tipo"] == "ADN" and any("INCDSR" in a for a in r.get("avisos") or [])]
+    if not avisos:
+        print("ERRO: a tela marcou ADN como gerador de DSR e o app nao avisou a divergencia.")
+        return 1
+    print(f"  · avisou a divergência tela×base em {len(avisos)} linha(s) de ADN:")
+    print(f"      \"{avisos[0]['avisos'][0]}\"")
     return 0
 
 

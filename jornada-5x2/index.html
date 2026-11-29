@@ -237,6 +237,14 @@ pre.sql{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflo
     <div class="card">
       <div id="gradeEventos"></div>
       <button id="btEvento" class="small" style="margin-top:10px">+ Outro tipo de evento</button>
+      <p class="muted" style="margin-top:10px">
+        <strong>Reflete DSR</strong> é só um padrão para uso manual. Quando você importa o
+        resultado da consulta, o programa lê a incidência <code>INCDSR</code> de cada evento
+        direto da tabela <code>PEVENTO</code> e <strong>vale o que está no RM</strong>. Se a
+        caixinha discordar da base, a linha aparece com ⚠ e o aviso explica.
+        Medido na base de exemplo: <code>0082</code> e <code>0083</code> têm INCDSR=1;
+        <code>0155</code> (adicional noturno) tem INCDSR=0.
+      </p>
     </div>
 
     <div class="card">
@@ -409,7 +417,11 @@ const EVENTOS_PADRAO = [
   {tipo:"HE50", desc:"Hora extra 50%", fator:1.5, dsr:true, nat:"P", codA:"", codB:""},
   {tipo:"HE100", desc:"Hora extra 100%", fator:2, dsr:true, nat:"P", codA:"", codB:""},
   {tipo:"HE50N", desc:"Hora extra 50% noturna", fator:1.8, dsr:true, nat:"P", codA:"", codB:""},
-  {tipo:"ADN", desc:"Adicional noturno 20%", fator:0.2, dsr:true, nat:"P", codA:"", codB:""},
+  /* ADN com DSR desmarcado: medido na base RM_EXEMPLO2306, o evento 0155
+     ADICIONAL NOTURNO HORAS NORMAIS tem INCDSR=0. Ver
+     jornada-5x2/ESPECIFICACAO-verificada.md §2. Quando a consulta ao RM é
+     importada, o valor real do INCDSR prevalece sobre este padrão. */
+  {tipo:"ADN", desc:"Adicional noturno 20%", fator:0.2, dsr:false, nat:"P", codA:"", codB:""},
   {tipo:"ATRASO", desc:"Atraso / falta em horas", fator:1, dsr:false, nat:"D", codA:"", codB:""}
 ];
 const CHECK = [
@@ -505,6 +517,22 @@ const evento = t => E.eventos.find(e => e.tipo.toUpperCase() === String(t).trim(
 function calcLinha(l){
   const c=E.cfg, ev=evento(l.tipo);
   const r = {l, ev, tipo:String(l.tipo).toUpperCase(), desc:ev?ev.desc:l.tipo, chapa:l.chapa, nome:l.nome, avisos:[]};
+  /* Incidência: quando a consulta trouxe INC_CFG, quem manda é o RM.
+     A caixinha "gera DSR" da tela vira só um padrão para uso sem consulta. */
+  const inc = leInc(l.inc);
+  if(inc){
+    r.inc = inc;
+    if(inc.DSR !== undefined){
+      r.dsrEfetivo = inc.DSR === "1";
+      if(ev && !!ev.dsr !== r.dsrEfetivo)
+        r.avisos.push(`Incidência de DSR divergente: a tela marca "${ev.dsr?"gera":"não gera"}" e o RM está com INCDSR=${inc.DSR}. Vale o RM.`);
+    }
+    if(inc.DIV === "1")
+      r.avisos.push("Os códigos deste evento têm incidências diferentes entre si no RM — conferir o cadastro do evento.");
+    if(inc.N === "0")
+      r.avisos.push("Código de evento não encontrado em PEVENTO nesta coligada.");
+  }
+  if(r.dsrEfetivo === undefined) r.dsrEfetivo = ev ? !!ev.dsr : false;
   const sal=numero(l.salario), ad=numero(l.adic)??0;
   const jA = jornada(l.jornA) ?? Number(c.divA);
   const jB = jornada(l.jornB) ?? (jA > c.divB ? Number(c.divB) : jA);
@@ -567,7 +595,7 @@ function diagHoras(r){
 }
 
 function calcDsr(chapa, linhas){
-  const c=E.cfg, base=linhas.filter(x=>x.ev&&x.ev.dsr);
+  const c=E.cfg, base=linhas.filter(x=>x.dsrEfetivo ?? (x.ev&&x.ev.dsr));
   if(!base.length && !(chapa in E.dsr)) return null;
   const r = {tipo:"DSR", desc:"DSR sobre variáveis", chapa, nome:linhas[0]?.nome??"", isDsr:true, avisos:[], ev:{nat:"P"}};
   r.rm = numero(E.dsr[chapa]?.rm);
@@ -879,6 +907,26 @@ function montaSql(){
             WHEN M.TIPO IN (${lista(m.separados)}) THEN COALESCE(M.FIN_${per}, 0) / 60.0`:""}
        END AS HORAS_${per},`;
   const filtroFin = (a,recuo) => ["CODCOLIGADA","ANOCOMP","MESCOMP","NROPERIODO"].map(n=>`${a}.${n} = ${p(n,"N")}`).join(`\n${" ".repeat(recuo)}AND `);
+  /* INC_CFG — as incidências REAIS do evento na base (tabela PEVENTO).
+     Por que existe: o app marcava "gera DSR" com uma caixinha escrita na mão,
+     e a base diz o contrário em pelo menos um caso (ADN 0155 tem INCDSR=0).
+     Aqui a configuração vem do próprio RM: o app deixa de adivinhar.
+     MAX() porque um tipo pode ter 2 códigos (quinzena A e B) e a incidência
+     tem que valer para o evento; DIV=1 avisa quando os dois códigos divergem
+     entre si, o que é erro de cadastro a corrigir no RM. */
+  const incCfg = grupos => {
+    const campos = ["INCDSR","INCIRRF","INCFGTS","INCINSS","INCPIS","INCINFREND",
+                    "INCTERCOFERIAS","INCVALETRANSP","INCSALFAMILIA","INCPENSAO","INCSUBSTITUICAO"];
+    const concat = campos.map(c=>`'${c.replace(/^INC/,"")}=',MAX(CAST(E.${c} AS int)),';',`).join(" ");
+    const assinatura = campos.map(c=>`CAST(E.${c} AS char(1))`).join(",");
+    return `CASE M.TIPO\n${grupos.map(g=>
+      `             WHEN '${g.tipo}' THEN (SELECT CONCAT(${concat}
+                              'DIV=',CASE WHEN COUNT(DISTINCT CONCAT(${assinatura})) > 1 THEN 1 ELSE 0 END,';',
+                              'N=',COUNT(*))
+                         FROM PEVENTO E (NOLOCK)
+                        WHERE E.CODCOLIGADA = ${p("CODCOLIGADA","N")}
+                          AND E.CODIGO IN (${lista(g.cods)}))`).join("\n")}
+       END AS INC_CFG`; };
   const declara = rm ? "" : `DECLARE @CODCOLIGADA INT = ${+c.colig||1}, @ANOCOMP INT = ${ano||2026}, @MESCOMP INT = ${mes||12}, @NROPERIODO INT = ${+c.periodo||1};
 DECLARE @DTINIPONTO DATETIME = '${dt(c.ptoIni)}', @DTFIMPONTO DATETIME = '${dt(c.ptoFim)}';
 
@@ -903,6 +951,7 @@ DECLARE @DTINIPONTO DATETIME = '${dt(c.ptoIni)}', @DTFIMPONTO DATETIME = '${dt(c
        ${horasPeriodo("A")}
        ${horasPeriodo("B")}
        M.FIN_MIN / 60.0 AS HORAS_TOTAL,
+       ${incCfg(m.grupos)},
        COALESCE(M.VALOR, 0) AS VALOR_RM
   FROM (SELECT U.CHAPA, U.TIPO,
                SUM(U.QTD_PONTO) AS QTD_PONTO,
@@ -1010,7 +1059,21 @@ function irPara(n){
 const atualizar = () => { salvar(); tudo(); };
 
 /* ---------- IMPORT / EXPORT ---------- */
-const ALIAS = {chapa:"chapa",nome:"nome",salario:"salario",base_adic:"adic",jornada_a:"jornA",jornada_b:"jornB",jornada_cadastro:"jornCad",tipo:"tipo",horas_a:"hA",horas_b:"hB",horas_total:"hT",valor_rm:"rm"};
+const ALIAS = {chapa:"chapa",nome:"nome",salario:"salario",base_adic:"adic",jornada_a:"jornA",jornada_b:"jornB",jornada_cadastro:"jornCad",tipo:"tipo",horas_a:"hA",horas_b:"hB",horas_total:"hT",valor_rm:"rm",inc_cfg:"inc"};
+
+/* Le a string INC_CFG que veio do RM: "DSR=1;IRRF=1;PIS=0;DIV=0;N=2".
+   Retorna null quando nao veio (uso manual, sem consulta a base). */
+function leInc(s){
+  if(!s) return null;
+  const o = {};
+  for(const par of String(s).split(";")){
+    const i = par.indexOf("=");
+    if(i<0) continue;
+    const k = par.slice(0,i).trim().toUpperCase(), v = par.slice(i+1).trim();
+    if(k) o[k] = v;
+  }
+  return Object.keys(o).length ? o : null;
+}
 
 function dividir(linha,sep){
   const out=[]; let v="", q=false;

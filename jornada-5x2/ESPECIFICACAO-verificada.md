@@ -61,8 +61,27 @@ defeito.
    enquanto o `0082` tem.
 
 **Consequência.** É impossível deduzir incidência pelo nome ou pelo tipo do evento. O app
-hoje carrega a flag `dsr:true` na mão, dentro de `EVENTOS_PADRAO`, e marca **ADN com
-`dsr:true`** — divergindo da base. O certo é **ler `INCDSR` da base** e nunca adivinhar.
+carregava a flag `dsr:true` na mão, dentro de `EVENTOS_PADRAO`, e marcava **ADN com
+`dsr:true`** — divergindo da base.
+
+**Implementado em 28/11/2026.** A consulta que o app gera passou a trazer a coluna
+`INC_CFG`, lida de `PEVENTO`, com as 11 incidências do evento:
+
+```
+DSR=0;IRRF=1;FGTS=1;INSS=1;PIS=1;INFREND=1;TERCOFERIAS=0;VALETRANSP=0;
+SALFAMILIA=0;PENSAO=1;SUBSTITUICAO=1;DIV=0;N=2
+```
+
+- `DIV=1` quando os dois códigos do evento (quinzena A e B) divergem entre si — erro de
+  cadastro no RM.
+- `N` é quantos códigos foram encontrados; `N=0` avisa que o código não existe nesta
+  coligada.
+- **Vale sempre o RM.** Quando a caixinha "Reflete DSR" da tela discorda do `INCDSR`
+  importado, a linha aparece com ⚠ e o aviso diz qual é o valor da base.
+- O padrão do ADN foi corrigido para `dsr:false`, seguindo a base de exemplo.
+
+O teste de ponta a ponta prova as duas coisas: não inventa DSR para quem só tem ADN, e
+sinaliza a divergência quando a tela está marcada errado.
 
 ---
 
@@ -125,9 +144,10 @@ remuneração do cargo; `/210` é o divisor da 2ª quinzena.
 | Questão | Por que está em aberto |
 |---|---|
 | Quais eventos o cliente real usa | A base de exemplo tem 8 eventos de HE. O cliente usa um subconjunto. Depende da convenção coletiva. |
-| Se o DSR do cliente incide sobre ADN | A base TOTVS diz `INCDSR=0`, mas a Súmula 60 do TST trata o adicional noturno habitual como integrador. **É decisão jurídica do cliente, não técnica.** |
+| Se o cliente configura `INCDSR=1` no ADN | A base de exemplo diz 0, mas a Súmula 60 do TST trata o adicional noturno habitual como integrador. **Agora não é problema do app:** ele lê o que estiver configurado. A decisão é de quem cadastra o evento no RM. |
 | Método de DSR em mês partido | O app tem `periodo` (÷13×2 + ÷11×5) e `mes` (÷24×7). O padrão do app é `mes`, que gera 7 falsos alarmes em 8 no cenário de dezembro. |
 | Arredondamento | A base não traz o `ARREDONDAMENTO` do evento; o app tem `cfg.arred` vazio (sem arredondar). |
+| `PORCINCID` das fórmulas | Coluna de `PEVENTO` que pesa a incidência; ainda não verifiquei se algum evento do cliente usa valor diferente de 100. |
 
 ---
 
