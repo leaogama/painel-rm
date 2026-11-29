@@ -19,6 +19,7 @@ Base alvo: `RM_EXEMPLO2306` (única). Backup: `D:\backup_rm\RM_EXEMPLO2306_20261
 | `testar_ponta_a_ponta_catia.py` | **O teste que importa.** Gera o SQL com o app, roda na base, alimenta o motor, compara com o esperado. 16 verificações. |
 | `extrair_sql.js` | Sem banco: abre o `index.html`, executa o JS do app num DOM falso e imprime o SQL que ele geraria. Serve para inspecionar o SQL sem tocar em base nenhuma. `node extrair_sql.js ../../index.html`. |
 | `limpar_cenario_12_2026.sql` | Remove a folha de teste de 12/2026 e devolve a jornada do cadastro. Não remove eventos. |
+| `remover_dsr_sem_base.sql` | Remove DSR lançado para quem não tem nenhum evento com `INCDSR=1`. Rodou em 28/11/2026 e tirou 2 linhas (00006 e 00017, que só têm ADN). |
 | `preparar_base_teste.py` | Recria uma base descartável a partir do backup, se algum dia precisar testar sem tocar na `RM_EXEMPLO2306`. |
 
 ### O DSR não entra
